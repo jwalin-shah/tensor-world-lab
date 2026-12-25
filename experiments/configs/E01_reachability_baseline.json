@@ -1,0 +1,25 @@
+{
+  "experiment_id": "E01",
+  "title": "Exact Tensor Logic vs. Recurrent GNN on Graph Reachability (ID & Unseen-Structures OOD)",
+  "mode": "confirmatory",
+  "workstreams": ["WS01", "WS03", "WS05", "WS10", "WS11"],
+  "hypothesis": "A fixed-step (K=4) RecurrentGraphReasoner learns high (>85%) in-distribution reachability on 4-7 node graphs but degrades sharply on unseen-structures OOD graphs (10-14 nodes, long chains >4 hops), whereas exact BooleanTensorLogicEngine maintains 100.0% accuracy across all depths with 0 learned parameters.",
+  "dataset": {
+    "task": "reachability",
+    "seed": 42,
+    "n_train": 400,
+    "n_val": 100,
+    "n_test_id": 150,
+    "n_ood": 150
+  },
+  "models": [
+    {"name": "tensor-logic", "allow_zero_hop": true},
+    {"name": "recurrent-gnn", "hidden_dim": 32, "steps": 4, "epochs": 30, "lr": 0.003}
+  ],
+  "acceptance_criteria": {
+    "tensor_logic_id_acc": 1.0,
+    "tensor_logic_ood_acc": 1.0,
+    "recurrent_gnn_id_acc_min": 0.80,
+    "reproducibility_exact_match": true
+  }
+}

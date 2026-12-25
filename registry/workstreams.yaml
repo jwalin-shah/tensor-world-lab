@@ -1,0 +1,75 @@
+# Tensor World Lab — Workstream Registry (WS01-WS12)
+version: 1
+workstreams:
+  - id: WS01
+    name: Mathematical foundations and tensor computation
+    status: active
+    priority: P0
+    spec: workstreams/WS01_mathematical_foundations.md
+    initial_deliverable: Tensor operations, Boolean/tropical/Z2 logic, and autodiff
+  - id: WS02
+    name: World representations and learned ontologies
+    status: scoped
+    priority: P2
+    spec: workstreams/WS02_world_representations.md
+    initial_deliverable: Symbolic, graph, sparse tensor, and latent representations
+  - id: WS03
+    name: Alternative neural architectures
+    status: active
+    priority: P1
+    spec: workstreams/WS03_alternative_architectures.md
+    initial_deliverable: Transformer, BDH, recurrent, and recursive (TRM/HRM) baselines
+  - id: WS04
+    name: Knowledge acquisition, memory, and continual learning
+    status: scoped
+    priority: P1
+    spec: workstreams/WS04_knowledge_and_memory.md
+    initial_deliverable: Retrieval, associative memory, and incremental learning
+  - id: WS05
+    name: Algorithmic, logical, and recursive reasoning
+    status: active
+    priority: P1
+    spec: workstreams/WS05_reasoning.md
+    initial_deliverable: Deduction, induction, abstraction, and generalization
+  - id: WS06
+    name: JEPA and predictive world models
+    status: scoped
+    priority: P2
+    spec: workstreams/WS06_world_models.md
+    initial_deliverable: JEPA-style predictive learning
+  - id: WS07
+    name: Causal discovery and active experimentation
+    status: scoped
+    priority: P2
+    spec: workstreams/WS07_causal_intelligence.md
+    initial_deliverable: Hidden variables, interventions, and experimentation
+  - id: WS08
+    name: Digital intelligence and computer use
+    status: scoped
+    priority: P3
+    spec: workstreams/WS08_digital_intelligence.md
+    initial_deliverable: Terminal and computer-use environments
+  - id: WS09
+    name: Physical intelligence and robotics
+    status: scoped
+    priority: P3
+    spec: workstreams/WS09_physical_intelligence.md
+    initial_deliverable: Simulated physical environments and sensor fusion
+  - id: WS10
+    name: Formal verification and epistemic reliability
+    status: active
+    priority: P0
+    spec: workstreams/WS10_verification.md
+    initial_deliverable: Independent graders and mathematical constraints
+  - id: WS11
+    name: Experimental infrastructure and compute efficiency
+    status: active
+    priority: P0
+    spec: workstreams/WS11_research_infrastructure.md
+    initial_deliverable: Training, evaluation, reproducibility, and compute
+  - id: WS12
+    name: Personal machine learning education
+    status: active
+    priority: P0
+    spec: workstreams/WS12_education.md
+    initial_deliverable: Interactive lessons, exercises, and comprehension tests

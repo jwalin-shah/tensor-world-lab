@@ -1,0 +1,246 @@
+# Atomic Research Work Packages (Section C)
+# Every package has a stable ID, objective, question, evidence, deliverable,
+# dependencies, scope, acceptance tests, resource budget, verification method,
+# references, and educational value.
+version: 1
+work_packages:
+  - id: WP-001
+    workstream: WS11
+    priority: P0
+    status: completed
+    research_objective: Establish standardized repository scaffolding and twlab CLI.
+    question: Can one minimal CLI cover data generation, training, evaluation, comparison, failure inspection, and deterministic reproduction?
+    existing_evidence: Standard ML reproducibility checklists (Pineau et al. 2021).
+    expected_deliverable: pyproject.toml, src/twlab/cli.py, src/twlab/core/{config,metrics,runner}.py.
+    dependencies: []
+    implementation_scope: Core runner, 8-axis scorecard, run manifest writer, CLI subcommands.
+    acceptance_tests:
+      - tests/test_reproducibility.py::test_cli_train_and_reproduce_are_deterministic
+    resource_budget: Tier 0 CPU (<10s, $0)
+    verification_method: Automated pytest + manifest schema check.
+    source_references: [SRC-REPRO-2021]
+    educational_value: Teaches disciplined experiment provenance and manifest-driven reproducibility.
+
+  - id: WP-002
+    workstream: WS11
+    priority: P0
+    status: completed
+    research_objective: Create machine-readable research registry and 12 workstream specs.
+    question: How do we keep 12 parallel workstreams converging into one methodology without duplicating authoritative state?
+    existing_evidence: Research program charter (WS01-WS12).
+    expected_deliverable: registry/{workstreams,work_packages,sources,experiments}.yaml, registry/status.md, workstreams/WS01..WS12.
+    dependencies: [WP-001]
+    implementation_scope: Registry schemas, 12 workstream charters, live status view.
+    acceptance_tests:
+      - All 12 workstream specs contain all 11 required sections.
+    resource_budget: Tier 0 ($0)
+    verification_method: Manual & structural review.
+    source_references: [SRC-DOMINGOS-2025, SRC-BDH-2025, SRC-TRM-2025, SRC-IJEPA-2023]
+    educational_value: Maps prerequisites and hypotheses across the entire curriculum.
+
+  - id: WP-003
+    workstream: WS01
+    priority: P0
+    status: completed
+    research_objective: Audit existing ~/projects/tensor-logic Go repository and primary literature.
+    question: What does the existing tensor-logic implementation actually prove, what are its scaling limits, and how does it relate to Domingos (2025)?
+    existing_evidence: Local repo /Users/jwalinshah/projects/tensor-logic at commit 3a14d45.
+    expected_deliverable: docs/audit_existing_tensor_logic.md and registry/sources.yaml.
+    dependencies: []
+    implementation_scope: Read-only code/test audit and literature survey.
+    acceptance_tests:
+      - go test ./... verified in ~/projects/tensor-logic
+      - Exact commit hash, license, and algorithmic limitations documented.
+    resource_budget: Tier 0 CPU (<5s, $0)
+    verification_method: Direct file inspection and test execution.
+    source_references: [SRC-LOCAL-TLOGIC, SRC-DOMINGOS-2025]
+    educational_value: Clarifies Z2 linear subspace proving vs. Boolean/real Einstein summation.
+
+  - id: WP-004
+    workstream: WS01
+    priority: P0
+    status: completed
+    research_objective: Implement exact Boolean & soft-step Tensor Logic engine plus O(d^3) Z2 prover.
+    question: Does exact Boolean einsum fixpoint achieve 100% OOD reachability and can O(d^3) GF(2) nullspace checking remove the 20-bit exhaustive bottleneck?
+    existing_evidence: Monotone lattice fixpoint theory; GF(2) linear algebra.
+    expected_deliverable: src/twlab/models/tensor_logic.py
+    dependencies: [WP-003]
+    implementation_scope: BooleanTensorLogicEngine, SoftTensorLogicEngine, Z2SubspaceProver.
+    acceptance_tests:
+      - tests/test_tensor_logic.py
+    resource_budget: Tier 0 CPU (<2s, $0)
+    verification_method: Unit tests including 32-bit Z2 scaling test and temperature convergence test.
+    source_references: [SRC-DOMINGOS-2025, SRC-LOCAL-TLOGIC]
+    educational_value: Directly paired with Modules M01 and M02.
+
+  - id: WP-005
+    workstream: WS05
+    priority: P0
+    status: completed
+    research_objective: Build procedural graph reasoning dataset and strictly independent grader.
+    question: Can we separate ID pattern matching from OOD structural/depth generalization with deterministic SHA-256 dataset versioning?
+    existing_evidence: CLRS algorithmic reasoning & graph extrapolation literature.
+    expected_deliverable: src/twlab/data/graph_reasoning.py and src/twlab/eval/grader.py.
+    dependencies: [WP-001]
+    implementation_scope: Procedural ER/chain/cycle/tree splits, NetworkX oracle grader, Wilson CI, ECE, depth-bucket breakdown.
+    acceptance_tests:
+      - tests/test_graph_dataset_and_grader.py
+    resource_budget: Tier 0 CPU (<2s, $0)
+    verification_method: Determinism check + 100% exact Tensor Logic oracle agreement.
+    source_references: [SRC-CLRS-2022]
+    educational_value: Demonstrates anti-memorization split design and independent verification.
+
+  - id: WP-006
+    workstream: WS03
+    priority: P0
+    status: completed
+    research_objective: Implement and train one minimal neural baseline (RecurrentGraphReasoner).
+    question: How does a small (12.7k param) fixed-step (K=4) recurrent GNN perform on ID vs. unseen-structures OOD reachability?
+    existing_evidence: Message-passing GNN light-cone theorem.
+    expected_deliverable: src/twlab/models/recurrent_gnn.py + verified RUN-001 manifest.
+    dependencies: [WP-001, WP-005]
+    implementation_scope: Shared-weight GRU message passing, deterministic training loop, CLI integration.
+    acceptance_tests:
+      - tests/test_neural_baseline.py
+      - RUN-001 reproduces deterministically via twlab reproduce.
+    resource_budget: Tier 0 CPU (~4s, $0)
+    verification_method: Independent grader evaluation + failure inspection.
+    source_references: [SRC-CLRS-2022]
+    educational_value: Directly paired with Module M03 (exact parameter count and light-cone proof).
+
+  - id: WP-007
+    workstream: WS05
+    priority: P0
+    status: completed
+    research_objective: Specify the 12-family benchmark suite and SciKnow-TWL scientific knowledge benchmark.
+    question: How do we test real scientific law application without rewarding static QA memorization?
+    existing_evidence: GPQA, SciBench, ScienceAgentBench, ARC-AGI limitations.
+    expected_deliverable: docs/benchmarks/scientific_knowledge_spec.md.
+    dependencies: [WP-002]
+    implementation_scope: Benchmark specification, anti-memorization splits, dimensional verifier spec.
+    acceptance_tests:
+      - Every benchmark documents what success demonstrates and does not demonstrate.
+    resource_budget: Tier 0 ($0)
+    verification_method: Independent methodology review.
+    source_references: [SRC-GPQA-2023, SRC-SCIBENCH-2023, SRC-ARC-2019]
+    educational_value: Teaches benchmark validity and dimensional invariant checking.
+
+  - id: WP-008
+    workstream: WS12
+    priority: P0
+    status: completed
+    research_objective: Build first three educational modules (M01-M03) with separate student exercises and reference tests.
+    question: Can every Milestone 1 baseline be derived, hand-calculated, and re-implemented from scratch by the Research Director?
+    existing_evidence: Active-recall and implementation-first pedagogy.
+    expected_deliverable: education/modules/M01..M03, education/exercises/ex01..ex03, education/reference/ref01..ref03, education/tests/test_comprehension.py.
+    dependencies: [WP-004, WP-006]
+    implementation_scope: Derivations, worked examples, no-spoiler skeletons, dual-target pytest suite.
+    acceptance_tests:
+      - TWLAB_EDU_TARGET=reference pytest education/tests/test_comprehension.py passes 100%.
+    resource_budget: Tier 0 CPU (<1s, $0)
+    verification_method: Automated comprehension test suite.
+    source_references: [SRC-DOMINGOS-2025]
+    educational_value: Core personal curriculum for Milestone 1.
+
+  - id: WP-009
+    workstream: WS11
+    priority: P0
+    status: completed
+    research_objective: Verify end-to-end local reproducibility tests.
+    question: Does twlab reproduce regenerate identical dataset hashes, parameter counts, and split accuracies?
+    existing_evidence: Manifest-driven deterministic replay.
+    expected_deliverable: tests/test_reproducibility.py passing in pytest.
+    dependencies: [WP-001, WP-005, WP-006]
+    implementation_scope: End-to-end CLI generate -> train -> reproduce test.
+    acceptance_tests:
+      - pytest tests/test_reproducibility.py passes.
+    resource_budget: Tier 0 CPU (<3s, $0)
+    verification_method: Automated pytest assertion on manifest parity.
+    source_references: [SRC-REPRO-2021]
+    educational_value: Demonstrates verifiable scientific reproducibility.
+
+  - id: WP-010
+    workstream: WS11
+    priority: P0
+    status: completed
+    research_objective: Audit local Apple Silicon hardware and produce GPU readiness & budget proposal.
+    question: What experiments fit on local M5 Pro (48 GB MPS) at $0 vs. requiring cloud GPU authorization?
+    existing_evidence: Live hardware audit (M5 Pro, 48 GiB, torch 2.12.1 mps=True, doctl missing).
+    expected_deliverable: docs/compute/gpu_readiness_and_budget.md.
+    dependencies: [WP-006]
+    implementation_scope: Local benchmark timing, backend matrix, tiered budget guardrails, DO verification steps.
+    acceptance_tests:
+      - Zero unauthorized cloud spend; explicit cost guardrails documented.
+    resource_budget: Tier 0 ($0)
+    verification_method: Live hardware probe + Director review.
+    source_references: []
+    educational_value: Grounds compute-efficiency accounting (FLOPs, memory, dollars).
+
+  # --- Proposed Next Batch (Batch 2 — Awaiting Director Approval) ---
+  - id: WP-011
+    workstream: WS01
+    priority: P1
+    status: proposed
+    research_objective: Differentiable rule learning via temperature-annealed SoftTensorLogicEngine.
+    question: Can gradient descent on SoftTensorLogicEngine recover exact binary relational rules from positive/negative pairs?
+    existing_evidence: Domingos (2025) temperature annealing hypothesis.
+    expected_deliverable: Differentiable rule-learning experiment E02 + unit tests.
+    dependencies: [WP-004, WP-005]
+    implementation_scope: PyTorch SoftTensorLogic module, annealing schedule, exactness vs. T curve.
+    acceptance_tests:
+      - Recovers >=98% OOD reachability on unseen-structures after annealing T -> 0.05.
+    resource_budget: Tier 0 CPU/MPS (<30s, $0)
+    verification_method: Independent NetworkX grader.
+    source_references: [SRC-DOMINGOS-2025]
+    educational_value: Connects continuous optimization to discrete symbolic fixpoints.
+
+  - id: WP-012
+    workstream: WS03
+    priority: P1
+    status: proposed
+    research_objective: Test-time recursive depth scaling (TRM-style) & BDH architecture comparison on graph/grid reasoning.
+    question: Does test-time recursive iteration (K_test > K_train) close the 14% OOD gap seen in RUN-001?
+    existing_evidence: RUN-001 failure analysis (all failures had path_len >= 5 > K=4); TRM (2025); BDH (2025).
+    expected_deliverable: Adaptive-step RecurrentGraphReasoner + minimal TRM/BDH baselines + E03 confirmatory comparison.
+    dependencies: [WP-006]
+    implementation_scope: Randomized-K training, test-time halting, multi-seed confirmatory run (5 seeds).
+    acceptance_tests:
+      - OOD accuracy on long_chain (>4 hops) improves significantly (non-overlapping 95% CI vs. RUN-001).
+    resource_budget: Tier 0 Apple M5 Pro MPS (<5 min, $0)
+    verification_method: Independent grader + 5-seed Wilson CI comparison.
+    source_references: [SRC-TRM-2025, SRC-BDH-2025]
+    educational_value: Paired with upcoming Module M04 (Test-time recursive scaling).
+
+  - id: WP-013
+    workstream: WS04
+    priority: P1
+    status: proposed
+    research_objective: Implement Associative Memory & Interference benchmark (Family 6) comparing Modern Hopfield vs. external store.
+    question: At what fact count does parametric/Hopfield associative recall suffer interference compared to indexed memory?
+    existing_evidence: Ramsauer et al. (2020) Modern Hopfield Networks; Titans (2025).
+    expected_deliverable: Associative recall benchmark + capacity-per-byte curves.
+    dependencies: [WP-001, WP-005]
+    implementation_scope: Procedural key-value & sequential-update benchmark + Hopfield baseline.
+    acceptance_tests:
+      - Deterministic benchmark + verified retention curves across 3 seeds.
+    resource_budget: Tier 0 Apple M5 Pro MPS (<3 min, $0)
+    verification_method: Independent exact-match & interference grader.
+    source_references: [SRC-HOPFIELD-2020, SRC-TITANS-2025]
+    educational_value: Teaches energy-based associative retrieval and memory efficiency.
+
+  - id: WP-014
+    workstream: WS05
+    priority: P1
+    status: proposed
+    research_objective: Implement SciKnow-TWL v1 generator and independent dimensional/conservation grader.
+    question: Can a procedurally parameterized scientific benchmark separate genuine law application from static QA memorization?
+    existing_evidence: docs/benchmarks/scientific_knowledge_spec.md.
+    expected_deliverable: src/twlab/data/sciknow.py, src/twlab/eval/dimensional_grader.py, 800 verified items.
+    dependencies: [WP-007]
+    implementation_scope: 4 scientific domains x 3 splits (id, ood-units, counterfactual-law) + unit verifier.
+    acceptance_tests:
+      - 100% pass rate for exact symbolic reference solver; 100% detection of unit-mismatch traps.
+    resource_budget: Tier 0 CPU (<10s, $0)
+    verification_method: Independent symbolic & dimensional verification tests.
+    source_references: [SRC-GPQA-2023, SRC-SCIBENCH-2023]
+    educational_value: Grounds scientific reasoning in dimensional analysis and conservation invariants.

@@ -1,0 +1,229 @@
+# Tensor World Lab — Verified Literature & Open-Source Registry
+version: 1
+sources:
+  - id: SRC-LOCAL-TLOGIC
+    workstreams: [WS01, WS10]
+    kind: local_repo
+    title: Local tensor-logic Go verifier (Bridge architecture compiler)
+    location: /Users/jwalinshah/projects/tensor-logic
+    commit: 3a14d45
+    license: MIT
+    verified: true
+    notes: >
+      Z2 (GF(2)) linear-subspace invariant prover; go test ./... passes, but prover/compose/counter
+      have 0 tests and ProveExhaustive is O(2^d) capped at 20 bits.
+
+  - id: SRC-DOMINGOS-2025
+    workstreams: [WS01, WS05]
+    kind: paper
+    title: "Tensor Logic: The Language of AI"
+    authors: ["Pedro Domingos"]
+    year: 2025
+    arxiv: "2510.12269"
+    url: "https://arxiv.org/abs/2510.12269"
+    official_repo: null
+    community_repos:
+      - "https://github.com/activeloopai/tensorlogic"
+      - "https://github.com/Kocoro-lab/tensorlogic"
+      - "https://github.com/zekebass/tensor-logic"
+    verified: true
+    limitations: >
+      No official compiler repo released by author; existing ports wrap dense einsum backends
+      without native sparse relational acceleration or large-scale empirical benchmarks.
+
+  - id: SRC-BDH-2025
+    workstreams: [WS03, WS04]
+    kind: paper
+    title: "The Dragon Hatchling: The Missing Link between the Transformer and Models of the Brain"
+    authors: ["Adrian Kosowski", "Przemysław Uznański", "Jan Chorowski", "Zuzanna Stamirowska", "Michał Bartoszkiewicz"]
+    year: 2025
+    arxiv: "2509.26507"
+    url: "https://arxiv.org/abs/2509.26507"
+    official_repo: "https://github.com/pathwaycom/bdh"
+    verified: true
+    limitations: >
+      BDH-GPU relies on mean-field simplifications over sparse particle graphs; unverified >1B params.
+
+  - id: SRC-HRM-2025
+    workstreams: [WS03, WS05]
+    kind: paper
+    title: "Hierarchical Reasoning Model"
+    authors: ["Guan Wang", "Jin Li", "Yuhao Sun", "Xing Chen", "Changling Liu", "Yue Wu", "Meng Lu", "Sen Song", "Yasin Abbasi Yadkori"]
+    year: 2025
+    arxiv: "2506.21734"
+    url: "https://arxiv.org/abs/2506.21734"
+    official_repo: "https://github.com/sapientinc/HRM"
+    verified: true
+    limitations: >
+      ARC Prize independent eval found iterative refinement + heavy augmentation drives gains; drops to 2-5% on ARC-AGI-2.
+
+  - id: SRC-TRM-2025
+    workstreams: [WS03, WS05]
+    kind: paper
+    title: "Less is More: Recursive Reasoning with Tiny Networks"
+    authors: ["Alexia Jolicoeur-Martineau"]
+    year: 2025
+    arxiv: "2510.04871"
+    url: "https://arxiv.org/abs/2510.04871"
+    official_repo: "https://github.com/SamsungSAILMontreal/TinyRecursiveModels"
+    verified: true
+    limitations: >
+      7M-param 2-layer recursive net reaches 87.4% Sudoku-Extreme, 85.3% Maze-Hard, 44.6% ARC-AGI-1,
+      but drops to 7.8% on ARC-AGI-2 and targets fixed-size discrete grids.
+
+  - id: SRC-HOPFIELD-2020
+    workstreams: [WS04]
+    kind: paper
+    title: "Hopfield Networks is All You Need"
+    authors: ["Hubert Ramsauer", "Bernhard Schäfl", "Johannes Lehner", "Sepp Hochreiter", "et al."]
+    year: 2020
+    arxiv: "2008.02217"
+    url: "https://arxiv.org/abs/2008.02217"
+    official_repo: "https://github.com/ml-jku/hopfield-layers"
+    verified: true
+
+  - id: SRC-TITANS-2025
+    workstreams: [WS04]
+    kind: paper
+    title: "Titans: Learning to Memorize at Test Time"
+    authors: ["Ali Behrouz", "Peilin Zhong", "Vahab Mirrokni"]
+    year: 2025
+    arxiv: "2501.00663"
+    url: "https://arxiv.org/abs/2501.00663"
+    official_repo: null
+    community_repos:
+      - "https://github.com/lucidrains/titans-pytorch"
+      - "https://github.com/Aedelon/titans-pytorch-mlx"
+    verified: true
+    limitations: >
+      No official Google Research code/weights released; MLP memory capacity scales O(d^2) with inner-loop overhead.
+
+  - id: SRC-IJEPA-2023
+    workstreams: [WS06]
+    kind: paper
+    title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture"
+    authors: ["Mahmoud Assran", "Quentin Duval", "Ishan Misra", "Yann LeCun", "Nicolas Ballas", "et al."]
+    year: 2023
+    arxiv: "2301.08243"
+    url: "https://arxiv.org/abs/2301.08243"
+    official_repo: "https://github.com/facebookresearch/ijepa"
+    verified: true
+
+  - id: SRC-VJEPA2-2025
+    workstreams: [WS06, WS09]
+    kind: paper
+    title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning"
+    authors: ["Mido Assran", "Adrien Bardes", "Yann LeCun", "Nicolas Ballas", "et al."]
+    year: 2025
+    arxiv: "2506.09985"
+    url: "https://arxiv.org/abs/2506.09985"
+    official_repo: "https://github.com/facebookresearch/vjepa2"
+    verified: true
+
+  - id: SRC-DREAMERV3-2023
+    workstreams: [WS06, WS09]
+    kind: paper
+    title: "Mastering Diverse Domains through World Models"
+    authors: ["Danijar Hafner", "Jurgis Pasukonis", "Jimmy Ba", "Timothy Lillicrap"]
+    year: 2023
+    arxiv: "2301.04104"
+    url: "https://arxiv.org/abs/2301.04104"
+    official_repo: "https://github.com/danijar/dreamerv3"
+    verified: true
+
+  - id: SRC-NOTEARS-2018
+    workstreams: [WS07]
+    kind: paper
+    title: "DAGs with NO TEARS: Continuous Optimization for Structure Learning"
+    authors: ["Xun Zheng", "Bryon Aragam", "Pradeep Ravikumar", "Eric P. Xing"]
+    year: 2018
+    arxiv: "1803.01422"
+    url: "https://arxiv.org/abs/1803.01422"
+    official_repo: "https://github.com/xunzheng/notears"
+    verified: true
+    limitations: "Observational-only; identifiable only up to Markov equivalence class without extra assumptions."
+
+  - id: SRC-ABCI-2022
+    workstreams: [WS07]
+    kind: paper
+    title: "Active Bayesian Causal Inference"
+    authors: ["Christian Toth", "Lars Lorch", "Julius von Kügelgen", "et al."]
+    year: 2022
+    arxiv: "2206.02063"
+    url: "https://arxiv.org/abs/2206.02063"
+    official_repo: "https://github.com/chritoth/active-bayesian-causal-inference"
+    verified: true
+
+  - id: SRC-CLRS-2022
+    workstreams: [WS03, WS05]
+    kind: benchmark
+    title: "The CLRS Algorithmic Reasoning Benchmark"
+    authors: ["Petar Veličković", "et al."]
+    year: 2022
+    arxiv: "2205.15659"
+    url: "https://arxiv.org/abs/2205.15659"
+    official_repo: "https://github.com/google-deepmind/clrs"
+    verified: true
+
+  - id: SRC-ARC-2019
+    workstreams: [WS05]
+    kind: benchmark
+    title: "On the Measure of Intelligence (ARC-AGI-1 & ARC-AGI-2)"
+    authors: ["François Chollet", "et al."]
+    year: 2019
+    arxiv: "1911.01547"
+    url: "https://arxiv.org/abs/1911.01547"
+    verified: true
+    notes: "ARC-AGI-2 companion paper: arXiv:2505.11831."
+
+  - id: SRC-GPQA-2023
+    workstreams: [WS05, WS10]
+    kind: benchmark
+    title: "GPQA: A Graduate-Level Google-Proof Q&A Benchmark"
+    authors: ["David Rein", "Samuel R. Bowman", "et al."]
+    year: 2023
+    arxiv: "2311.12022"
+    url: "https://arxiv.org/abs/2311.12022"
+    official_repo: "https://github.com/idavidrein/gpqa"
+    verified: true
+
+  - id: SRC-SCIBENCH-2023
+    workstreams: [WS05, WS10]
+    kind: benchmark
+    title: "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large Language Models"
+    authors: ["Xiaoxuan Wang", "et al."]
+    year: 2023
+    arxiv: "2307.10635"
+    url: "https://arxiv.org/abs/2307.10635"
+    official_repo: "https://github.com/mandyyyyii/scibench"
+    verified: true
+
+  - id: SRC-TBENCH-2026
+    workstreams: [WS08]
+    kind: benchmark
+    title: "Terminal-Bench"
+    authors: ["Mike A. Merrill", "Alexander G. Shaw", "Nicholas Carlini", "et al."]
+    year: 2026
+    arxiv: "2601.11868"
+    url: "https://arxiv.org/abs/2601.11868"
+    verified: true
+
+  - id: SRC-OSWORLD-2024
+    workstreams: [WS08]
+    kind: benchmark
+    title: "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments"
+    authors: ["Tianbao Xie", "Tao Yu", "et al."]
+    year: 2024
+    arxiv: "2404.07972"
+    url: "https://arxiv.org/abs/2404.07972"
+    official_repo: "https://github.com/xlang-ai/OSWorld"
+    verified: true
+
+  - id: SRC-REPRO-2021
+    workstreams: [WS11]
+    kind: paper
+    title: "Improving Reproducibility in Machine Learning Research (NeurIPS Reproducibility Program)"
+    authors: ["Joelle Pineau", "Philippe Vincent-Lamarre", "Koustuv Sinha", "et al."]
+    year: 2021
+    url: "https://jmlr.org/papers/v22/20-303.html"
+    verified: true

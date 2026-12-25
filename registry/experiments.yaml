@@ -1,0 +1,30 @@
+# Tensor World Lab — Experiment Registry
+version: 1
+experiments:
+  - experiment_id: E01
+    run_id: RUN-001
+    mode: exploratory
+    status: verified_local
+    workstreams: [WS01, WS03, WS05, WS10, WS11]
+    dataset_version: reachability-s42-a37759d52eb6
+    config_path: experiments/configs/E01_reachability_baseline.json
+    manifest_path: runs/RUN-001/manifest.json
+    results_summary:
+      tensor_logic_exact:
+        params: 0
+        test_id_acc: 1.0000
+        ood_unseen_structures_acc: 1.0000
+      recurrent_gnn_k4:
+        params: 12705
+        train_seconds_cpu: 3.903
+        test_id_acc: 1.0000
+        ood_unseen_structures_acc: 0.8600
+    key_finding: >
+      Fixed-step (K=4) RecurrentGraphReasoner achieves 100% ID accuracy (4-7 nodes)
+      in 3.9s on CPU, but drops to 86.0% on unseen-structures OOD (10-14 nodes).
+      Failure inspection confirms 100% of sampled failures are long_chain paths with
+      shortest_path_len >= 5 (> K), predicted with overconfident probability 0.0001.
+      Exact BooleanTensorLogicEngine achieves 100% on both splits with 0 learned parameters.
+    reproduction_command: >
+      twlab train --model recurrent-gnn --dataset data/reachability_v1.json
+      --epochs 25 --hidden-dim 32 --steps 4 --seed 42 --device cpu --run-id RUN-001
