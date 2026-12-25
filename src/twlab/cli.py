@@ -10,6 +10,7 @@ from typing import Any
 
 import torch
 
+from twlab.benchmarks.run_all import run_all_local_batches
 from twlab.core.config import ExperimentConfig, detect_device, set_global_seed
 from twlab.core.metrics import EightAxisScorecard
 from twlab.core.runner import RunArtifact, build_run_artifact
@@ -255,6 +256,12 @@ def cmd_status(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_run_all(args: argparse.Namespace) -> int:
+    summary = run_all_local_batches(runs_dir=Path(args.runs_dir), seed=args.seed)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="twlab", description="Tensor World Lab standardized research CLI"
@@ -322,6 +329,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_status = sub.add_parser("status", help="Show live research status view")
     p_status.add_argument("--status-file", default="registry/status.md")
     p_status.set_defaults(func=cmd_status)
+
+    # twlab run-all
+    p_all = sub.add_parser("run-all", help="Run all local Batch 2-4 experiments (E02-E10)")
+    p_all.add_argument("--seed", type=int, default=42)
+    p_all.add_argument("--runs-dir", default="runs")
+    p_all.set_defaults(func=cmd_run_all)
 
     return parser
 

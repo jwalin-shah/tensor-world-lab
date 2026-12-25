@@ -9,7 +9,7 @@ workstreams:
     initial_deliverable: Tensor operations, Boolean/tropical/Z2 logic, and autodiff
   - id: WS02
     name: World representations and learned ontologies
-    status: scoped
+    status: active
     priority: P2
     spec: workstreams/WS02_world_representations.md
     initial_deliverable: Symbolic, graph, sparse tensor, and latent representations
@@ -21,7 +21,7 @@ workstreams:
     initial_deliverable: Transformer, BDH, recurrent, and recursive (TRM/HRM) baselines
   - id: WS04
     name: Knowledge acquisition, memory, and continual learning
-    status: scoped
+    status: active
     priority: P1
     spec: workstreams/WS04_knowledge_and_memory.md
     initial_deliverable: Retrieval, associative memory, and incremental learning
@@ -33,25 +33,25 @@ workstreams:
     initial_deliverable: Deduction, induction, abstraction, and generalization
   - id: WS06
     name: JEPA and predictive world models
-    status: scoped
+    status: active
     priority: P2
     spec: workstreams/WS06_world_models.md
     initial_deliverable: JEPA-style predictive learning
   - id: WS07
     name: Causal discovery and active experimentation
-    status: scoped
+    status: active
     priority: P2
     spec: workstreams/WS07_causal_intelligence.md
     initial_deliverable: Hidden variables, interventions, and experimentation
   - id: WS08
     name: Digital intelligence and computer use
-    status: scoped
+    status: active
     priority: P3
     spec: workstreams/WS08_digital_intelligence.md
     initial_deliverable: Terminal and computer-use environments
   - id: WS09
     name: Physical intelligence and robotics
-    status: scoped
+    status: active
     priority: P3
     spec: workstreams/WS09_physical_intelligence.md
     initial_deliverable: Simulated physical environments and sensor fusion

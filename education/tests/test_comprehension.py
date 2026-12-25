@@ -82,3 +82,31 @@ def test_ex03_forward_message_direction_and_horizon():
     np.testing.assert_allclose(out[2], [3.0, 1.0])
     np.testing.assert_allclose(out[0], [0.0, 0.0])
     assert mod.max_reachable_hops(4) == 4
+
+
+def test_ex04_hebbian_synapse_update():
+    mod = _load_module("ex04_recursive_and_hebbian", "ref04_recursive_and_hebbian")
+    sigma = np.zeros((2, 2))
+    pre = np.array([[1.0, 0.0], [1.0, 0.0]])
+    post = np.array([[0.0, 2.0], [0.0, 2.0]])
+    out = mod.hebbian_synapse_update(sigma, pre, post, decay=0.5, rate=0.1)
+    assert out[0, 1] == pytest.approx(0.2)
+    assert out[1, 0] == pytest.approx(0.0)
+
+
+def test_ex05_variance_floor_loss():
+    mod = _load_module("ex05_jepa_anticollapse", "ref05_jepa_anticollapse")
+    collapsed = np.ones((16, 4))
+    spread = np.random.default_rng(0).normal(0.0, 2.0, size=(64, 4))
+    assert mod.variance_floor_loss(collapsed) > 0.9
+    assert mod.variance_floor_loss(spread) < 0.05
+
+
+def test_ex06_select_most_informative_node():
+    mod = _load_module("ex06_causal_interventions", "ref06_causal_interventions")
+    # Star graph centered at node 2
+    skel = np.zeros((4, 4), dtype=np.int64)
+    for v in (0, 1, 3):
+        skel[2, v] = skel[v, 2] = 1
+    assert mod.select_most_informative_node(skel, set()) == 2
+

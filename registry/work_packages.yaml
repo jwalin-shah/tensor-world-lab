@@ -180,7 +180,7 @@ work_packages:
   - id: WP-011
     workstream: WS01
     priority: P1
-    status: proposed
+    status: completed
     research_objective: Differentiable rule learning via temperature-annealed SoftTensorLogicEngine.
     question: Can gradient descent on SoftTensorLogicEngine recover exact binary relational rules from positive/negative pairs?
     existing_evidence: Domingos (2025) temperature annealing hypothesis.
@@ -197,7 +197,7 @@ work_packages:
   - id: WP-012
     workstream: WS03
     priority: P1
-    status: proposed
+    status: completed
     research_objective: Test-time recursive depth scaling (TRM-style) & BDH architecture comparison on graph/grid reasoning.
     question: Does test-time recursive iteration (K_test > K_train) close the 14% OOD gap seen in RUN-001?
     existing_evidence: RUN-001 failure analysis (all failures had path_len >= 5 > K=4); TRM (2025); BDH (2025).
@@ -214,7 +214,7 @@ work_packages:
   - id: WP-013
     workstream: WS04
     priority: P1
-    status: proposed
+    status: completed
     research_objective: Implement Associative Memory & Interference benchmark (Family 6) comparing Modern Hopfield vs. external store.
     question: At what fact count does parametric/Hopfield associative recall suffer interference compared to indexed memory?
     existing_evidence: Ramsauer et al. (2020) Modern Hopfield Networks; Titans (2025).
@@ -231,7 +231,7 @@ work_packages:
   - id: WP-014
     workstream: WS05
     priority: P1
-    status: proposed
+    status: completed
     research_objective: Implement SciKnow-TWL v1 generator and independent dimensional/conservation grader.
     question: Can a procedurally parameterized scientific benchmark separate genuine law application from static QA memorization?
     existing_evidence: docs/benchmarks/scientific_knowledge_spec.md.
