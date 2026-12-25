@@ -5,7 +5,7 @@ sources:
     workstreams: [WS01, WS10]
     kind: local_repo
     title: Local tensor-logic Go verifier (Bridge architecture compiler)
-    location: /Users/jwalinshah/projects/tensor-logic
+    location: ~/projects/tensor-logic
     commit: 3a14d45
     license: MIT
     verified: true

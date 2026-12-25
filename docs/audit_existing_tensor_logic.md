@@ -1,6 +1,6 @@
 # Audit of Existing `tensor-logic` Repository
 
-**Target Repository:** `/Users/jwalinshah/projects/tensor-logic`
+**Target Repository:** `~/projects/tensor-logic`
 **Audited Commit:** `3a14d45` (`main`, clean working tree)
 **Language / Runtime:** Go (`go.mod`, binary `tlogic`)
 **License:** MIT (`README.md`)
@@ -10,7 +10,7 @@
 
 ## 1. What Was Built
 
-`/Users/jwalinshah/projects/tensor-logic` implements a **$\mathbb{Z}_2$ ($\mathrm{GF}(2)$) linear-subspace invariant prover** designed as a verification gate for the Bridge architecture compiler:
+`~/projects/tensor-logic` implements a **$\mathbb{Z}_2$ ($\mathrm{GF}(2)$) linear-subspace invariant prover** designed as a verification gate for the Bridge architecture compiler:
 
 - **`internal/tensor/tensor.go`**: State vectors as `uint64` bitmasks (`Vector`), linear transitions over $\mathbb{Z}_2$ (`Matrix` as `[]uint64`), and invariant subspaces as nullspaces of `ConstraintMatrix` ($I = \ker(C)$).
 - **`internal/prover/prover.go`**: `ProveExhaustive(T, I, dim)` checks whether $\forall v \in \ker(C),\ T v \in \ker(C)$ by iterating over all $2^{\text{dim}}$ states (hard-capped at `dim <= 20`).

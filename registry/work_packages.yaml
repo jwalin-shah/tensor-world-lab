@@ -44,7 +44,7 @@ work_packages:
     status: completed
     research_objective: Audit existing ~/projects/tensor-logic Go repository and primary literature.
     question: What does the existing tensor-logic implementation actually prove, what are its scaling limits, and how does it relate to Domingos (2025)?
-    existing_evidence: Local repo /Users/jwalinshah/projects/tensor-logic at commit 3a14d45.
+    existing_evidence: Local repo ~/projects/tensor-logic at commit 3a14d45.
     expected_deliverable: docs/audit_existing_tensor_logic.md and registry/sources.yaml.
     dependencies: []
     implementation_scope: Read-only code/test audit and literature survey.

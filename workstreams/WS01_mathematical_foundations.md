@@ -18,7 +18,7 @@
 - **Unresolved:** Training stability of soft-step Tensor Logic at low temperatures ($T < 0.05$) and scaling sparse tensor contractions to large entity sets.
 
 ## Relevant Open-Source Implementations
-- Local: `/Users/jwalinshah/projects/tensor-logic` (Go, $\mathbb{Z}_2$ verifier, audited in `docs/audit_existing_tensor_logic.md`).
+- Local: `~/projects/tensor-logic` (Go, $\mathbb{Z}_2$ verifier, audited in `docs/audit_existing_tensor_logic.md`).
 - Lab: `src/twlab/models/tensor_logic.py` (`BooleanTensorLogicEngine`, `SoftTensorLogicEngine`, `Z2SubspaceProver`).
 
 ## Reproduction Opportunities

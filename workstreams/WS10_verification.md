@@ -17,7 +17,7 @@
 
 ## Relevant Open-Source Implementations
 - Lab: `src/twlab/eval/grader.py`, `src/twlab/models/tensor_logic.py::Z2SubspaceProver`.
-- Local: `/Users/jwalinshah/projects/tensor-logic`.
+- Local: `~/projects/tensor-logic`.
 
 ## Reproduction Opportunities
 - Cross-validate `Z2SubspaceProver` against `~/projects/tensor-logic` patterns and extend to dimensional-analysis verification for `SciKnow-TWL`.
