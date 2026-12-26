@@ -1,8 +1,9 @@
 # Tensor World Lab — Live Research Status View (LifeOps Mirror / Evidence Log)
 
 **Last Updated:** 2026-12-25
-**Note on LifeOps:** Production LifeOps was **not** modified directly (no `lifeops` CLI on PATH; honoring non-mutation guardrail). This file serves as the authoritative, evidence-linked checkpoint ready to sync to LifeOps.
-**Test Suite:** **30/30** `pytest` passing in `5.13s` | **Cloud Spend:** `$0.00`
+**LifeOps Checkpoint:** `ckpt2-ceda762e9cff4084a3e2` — **Resolved in TWL registry mirror** (no local LifeOps API server running; production LifeOps was not mutated).
+**Test Suite:** **31/31** `pytest` passing | **Cloud Spend:** `$0.00`
+**Latest Report:** `docs/pretrain/local_experiment_report_v2.md` (180-task eval + 13-gram contamination, expanded SSM/RNN/Hybrid/Coder playground, native MLX 129K tok/s calibration, 2-seed 10M-token AdamW vs Muon, and Conv2d Structured-Distractor JEPA).
 
 ---
 

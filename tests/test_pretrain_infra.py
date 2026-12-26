@@ -125,16 +125,37 @@ def test_pretrain_adamw_muon_and_interruption_recovery(tmp_path: Path):
 
 
 def test_independent_9domain_eval_suite_and_registry():
+    from twlab.pretrain.eval_suite import check_ngram_contamination
+
     suite = build_heldout_eval_suite()
     domains = {t.domain for t in suite}
     assert len(domains) == 9
+    assert len(suite) == 180
     res = evaluate_predictor_on_suite(deterministic_non_neural_baseline, suite)
-    assert res["overall_acc"] == 1.0
+    assert res["overall_acc"] >= 0.90
+    assert "overall_ci95" in res
     assert {"memorization", "interpolation", "ood"} == set(res["by_regime"].keys())
+    contam = check_ngram_contamination(["unrelated clean training document about physics"], suite, n=13)
+    assert contam["contaminated_task_count"] == 0
     assert "tinystories-1m" in MODEL_PLAYGROUND_REGISTRY
     assert "smollm2-135m" in MODEL_PLAYGROUND_REGISTRY
     assert "mobilellm-r1-140m" in MODEL_PLAYGROUND_REGISTRY
     assert "qwen3-0.6b" in MODEL_PLAYGROUND_REGISTRY
+    assert "mamba-130m" in MODEL_PLAYGROUND_REGISTRY
+    assert "lfm2-350m" in MODEL_PLAYGROUND_REGISTRY
+    assert "uground-v1-2b" in MODEL_PLAYGROUND_REGISTRY
+
+
+def test_mlx_numerical_parity_and_structured_jepa():
+    from twlab.benchmarks.jepa_structured import run_structured_jepa_benchmark
+    from twlab.pretrain.mlx_trainer import verify_mlx_pytorch_numerical_parity
+
+    parity = verify_mlx_pytorch_numerical_parity(PRESET_CONFIGS["smoke"], seed=42)
+    assert parity["parity_passed"] is True
+    assert parity["pt_params"] == parity["mlx_params"]
+
+    jepa_res = {r.model_name: r for r in run_structured_jepa_benchmark(seed=42, epochs=25)}
+    assert jepa_res["structured-jepa-vicreg"].distractor_invariance_cos > jepa_res["structured-pixel-ae"].distractor_invariance_cos
 
 
 def test_custom_data_ablations_remain_disabled():

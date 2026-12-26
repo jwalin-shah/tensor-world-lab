@@ -59,12 +59,12 @@ DEFAULT_PUBLIC_MIXTURE: list[CorpusSourceSpec] = [
     ),
     CorpusSourceSpec(
         name="educational_code",
-        hf_dataset_id="HuggingFaceTB/smollm-corpus",
-        hf_config="python-edu",
+        hf_dataset_id="Avelina/python-edu-cleaned",
+        hf_config=None,
         weight=0.20,
-        license="Permissive OSS (The Stack v2 edu subset; requires S3/Software Heritage hydration or SmolLM mirror)",
-        provenance="Educational Python scripts filtered from The Stack v2",
-        contamination_risk="Low-Medium: may overlap HumanEval/MBPP-style utility functions.",
+        license="ODC-By-1.0 (hydrated python-edu Parquet)",
+        provenance="Hydrated inline-text educational Python from SmolLM python-edu (7.68M rows, edu-scored)",
+        contamination_risk="Low-Medium: may overlap HumanEval/MBPP-style utility functions; apply 13-gram decontamination.",
     ),
     CorpusSourceSpec(
         name="finemath",
