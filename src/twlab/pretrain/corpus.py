@@ -237,6 +237,50 @@ def make_local_smoke_corpus_streams(seed: int = 42) -> dict[str, Iterator[str]]:
     }
 
 
+def make_hf_streaming_iterators(
+    sources: list[CorpusSourceSpec] | None = None,
+) -> tuple[dict[str, Iterator[str]], dict[str, str]]:
+    """Open live HuggingFace streaming iterators (zero full-corpus downloads).
+
+    Returns (iterators_by_name, availability_status_by_name) so any gated or
+    unavailable dataset is logged transparently rather than silently skipped.
+    """
+    from datasets import load_dataset
+
+    sources = sources or DEFAULT_PUBLIC_MIXTURE
+    iterators: dict[str, Iterator[str]] = {}
+    status: dict[str, str] = {}
+
+    def _text_gen(ds_iter, text_fields=("text", "content", "code")) -> Iterator[str]:
+        for row in ds_iter:
+            for field in text_fields:
+                val = row.get(field)
+                if isinstance(val, str) and len(val.strip()) > 40:
+                    yield val[:8000]  # cap single doc length for balanced tokenizer sampling
+                    break
+
+    for spec in sources:
+        try:
+            kwargs: dict[str, Any] = {"split": "train", "streaming": True}
+            ds = (
+                load_dataset(spec.hf_dataset_id, spec.hf_config, **kwargs)
+                if spec.hf_config
+                else load_dataset(spec.hf_dataset_id, **kwargs)
+            )
+            it = iter(ds)
+            # Peek first row to verify actual streaming availability & schema
+            first = next(it)
+            def _chained(f=first, rest=it):
+                yield f
+                yield from rest
+
+            iterators[spec.name] = _text_gen(_chained())
+            status[spec.name] = f"ok:{spec.hf_dataset_id}/{spec.hf_config or 'default'}"
+        except Exception as exc:
+            status[spec.name] = f"unavailable:{type(exc).__name__}:{str(exc)[:120]}"
+    return iterators, status
+
+
 def save_corpus_manifest(corpus_bundle: dict[str, Any], path: Path) -> Path:
     """Save compact verifiable manifest (without dumping raw text)."""
     compact = {k: v for k, v in corpus_bundle.items() if k != "splits"}

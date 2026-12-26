@@ -116,11 +116,11 @@ MODEL_PLAYGROUND_REGISTRY: dict[str, PretrainedModelSpec] = {
     ),
     "looped-gpt-bert-babylm": PretrainedModelSpec(
         alias="looped-gpt-bert-babylm",
-        hf_id="ltg/gpt-bert-babylm-small",
+        hf_id="Survivor613/BabyLM2026-Strict-Small-looped_GPT-BERT",
         family="Looped-GPT-BERT",
-        expected_params_m=30.0,
+        expected_params_m=12.18,
         backend_support=["transformers"],
-        notes="BabyLM GPT-BERT architecture (verify custom modeling code trust_remote_code before loading).",
+        notes="12.18M params (4 physical layers x 12 loops = 48 effective depth). License not explicitly declared in HF metadata.",
     ),
 }
 
@@ -163,10 +163,34 @@ def benchmark_hf_model(
     spec = MODEL_PLAYGROUND_REGISTRY[alias]
 
     if backend == "mlx":
-        try:
-            import mlx_lm  # type: ignore # noqa: F401
-        except Exception as exc:
-            raise RuntimeError("mlx_lm is not installed locally. Install with `uv pip install mlx-lm`.") from exc
+        import mlx_lm  # type: ignore
+
+        t0 = time.perf_counter()
+        model, tok = mlx_lm.load(spec.hf_id)
+        load_sec = time.perf_counter() - t0
+
+        # Count MLX parameters via mlx.utils.tree_flatten
+        from mlx.utils import tree_flatten  # type: ignore
+
+        actual_params = sum(v.size for _, v in tree_flatten(model.parameters()))
+        prompt = "Once upon a time, a tiny robot learned to count: 1, 2, 3,"
+        t1 = time.perf_counter()
+        sample_text = mlx_lm.generate(model, tok, prompt=prompt, max_tokens=max_new_tokens, verbose=False)
+        gen_sec = max(time.perf_counter() - t1, 1e-6)
+        new_toks = max(len(tok.encode(sample_text)), 1)
+        return PlaygroundBenchmarkResult(
+            alias=spec.alias,
+            hf_id=spec.hf_id,
+            backend="mlx",
+            device="mlx-metal",
+            actual_params=int(actual_params),
+            load_seconds=round(load_sec, 3),
+            peak_rss_mb=_peak_rss_mb(),
+            prompt_latency_ms=round(gen_sec * 1000.0, 2),
+            gen_tokens_per_sec=round(new_toks / gen_sec, 2),
+            sample_output=(prompt + sample_text)[:160],
+            eval_scores={},
+        )
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
