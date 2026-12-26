@@ -100,3 +100,15 @@ experiments:
       reaches 47.2% overall on 100% unseen entities (63.3% L1, 31.7% OOD 3-hop) and 61.1% on fresh
       seen-vocab worlds (56.7% OOD 3-hop), beating 16x larger 1.8M vocab-head models while still
       trailing the 0-param deterministic symbolic solver (100.0%) on distractor-heavy binding.
+
+  - experiment_id: E13
+    work_package: WP-023
+    workstreams: [WS06, WS07, WS09, WS10]
+    status: verified_local
+    key_finding: >
+      TWL x Cyberwave local MuJoCo 4.2.0 + Cyberwave SDK 0.7.8 physical intelligence pipeline
+      (105,971 physics steps/sec on M5 Pro). Across 10 unfamiliar friction/gravity regimes (ice, Teflon,
+      rubber, Mars 3.71 m/s^2, Super-Earth 13.5 m/s^2): R0 deterministic nominal scores 10% (157.5 cm
+      err), R2 modular+MLP+verify 40% (16.8 cm), R3 JEPA world model 50% (8.7 cm), and R4 JEPA + active
+      ASID probing 80% (4.16 cm, 77.8% recovery). Interactive demo recovers from hidden mu=0.09 ice
+      overshoot to 2.03 cm verified target accuracy via 1 bounded probe (mu_hat=0.0901).

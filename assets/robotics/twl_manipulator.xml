@@ -1,0 +1,80 @@
+<mujoco model="twl_cyberwave_tabletop">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.004" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1"/>
+    <global offwidth="320" offheight="240"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512"
+             rgb1="0.88 0.90 0.93" rgb2="0.78 0.81 0.86"/>
+    <material name="table_mat" texture="grid" texrepeat="6 6" reflectance="0.05"/>
+    <material name="arm_mat" rgba="0.16 0.22 0.30 1"/>
+    <material name="joint_mat" rgba="0.90 0.45 0.15 1"/>
+    <material name="cube_mat" rgba="0.15 0.58 0.88 1"/>
+    <material name="target_mat" rgba="0.15 0.78 0.38 0.55"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 -0.4 1.6" dir="-0.2 0.2 -1" directional="true"/>
+    <camera name="overhead" pos="0.35 -0.65 0.72" xyaxes="1 0 0 0 0.65 0.76"/>
+    <camera name="side" pos="0.85 0.0 0.35" xyaxes="0 1 0 -0.35 0 0.94"/>
+
+    <!-- Tabletop surface -->
+    <geom name="table" type="box" pos="0.35 0.0 -0.02" size="0.55 0.45 0.02"
+          material="table_mat" friction="0.4 0.005 0.0001" solref="0.015 1.0"/>
+
+    <!-- Target zone visual marker (non-colliding) -->
+    <site name="target_zone" type="cylinder" pos="0.48 0.12 0.002" size="0.045 0.002"
+          rgba="0.15 0.78 0.38 0.65"/>
+
+    <!-- 3-axis Cartesian + Yaw + Parallel-Jaw Manipulator (SO-101/gantry compatible workspace) -->
+    <body name="arm_base" pos="0.0 0.0 0.0">
+      <geom name="base_pillar" type="cylinder" pos="0 0 0.06" size="0.045 0.06" material="arm_mat"/>
+      <body name="link_x" pos="0 0 0.22">
+        <joint name="joint_x" type="slide" axis="1 0 0" range="0.0 0.72" damping="8.0"/>
+        <geom name="rail_x" type="capsule" fromto="-0.02 0 0 0.02 0 0" size="0.018" material="joint_mat"/>
+        <body name="link_y" pos="0 0 0">
+          <joint name="joint_y" type="slide" axis="0 1 0" range="-0.32 0.32" damping="8.0"/>
+          <geom name="rail_y" type="capsule" fromto="0 -0.02 0 0 0.02 0" size="0.016" material="arm_mat"/>
+          <body name="link_z" pos="0 0 0">
+            <joint name="joint_z" type="slide" axis="0 0 1" range="-0.195 0.16" damping="10.0"/>
+            <geom name="wrist_col" type="cylinder" pos="0 0 -0.01" size="0.018 0.03" material="arm_mat"/>
+            <body name="ee_body" pos="0 0 -0.04">
+              <joint name="joint_yaw" type="hinge" axis="0 0 1" range="-3.14 3.14" damping="2.0"/>
+              <site name="ee_site" pos="0 0 -0.025" size="0.008" rgba="0.95 0.25 0.25 1"/>
+              <geom name="palm" type="box" pos="0 0 0" size="0.032 0.014 0.010" material="joint_mat"/>
+              <body name="finger_left" pos="0 0.022 -0.026">
+                <joint name="gripper_left" type="slide" axis="0 -1 0" range="0.0 0.022" damping="4.0"/>
+                <geom name="finger_l_geom" type="box" size="0.010 0.005 0.022" material="arm_mat"
+                      friction="1.2 0.01 0.001" condim="4"/>
+              </body>
+              <body name="finger_right" pos="0 -0.022 -0.026">
+                <joint name="gripper_right" type="slide" axis="0 1 0" range="0.0 0.022" damping="4.0"/>
+                <geom name="finger_r_geom" type="box" size="0.010 0.005 0.022" material="arm_mat"
+                      friction="1.2 0.01 0.001" condim="4"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Dynamic manipulation cube -->
+    <body name="obj_cube" pos="0.28 0.0 0.025">
+      <freejoint name="obj_free"/>
+      <geom name="obj_geom" type="box" size="0.025 0.025 0.025" mass="0.25"
+            material="cube_mat" friction="0.4 0.005 0.0001" solref="0.015 1.0" condim="4"/>
+      <site name="obj_site" pos="0 0 0" size="0.006" rgba="1 1 0 1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_x" joint="joint_x" kp="450" kv="45" forcerange="-80 80"/>
+    <position name="act_y" joint="joint_y" kp="450" kv="45" forcerange="-80 80"/>
+    <position name="act_z" joint="joint_z" kp="500" kv="50" forcerange="-90 90"/>
+    <position name="act_yaw" joint="joint_yaw" kp="60" kv="8" forcerange="-15 15"/>
+    <position name="act_grip_l" joint="gripper_left" kp="220" kv="20" forcerange="-35 35"/>
+    <position name="act_grip_r" joint="gripper_right" kp="220" kv="20" forcerange="-35 35"/>
+  </actuator>
+</mujoco>
