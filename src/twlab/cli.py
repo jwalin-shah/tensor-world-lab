@@ -262,6 +262,25 @@ def cmd_run_all(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ckpt_inspect(args: argparse.Namespace) -> int:
+    from tokenizers import Tokenizer
+    from twlab.pretrain.checkpoint_playground import (
+        evaluate_mlx_full_180_suite,
+        generate_from_mlx_checkpoint,
+        load_mlx_checkpoint,
+    )
+
+    model = load_mlx_checkpoint(Path(args.ckpt), preset=args.preset)
+    tok = Tokenizer.from_file(args.tokenizer)
+    out: dict[str, Any] = {"checkpoint": args.ckpt, "preset": args.preset}
+    if args.prompt:
+        out["generation"] = generate_from_mlx_checkpoint(model, tok, args.prompt, max_new_tokens=args.max_tokens)
+    if args.eval_180:
+        out["eval_180"] = evaluate_mlx_full_180_suite(model, tok)
+    print(json.dumps(out, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="twlab", description="Tensor World Lab standardized research CLI"
@@ -335,6 +354,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_all.add_argument("--seed", type=int, default=42)
     p_all.add_argument("--runs-dir", default="runs")
     p_all.set_defaults(func=cmd_run_all)
+
+    # twlab ckpt-inspect
+    p_ckpt = sub.add_parser("ckpt-inspect", help="Interactive MLX checkpoint playground & 180-task evaluator")
+    p_ckpt.add_argument("--ckpt", required=True, help="Path to .safetensors checkpoint")
+    p_ckpt.add_argument("--tokenizer", default="runs/pretrain_hf_tok_study/tokenizers/bpe_8192.json")
+    p_ckpt.add_argument("--preset", default="10m", choices=["10m", "30m", "125m", "smoke"])
+    p_ckpt.add_argument("--prompt", default="", help="Prompt to generate from")
+    p_ckpt.add_argument("--max-tokens", type=int, default=40)
+    p_ckpt.add_argument("--eval-180", action="store_true", help="Run full 180-task 9-domain evaluation")
+    p_ckpt.set_defaults(func=cmd_ckpt_inspect)
 
     return parser
 
