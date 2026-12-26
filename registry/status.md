@@ -1,9 +1,9 @@
 # Tensor World Lab — Live Research Status View (LifeOps Mirror / Evidence Log)
 
-**Last Updated:** 2026-12-25
-**LifeOps Checkpoints:** `ckpt2-ceda762e9cff4084a3e2` & `ckpt2-d6e7e9ecdbba4c9da328` — **Synchronized in TWL registry mirror** (no local LifeOps API server running; production LifeOps was not mutated).
-**Test Suite:** **33/33** `pytest` passing | **Cloud Spend:** `$0.00`
-**Latest Reports:** `docs/pretrain/track_c_100m_mlx_report.md` (Track C **COMPLETE**: 285.8M tokens trained locally on MLX for `$0`; AdamW 100M fresh hit `4.148` val loss / `55%` MC at `128.7K tok/s`, beating constant-LR Muon `4.802` at equal wall-clock 777s and crushing 500K repeated data `10.419`), `docs/pretrain/tracks_a_b_d_report.md`, and `docs/pretrain/local_experiment_report_v2.md`.
+**Last Updated:** 2026-12-26
+**LifeOps Checkpoints:** `ckpt2-ceda762e9cff4084a3e2`, `ckpt2-d6e7e9ecdbba4c9da328`, `ckpt2-22485ed7fb4443bf9692`, & `ckpt2-38bde4fc439c464f8d4d` — **Synchronized in TWL registry mirror** (production LifeOps untouched).
+**Test Suite:** **35/35** `pytest` passing | **Cloud Spend:** `$0.00` (0 DigitalOcean droplets launched)
+**Latest Reports:** `docs/pretrain/gpu_bench_v2_and_knowledge_separation.md` (repaired `twl-gpu-bench` v2 with true OS multiprocessing `B05` & full-10M horizontal fusion `B07` at `121.6K tok/s`, completed `edu_vs_exec`, and 40-world randomized external-knowledge 4-kind separation), `docs/pretrain/checkpoint_and_visual_pusht_report.md`, & `docs/pretrain/track_c_100m_mlx_report.md`.
 
 ---
 
