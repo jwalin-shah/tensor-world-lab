@@ -1,9 +1,9 @@
 # Tensor World Lab — Live Research Status View (LifeOps Mirror / Evidence Log)
 
 **Last Updated:** 2026-12-25
-**LifeOps Checkpoint:** `ckpt2-ceda762e9cff4084a3e2` — **Resolved in TWL registry mirror** (no local LifeOps API server running; production LifeOps was not mutated).
-**Test Suite:** **31/31** `pytest` passing | **Cloud Spend:** `$0.00`
-**Latest Report:** `docs/pretrain/local_experiment_report_v2.md` (180-task eval + 13-gram contamination, expanded SSM/RNN/Hybrid/Coder playground, native MLX 129K tok/s calibration, 2-seed 10M-token AdamW vs Muon, and Conv2d Structured-Distractor JEPA).
+**LifeOps Checkpoints:** `ckpt2-ceda762e9cff4084a3e2` & `ckpt2-d6e7e9ecdbba4c9da328` — **Synchronized in TWL registry mirror** (no local LifeOps API server running; production LifeOps was not mutated).
+**Test Suite:** **33/33** `pytest` passing | **Cloud Spend:** `$0.00`
+**Latest Reports:** `docs/pretrain/tracks_a_b_d_report.md` (Tracks A/B/D complete; Track C 100M-token MLX study running live, crossed 10M tokens at 128.5K tok/s, val_loss 4.84, 50% MC probe) & `docs/pretrain/local_experiment_report_v2.md`.
 
 ---
 
