@@ -112,3 +112,16 @@ experiments:
       err), R2 modular+MLP+verify 40% (16.8 cm), R3 JEPA world model 50% (8.7 cm), and R4 JEPA + active
       ASID probing 80% (4.16 cm, 77.8% recovery). Interactive demo recovers from hidden mu=0.09 ice
       overshoot to 2.03 cm verified target accuracy via 1 bounded probe (mu_hat=0.0901).
+
+  - experiment_id: E14
+    work_package: WP-024
+    workstreams: [WS06, WS07, WS09, WS11]
+    status: verified_local
+    key_finding: >
+      Expanded 1,984-episode 6-mechanism MuJoCo dataset (TWL-PhysBench-2K) generated and evaluated locally
+      in 9.44s: table-boundary curation eliminated E13 table-fall outliers (0.698m -> 0.145m OOD MAE);
+      2-body collision MLP beat analytical 1D momentum on hidden mass inference (10.0g vs 17.1g MAE);
+      34.8K-param Temporal Visual-JEPA tracked RGB blocks across full occlusion at 3.30 cm MAE (9.1x better
+      than 29.90 cm per-frame detector); and on a 60-episode 5-seed OOD manipulation benchmark, 1K-ep learned
+      blind R2 scored only 15.0% whereas 1K-ep learned + 1 active ASID probe (R4) reached 86.7% [75.8, 93.1]
+      with 3.70 cm mean error.

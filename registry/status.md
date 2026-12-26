@@ -2,8 +2,8 @@
 
 **Last Updated:** 2026-12-26
 **LifeOps Checkpoints:** `ckpt2-ceda762e9cff4084a3e2`, `ckpt2-d6e7e9ecdbba4c9da328`, `ckpt2-22485ed7fb4443bf9692`, `ckpt2-38bde4fc439c464f8d4d`, `ckpt2-4131f972a5e14f70bc8f`, `ckpt2-b0b2baa615f044e0a069`, & `ckpt2-1c202cb376cc4dd4b03f` — **Synchronized in TWL registry mirror** (production LifeOps untouched).
-**Test Suite:** **38/38** `pytest` passing | **Cloud Spend:** `$0.00` (0 DigitalOcean droplets launched)
-**Latest Reports:** `docs/robotics/cyberwave_physical_intelligence_report.md` (**TWL × Cyberwave**: local `mujoco==4.2.0` + `cyberwave==0.7.8` pipeline at `105,971 steps/sec`, Gravity/Friction learning curves + JEPA ablations, R0 `10%` → R2 `40%` → R3-JEPA `50%` → **R4-Active `80%`**, and interactive HTML demo recovering on hidden `μ=0.09` ice to `2.03 cm` error), `docs/pretrain/operator_mechanics_100k_1m_report.md` (**E12**), `docs/pretrain/gpu_bench_v2_and_knowledge_separation.md`.
+**Test Suite:** **40/40** `pytest` passing | **Cloud Spend:** `$0.00` (0 DigitalOcean droplets launched)
+**Latest Reports:** `docs/robotics/expanded_physbench_and_100b_scaling_analysis.md` (**E14**: 1,984-episode 6-mechanism MuJoCo dataset in `9.44s`, 2-body collision MLP `10.0g` mass MAE beating analytical `17.1g`, Visual-JEPA RGB occlusion `3.30 cm` vs `29.90 cm`, and 60-ep 5-seed **R4 reaching `86.7%` `[75.8, 93.1]` / `3.70 cm` error**), `docs/robotics/cyberwave_physical_intelligence_report.md` (**E13**), `docs/pretrain/operator_mechanics_100k_1m_report.md` (**E12**).
 
 ---
 
