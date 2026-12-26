@@ -3,7 +3,7 @@
 **Last Updated:** 2026-12-25
 **LifeOps Checkpoints:** `ckpt2-ceda762e9cff4084a3e2` & `ckpt2-d6e7e9ecdbba4c9da328` — **Synchronized in TWL registry mirror** (no local LifeOps API server running; production LifeOps was not mutated).
 **Test Suite:** **33/33** `pytest` passing | **Cloud Spend:** `$0.00`
-**Latest Reports:** `docs/pretrain/tracks_a_b_d_report.md` (Tracks A/B/D complete; Track C 100M-token MLX study running live, crossed 10M tokens at 128.5K tok/s, val_loss 4.84, 50% MC probe) & `docs/pretrain/local_experiment_report_v2.md`.
+**Latest Reports:** `docs/pretrain/track_c_100m_mlx_report.md` (Track C **COMPLETE**: 285.8M tokens trained locally on MLX for `$0`; AdamW 100M fresh hit `4.148` val loss / `55%` MC at `128.7K tok/s`, beating constant-LR Muon `4.802` at equal wall-clock 777s and crushing 500K repeated data `10.419`), `docs/pretrain/tracks_a_b_d_report.md`, and `docs/pretrain/local_experiment_report_v2.md`.
 
 ---
 
