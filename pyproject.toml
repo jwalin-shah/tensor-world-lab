@@ -23,6 +23,7 @@ dev = [
 
 [project.scripts]
 twlab = "twlab.cli:main"
+twl-gpu-bench = "twlab.benchmarks.gpu_bench:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
