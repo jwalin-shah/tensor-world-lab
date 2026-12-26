@@ -88,3 +88,15 @@ experiments:
       Under Earth-to-Mars gravity/length OOD shift, unconstrained-mlp-dynamics (2,594 params) explodes to
       0.7018 MSE (29.99% energy drift), whereas physics-informed-symplectic (74 params) achieves 0.00024 MSE
       (4.75% energy drift).
+
+  - experiment_id: E12
+    work_package: WP-022
+    workstreams: [WS03, WS04, WS05]
+    status: verified_local
+    key_finding: >
+      100K & 1M MLX operator-mechanics study on randomized unseen-entity worlds (E30..E59 + OOD 3-hop):
+      standard vocab-softmax Transformers hit 0.0% on unseen entity/value tokens even with retrieval,
+      whereas adding a Context-Pointer Copy Head + Recurrent Depth (100k_rec_ret_pointer, 111K params)
+      reaches 47.2% overall on 100% unseen entities (63.3% L1, 31.7% OOD 3-hop) and 61.1% on fresh
+      seen-vocab worlds (56.7% OOD 3-hop), beating 16x larger 1.8M vocab-head models while still
+      trailing the 0-param deterministic symbolic solver (100.0%) on distractor-heavy binding.

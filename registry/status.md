@@ -2,8 +2,8 @@
 
 **Last Updated:** 2026-12-26
 **LifeOps Checkpoints:** `ckpt2-ceda762e9cff4084a3e2`, `ckpt2-d6e7e9ecdbba4c9da328`, `ckpt2-22485ed7fb4443bf9692`, & `ckpt2-38bde4fc439c464f8d4d` — **Synchronized in TWL registry mirror** (production LifeOps untouched).
-**Test Suite:** **35/35** `pytest` passing | **Cloud Spend:** `$0.00` (0 DigitalOcean droplets launched)
-**Latest Reports:** `docs/pretrain/gpu_bench_v2_and_knowledge_separation.md` (repaired `twl-gpu-bench` v2 with true OS multiprocessing `B05` & full-10M horizontal fusion `B07` at `121.6K tok/s`, completed `edu_vs_exec`, and 40-world randomized external-knowledge 4-kind separation), `docs/pretrain/checkpoint_and_visual_pusht_report.md`, & `docs/pretrain/track_c_100m_mlx_report.md`.
+**Test Suite:** **36/36** `pytest` passing | **Cloud Spend:** `$0.00` (0 DigitalOcean droplets launched)
+**Latest Reports:** `docs/pretrain/operator_mechanics_100k_1m_report.md` (**E12** 100K & 1M MLX operator-mechanics study: exposed vocab-softmax `0%` unseen-entity wall and showed `100k_rec_ret_pointer` [111K params] reaches `47.2%` on 100% unseen entities & `31.7%` unseen OOD 3-hop / `56.7%` seen-vocab OOD 3-hop), `docs/pretrain/gpu_bench_v2_and_knowledge_separation.md`, `docs/pretrain/checkpoint_and_visual_pusht_report.md`, & `docs/pretrain/track_c_100m_mlx_report.md`.
 
 ---
 
