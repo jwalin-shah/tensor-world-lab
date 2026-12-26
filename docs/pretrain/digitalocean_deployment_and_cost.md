@@ -2,12 +2,18 @@
 
 > **Authorization Boundary:** Zero DigitalOcean droplets have been provisioned, zero credits have been spent, and no paid workloads have been launched. Any GPU launch requires explicit HomeBase/Bridge authorization.
 
-## 1. Local Infrastructure & Credit Audit Status
-- **`doctl` CLI:** **Not installed locally** (`which doctl` returned not found).
-- **Environment variables:** No `DIGITALOCEAN_ACCESS_TOKEN` set in shell environment.
-- **Action Required Before Cloud Launch:**
-  1. Verify DigitalOcean credit balance, expiration date, and GPU droplet eligibility in the DO Billing console (or install `brew install doctl && doctl auth init && doctl balance get`).
-  2. Verify regional availability for RTX 4000 Ada (`$0.76/hr`) or L40S (`$1.57/hr`).
+## 1. Live Infrastructure & Credit Audit Status (Verified via Infisical Read-Only GET)
+- **Credential Path:** `infisical run --env=dev --path=/providers/digitalocean` (in-memory injection only; zero keys written to disk or git).
+- **Active Droplets:** `0` running (`droplet_limit: 10`, `status: active`).
+- **Billing & Credits Finding (BLOCKER):**
+  - `account_balance` / `balance_due`: **`$0.83` (`PAST_DUE` invoice from June 2026)**; `month_to_date_usage: $0.00`, `is_trial: false`.
+  - No active promotional credit balance is visible on this team via `/v2/customers/my/balance` (verify in DO Billing UI if credits were applied to another team, and clear the `$0.83` past-due invoice before any GPU launch).
+- **Live Available Single-GPU Slugs (Verified via `/v2/sizes`):**
+  - `gpu-4000adax1-20gb` (RTX 4000 Ada 20 GB, 8 vCPU, 32 GB RAM): **`$0.76/hr`** — open in `tor1`
+  - `gpu-6000adax1-48gb` (RTX 6000 Ada 48 GB, 8 vCPU, 64 GB RAM): **`$1.57/hr`** — open in `tor1`
+  - `gpu-l40sx1-48gb` (L40S 48 GB): `$1.57/hr` — currently `0` regions with open capacity
+  - `gpu-h100x1-80gb` (H100 80 GB, 20 vCPU, 240 GB RAM): **`$4.41/hr`** — open in `ams3`, `nyc2`
+  - `gpu-h200x1-141gb` (H200 141 GB, 24 vCPU, 240 GB RAM): **`$4.47/hr`** — open in `atl1`, `nyc2`
 
 ## 2. Measured Local Apple M5 Pro Throughput (Verified Live)
 
