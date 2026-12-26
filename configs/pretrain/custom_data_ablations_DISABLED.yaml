@@ -1,0 +1,31 @@
+# Section 8: Future Custom-Data Ablation Configurations (DISABLED UNTIL PUBLIC BASELINE IS ESTABLISHED)
+# Do NOT enable or publish private/Axioms training material without explicit authorization.
+version: 1
+enabled: false
+gate_condition: "Public baseline (10M @ 100M-500M tokens on public mixture) must be verified and locked first."
+private_data_publish_policy: "NEVER commit or push private/Axioms corpora to public GitHub."
+
+ablations:
+  A_public_only:
+    enabled: false
+    pretrain_corpus: public_mixture_v1
+    posttrain_corpus: none
+    purpose: "Reference public baseline (identical to Milestone pretraining baseline)."
+
+  B_public_plus_custom_pretrain:
+    enabled: false
+    pretrain_corpus: [public_mixture_v1, custom_local_private_unset]
+    posttrain_corpus: none
+    purpose: "Measure marginal transfer gain of mixing custom data during pretraining."
+
+  C_public_pretrain_plus_custom_posttrain:
+    enabled: false
+    pretrain_corpus: public_mixture_v1
+    posttrain_corpus: custom_local_private_unset
+    purpose: "Measure marginal gain of keeping pretraining purely public and adapting via custom post-training."
+
+  D_custom_both_stages:
+    enabled: false
+    pretrain_corpus: [public_mixture_v1, custom_local_private_unset]
+    posttrain_corpus: custom_local_private_unset
+    purpose: "Test whether two-stage custom data compounds or causes overfitting/forgetting."

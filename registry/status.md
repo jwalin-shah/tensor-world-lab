@@ -1,28 +1,47 @@
-# Tensor World Lab — Live Research Status View
+# Tensor World Lab — Live Research Status View (LifeOps Mirror / Evidence Log)
 
 **Last Updated:** 2026-12-25
-**Status:** **ALL LOCAL BATCHES (Milestone 1 + Batch 2 + Batch 3 + Batch 4) COMPLETE & VERIFIED**
-**Test Suite:** `24/24` passing in `2.58s` | **Full Experiment Suite (`E02`–`E10`):** `39.22s` on Apple M5 Pro (`$0.00` cloud spend)
+**Note on LifeOps:** Production LifeOps was **not** modified directly (no `lifeops` CLI on PATH; honoring non-mutation guardrail). This file serves as the authoritative, evidence-linked checkpoint ready to sync to LifeOps.
+**Test Suite:** **30/30** `pytest` passing in `5.13s` | **Cloud Spend:** `$0.00`
 
 ---
 
-## 1. Workstream Status (All 12 Active & Verified Locally)
-| ID | Workstream | Completed Experiment(s) | Key Verified Result |
-| -- | ---------- | ----------------------- | ------------------- |
-| WS01 | Mathematical foundations | `E01`, `E02` | Exact Boolean closure 100% ID/OOD; 6-param SoftTensorLogic learns exact rule (100% OOD, `w_rev=0.009`); $O(d^3)$ GF(2) prover scales to 32+ bits |
-| WS02 | World representations | `E06` | Sparse graph matches dense tensor (100% 3-hop) at 7× less RAM; rank-8 SVD degrades 87% → 75% |
-| WS03 | Alternative architectures | `E01`, `E03` | 3-seed OOD reachability: TRM (4.2k params) **98.7%**, Adaptive-K GNN **98.7%**, Mini-BDH (1.7k params) **90.3%** vs. Fixed-K GNN **86.0%** |
-| WS04 | Knowledge & memory | `E04` | External KV 100% all axes; Modern Hopfield 41.7% post-update adaptability; Titans-surprise 100% adaptability / 94.4% retention in fixed size |
-| WS05 | Reasoning | `E01`, `E05` | `SciKnow-TWL v1` (800 items): symbolic 100% everywhere vs. memorized baseline **3.0%** on counterfactual laws |
-| WS06 | World models (JEPA) | `E07` | **Negative/nuanced result:** Pixel AE (93.1% 3-step) beat Mini-JEPA (74.4% 3-step) on low-dim mild-noise grid; motivates high-dim visual distractor test |
-| WS07 | Causal intelligence | `E08` | Passive 0% DAG recovery (SHD 3.5); Random interventions 100% (3.42 ints); Active info-gain 100% (**2.25 ints**, −34%) |
-| WS08 | Digital intelligence | `E09` | Hypothesis-Test-Verify 100% (12/12, 0 side-effects) vs. Open-Loop 25% (3/12) |
-| WS09 | Physical intelligence | `E10` | Physics-informed symplectic (74 params): **0.00024** OOD MSE (4.75% energy drift) vs. Unconstrained MLP (2,594 params): **0.7018** MSE (30.0% drift) |
-| WS10 | Verification | `E01`, `E05`, `E09` | Independent oracles, dimensional verifier, Wilson CI, ECE, and zero-side-effect sandbox checks active |
-| WS11 | Research infrastructure | `twlab` CLI | `twlab run-all`, `twlab reproduce`, 24/24 tests passing, GitHub published at `jwalin-shah/tensor-world-lab` |
-| WS12 | Education | `M01`–`M06` | 6 modules, 6 no-spoiler exercises, 6 references, 9/9 comprehension tests passing |
+## 1. Verified Results — Core Lab (WS01–WS12, `E01`–`E10`)
+- All 10 local experiments (`E01`–`E10`) verified and logged in `registry/experiments.yaml` (total runtime 39.22s on Apple M5 Pro).
+- 6 educational modules (`M01`–`M06`), 6 no-spoiler exercises, 6 references, 9/9 comprehension tests passing.
 
-## 2. Compute Consumed & Budget
-- **Cloud GPU Spend:** `$0.00` (0 cloud droplets launched).
-- **Local Compute Consumed:** ~55 seconds total across `E01`–`E10` + tests on Apple M5 Pro.
-- **Next Cloud-Gated Frontier (Optional, Requires Director Sign-off):** Full-scale TRM on ARC-AGI-1/Sudoku-Extreme, BDH-GPU at 100M–1B params, and high-dim Video/Image V-JEPA 2 on DigitalOcean L40S/H100.
+## 2. Verified Results — Small Model Pretraining Infrastructure (Sections 1–8)
+
+### Completed & Verified Locally
+1. **Exact Model Architectures (`src/twlab/pretrain/model.py`):**
+   - Tied embeddings, RoPE, RMSNorm, SwiGLU verified with exact deduplicated parameter accounting:
+     - `twl-10m`: **10,130,688** params (`vocab=8192`, `d=256`, `L=10`)
+     - `twl-30m`: **29,699,712** params (`vocab=8192`, `d=384`, `L=15`)
+     - `twl-125m`: **124,281,600** params (`vocab=8192`, `d=768`, `L=16`)
+2. **AdamW vs. Muon MPS Smoke Test (`src/twlab/pretrain/{optimizers,trainer}.py`):**
+   - Measured live on Apple M5 Pro MPS (`twl-10m`, 32,768 tokens, milestone checkpointing & resume verified):
+     - **AdamW:** `8,198 tok/s`, val loss `9.0801` → `3.9945` (4.00s)
+     - **Muon (5-step Newton-Schulz on 2D hidden weights + AdamW on emb/1D):** `8,146 tok/s`, val loss `9.0801` → `1.7603` (4.02s)
+3. **Model Playground Live Verification (`src/twlab/pretrain/playground.py`):**
+   - Loaded & evaluated `roneneldan/TinyStories-1M` via `transformers`: **3,745,984 actual params** (embedding overhead exposed!), **411.35 tok/s** CPU, **818.45 MB** peak RSS, **28.57%** on 9-domain MC suite (`40%` interpolation, `25%` OOD, `0%` arithmetic memorization).
+   - Registry wired for TinyStories 1M/8M/33M/82M, SmolLM2-135M (base/instruct), MobileLLM-R1 140M/360M, Qwen3-0.6B, Looped GPT-BERT.
+4. **Tokenizer Experiments (`src/twlab/pretrain/tokenizer_exp.py`):**
+   - Verified `HuggingFaceTB/SmolLM2-135M` (49,152 vocab): **3.20 bytes/tok** across English/Python/Math/Lean/Tool-Calls, but its embedding table alone consumes **12.58M params (61.03% of a 10M-class tied model!)**.
+   - Verified 4K/8K/16K byte-level BPE training strictly on train split (note: offline smoke subset capped at 962 merges; requires streaming real HF shards for full 4K vs 8K vs 16K divergence).
+5. **Independent 9-Domain Executable Eval Suite (`src/twlab/pretrain/eval_suite.py`):**
+   - Covers language, arithmetic (mem/interp/OOD), executable Python programming, algorithmic transfer, state tracking, logical deduction, uncertainty abstention, retrieval ranking, and tool selection. Deterministic non-neural baseline scores **100.0%** across all 16 tasks.
+6. **Public Corpus Pipeline (`src/twlab/pretrain/corpus.py`):**
+   - Streaming mixture (40/20/20/15/5%), exact SHA-256 deduplication, zero-leakage document-level splits, 100M/500M/1B/2B configs, `axioms_data_included: false`.
+7. **Custom-Data Ablations (`configs/pretrain/custom_data_ablations_DISABLED.yaml`):**
+   - Scenarios A/B/C/D scaffolded and **explicitly disabled** (`enabled: false`) until public baseline is established.
+
+### Proposals / Pending Execution (Not Yet Executed)
+- **Real HuggingFace streaming corpus pull** (requires `uv pip install datasets` to stream FineWeb-Edu / FinePDFs-Edu / python-edu / FineMath / Cosmopedia shards for full 4K/8K/16K tokenizer & 100M-token `twl-10m` run).
+- **MLX backend benchmarks** (requires `uv pip install mlx mlx-lm`).
+- **Full playground sweep** across SmolLM2-135M, MobileLLM-R1 140M/360M, Qwen3-0.6B.
+- **DigitalOcean credit check & capped 2M-token CUDA calibration** (`scripts/do_pretrain_bootstrap.sh`; requires `doctl` / billing console check + explicit HomeBase/Bridge authorization).
+
+## 3. Current Blockers
+1. `datasets`, `mlx`, `mlx-lm` not yet installed in local Python environment.
+2. `doctl` not installed / no `DIGITALOCEAN_ACCESS_TOKEN` set — cannot programmatically query DO credit expiration or GPU quota yet.
+3. Production `lifeops` CLI not on PATH — status mirrored cleanly in `registry/status.md`.

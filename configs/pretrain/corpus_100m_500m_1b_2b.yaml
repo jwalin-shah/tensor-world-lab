@@ -1,0 +1,35 @@
+# Section 3: Public Pretraining Corpus Mixture & Token-Budget Configurations
+# Strictly public baseline — custom Axioms data is EXCLUDED.
+version: 1
+axioms_data_included: false
+deduplication: exact_sha256_normalized
+split_granularity: document_level
+
+mixture_weights:
+  fineweb_edu: 0.40
+  finepdfs_edu: 0.20
+  educational_code: 0.20
+  finemath: 0.15
+  cosmopedia: 0.05
+
+budgets:
+  100m:
+    target_tokens: 100000000
+    val_fraction: 0.01
+    test_fraction: 0.01
+    recommended_model: twl-10m
+  500m:
+    target_tokens: 500000000
+    val_fraction: 0.005
+    test_fraction: 0.005
+    recommended_model: twl-10m
+  1b:
+    target_tokens: 1000000000
+    val_fraction: 0.002
+    test_fraction: 0.002
+    recommended_model: twl-30m
+  2b:
+    target_tokens: 2000000000
+    val_fraction: 0.002
+    test_fraction: 0.002
+    recommended_model: twl-125m
