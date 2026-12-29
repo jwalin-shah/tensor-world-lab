@@ -1,0 +1,81 @@
+{
+  "vectorized_bmm": {
+    "K4": {
+      "K_models": 4,
+      "agg_tok_per_sec": 1929374.0,
+      "per_model_tok_per_sec": 482343.5,
+      "peak_vram_gib": 5.03,
+      "last_loss": 8.4474
+    },
+    "K8": {
+      "K_models": 8,
+      "agg_tok_per_sec": 2039668.6,
+      "per_model_tok_per_sec": 254958.6,
+      "peak_vram_gib": 10.03,
+      "last_loss": 8.47
+    }
+  },
+  "batch_and_precision_checks": {
+    "fp32_master_bs32_ga1_cpu_shard": {
+      "tok_per_sec": 491474.6,
+      "compile_warmup_s": 28.46,
+      "loss_start": 8.2638,
+      "loss_end": 7.6141
+    },
+    "fp32_master_bs32_ga1_gpu_shard": {
+      "tok_per_sec": 492013.6,
+      "compile_warmup_s": 0.34,
+      "loss_start": 8.2637,
+      "loss_end": 7.614
+    },
+    "fp32_master_bs16_ga2_gpu_shard": {
+      "tok_per_sec": 462169.5,
+      "compile_warmup_s": 36.04,
+      "loss_start": 8.2637,
+      "loss_end": 7.6153
+    },
+    "pure_bf16_params_bs32_ga1": {
+      "tok_per_sec": 532462.6,
+      "compile_warmup_s": 34.24,
+      "loss_start": 8.2762,
+      "loss_end": 7.6159
+    }
+  },
+  "checkpoint_stall": {
+    "sync_save_s": 0.356,
+    "async_main_thread_stall_s": 0.264,
+    "speedup_x": 1.35
+  },
+  "top5_bottlenecks_125m_bs32": [
+    {
+      "op": "aten::mm",
+      "cuda_ms": 160.4,
+      "pct_cuda_time": 25.55,
+      "calls": 1455
+    },
+    {
+      "op": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+      "cuda_ms": 52.91,
+      "pct_cuda_time": 8.43,
+      "calls": 485
+    },
+    {
+      "op": "aten::_cudnn_attention_backward",
+      "cuda_ms": 45.58,
+      "pct_cuda_time": 7.26,
+      "calls": 80
+    },
+    {
+      "op": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT",
+      "cuda_ms": 43.98,
+      "pct_cuda_time": 7.01,
+      "calls": 320
+    },
+    {
+      "op": "cudnn_generated_fort_native_sdpa_sm90_flash_bprop_wgmma_f16_knob_2_64x",
+      "cuda_ms": 34.49,
+      "pct_cuda_time": 5.49,
+      "calls": 80
+    }
+  ]
+}
