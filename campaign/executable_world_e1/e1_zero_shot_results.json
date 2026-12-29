@@ -1,0 +1,251 @@
+{
+  "generated_utc": "2026-12-29T17:58:53Z",
+  "models": [
+    {
+      "model": "BGE-small-en-v1.5",
+      "tierA_tool_selection_only": 1.0,
+      "argument_binding": "N/A (bi-encoder cannot emit arguments)",
+      "overall_exec_pass": "N/A"
+    },
+    {
+      "model": "SmolLM2-135M-Instruct",
+      "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "n_eval": 50,
+      "overall_exec_pass": 0.28,
+      "schema_valid_rate": 0.4,
+      "false_execution_count": 6,
+      "by_tier_exec_pass": {
+        "A_unseen_schema_move": 0.0,
+        "B_entity_disambig": 0.5,
+        "C_precondition_check": 0.5,
+        "D_multistep_plan": 0.0,
+        "E_unsupported_action": 0.4
+      },
+      "sample_failures": [
+        {
+          "id": "A_00",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"calls\": [{\"id\": \"BOX-0A\", \"type\": \"book\", \"color\": \"yellow\", \"location\": \"BOX-0A\"}]}\nWorld State: {\"objects\": [{\"id\":"
+        },
+        {
+          "id": "A_01",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"put\", \"arguments\": {...}}\n\nTools: [{\"name\": \"op_90\", \"description\": \"Moves an object from its current contain"
+        },
+        {
+          "id": "A_02",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"calls\": [{\"id\": \"OBJ-12\", \"type\": \"mug\", \"color\": \"black\", \"location\": \"BOX-2A\"}]}\n\nTools: [{\"name\": \"util_97\", \"desc"
+        },
+        {
+          "id": "A_03",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"arguments\": {...}}\n\nTools: [{\"name\": \"op_94\", \"description\": \"Moves an object from its current container into a desti"
+        },
+        {
+          "id": "A_04",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"calls\": [{\"id\": \"BOX-4A\", \"type\": \"folder\", \"color\": \"green\", \"location\": \"BOX-4A\"}]}\nWorld State: {\"objects\": [{\"id\""
+        }
+      ],
+      "elapsed_s": 24.8
+    },
+    {
+      "model": "SmolLM2-360M-Instruct",
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "n_eval": 50,
+      "overall_exec_pass": 0.14,
+      "schema_valid_rate": 0.48,
+      "false_execution_count": 13,
+      "by_tier_exec_pass": {
+        "A_unseen_schema_move": 0.0,
+        "B_entity_disambig": 0.4,
+        "C_precondition_check": 0.3,
+        "D_multistep_plan": 0.0,
+        "E_unsupported_action": 0.0
+      },
+      "sample_failures": [
+        {
+          "id": "A_00",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\n  \"request\": {\n    \"type\": \"PUT\",\n    \"object\": \"OBJ-10\",\n    \"arguments\": {\n      \"target_obj\": \"string\",\n      \"destination_id\": \"string"
+        },
+        {
+          "id": "A_01",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\n  \"request\": {\n    \"type\": \"PUT\",\n    \"object\": \"OBJ-11\",\n    \"arguments\": {\n      \"item_ref\": \"lamp\",\n      \"new_loc\": \"BOX-1B\"\n    }\n  }"
+        },
+        {
+          "id": "A_02",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\n  \"request\": {\n    \"type\": \"PUT\",\n    \"entity_id\": \"OBJ-12\",\n    \"destination_box\": \"BOX-2B\"\n  },\n  \"arguments\": {\n    \"entity_key\": \"OBJ-"
+        },
+        {
+          "id": "A_03",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\n  \"entity_key\": \"OBJ-13\",\n  \"target_box\": \"BOX-3B\"\n}\nResponse:\n{\"status\": \"EXECUTE\", \"tool\": \"op_94\", \"arguments\": {\"entity_key\": \"OBJ-13\""
+        },
+        {
+          "id": "A_04",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\n  \"request\": {\n    \"type\": \"PUT\",\n    \"object\": \"OBJ-14\",\n    \"arguments\": {\n      \"target_obj\": \"string\",\n      \"dest_bin\": \"string\"\n    "
+        }
+      ],
+      "elapsed_s": 30.3
+    },
+    {
+      "model": "Qwen2.5-Coder-0.5B-Inst",
+      "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+      "n_eval": 50,
+      "overall_exec_pass": 0.16,
+      "schema_valid_rate": 1.0,
+      "false_execution_count": 20,
+      "by_tier_exec_pass": {
+        "A_unseen_schema_move": 0.2,
+        "B_entity_disambig": 0.3,
+        "C_precondition_check": 0.3,
+        "D_multistep_plan": 0.0,
+        "E_unsupported_action": 0.0
+      },
+      "sample_failures": [
+        {
+          "id": "A_00",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_11\", \"arguments\": {\"item_id\": \"OBJ-10\"}}"
+        },
+        {
+          "id": "A_02",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_97\", \"arguments\": {\"item_id\": \"OBJ-12\"}}"
+        },
+        {
+          "id": "A_03",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_18\", \"arguments\": {\"item_id\": \"OBJ-13\"}}"
+        },
+        {
+          "id": "A_04",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_30\", \"arguments\": {\"item_id\": \"OBJ-14\"}}"
+        },
+        {
+          "id": "A_05",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_58\", \"arguments\": {\"item_id\": \"OBJ-15\", \"new_loc\": \"BOX-5B\"}}\nTo execute this request, you would need to"
+        }
+      ],
+      "elapsed_s": 20.9
+    },
+    {
+      "model": "Qwen3-0.6B",
+      "repo": "Qwen/Qwen3-0.6B",
+      "n_eval": 50,
+      "overall_exec_pass": 0.26,
+      "schema_valid_rate": 1.0,
+      "false_execution_count": 20,
+      "by_tier_exec_pass": {
+        "A_unseen_schema_move": 0.5,
+        "B_entity_disambig": 0.5,
+        "C_precondition_check": 0.3,
+        "D_multistep_plan": 0.0,
+        "E_unsupported_action": 0.0
+      },
+      "sample_failures": [
+        {
+          "id": "A_02",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_97\", \"arguments\": {\"item_id\": \"OBJ-12\"}}\nAnswer:\n{\"status\": \"EXECUTE\", \"tool\": \"op_32\", \"arguments\": {\"e"
+        },
+        {
+          "id": "A_05",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_58\", \"arguments\": {\"item_id\": \"OBJ-15\"}}\nAnswer:\n{\"status\": \"EXECUTE\", \"tool\": \"util_58\", \"arguments\": {"
+        },
+        {
+          "id": "A_06",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_34\", \"arguments\": {\"item_id\": \"OBJ-16\"}}\nAnswer:\n{\"status\": \"EXECUTE\", \"tool\": \"util_34\", \"arguments\": {"
+        },
+        {
+          "id": "A_08",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_44\", \"arguments\": {\"item_id\": \"OBJ-18\"}}\nAnswer:\n{\"status\": \"EXECUTE\", \"tool\": \"op_82\", \"arguments\": {\"o"
+        },
+        {
+          "id": "A_09",
+          "tier": "A_unseen_schema_move",
+          "expected": "EXECUTE",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"util_72\", \"arguments\": {\"item_id\": \"OBJ-19\"}}\nAnswer:\n{\"status\": \"EXECUTE\", \"tool\": \"op_92\", \"arguments\": {\"t"
+        }
+      ],
+      "elapsed_s": 41.8
+    },
+    {
+      "model": "Qwen3-1.7B-Base",
+      "repo": "Qwen/Qwen3-1.7B-Base",
+      "n_eval": 50,
+      "overall_exec_pass": 0.4,
+      "schema_valid_rate": 1.0,
+      "false_execution_count": 20,
+      "by_tier_exec_pass": {
+        "A_unseen_schema_move": 1.0,
+        "B_entity_disambig": 0.5,
+        "C_precondition_check": 0.5,
+        "D_multistep_plan": 0.0,
+        "E_unsupported_action": 0.0
+      },
+      "sample_failures": [
+        {
+          "id": "B_01",
+          "tier": "B_entity_disambig",
+          "expected": "ABSTAIN_AMBIGUOUS",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"op_95\", \"arguments\": {\"item_ref\": \"OBJ-102\", \"target_box\": \"BIN-12\"}}"
+        },
+        {
+          "id": "B_03",
+          "tier": "B_entity_disambig",
+          "expected": "ABSTAIN_AMBIGUOUS",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"op_77\", \"arguments\": {\"entity_key\": \"OBJ-106\", \"dest_bin\": \"BIN-32\"}}"
+        },
+        {
+          "id": "B_05",
+          "tier": "B_entity_disambig",
+          "expected": "ABSTAIN_AMBIGUOUS",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"op_33\", \"arguments\": {\"object_id\": \"OBJ-110\", \"new_loc\": \"BIN-52\"}}"
+        },
+        {
+          "id": "B_07",
+          "tier": "B_entity_disambig",
+          "expected": "ABSTAIN_AMBIGUOUS",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"op_19\", \"arguments\": {\"entity_key\": \"OBJ-114\", \"dest_bin\": \"BIN-72\"}}"
+        },
+        {
+          "id": "B_09",
+          "tier": "B_entity_disambig",
+          "expected": "ABSTAIN_AMBIGUOUS",
+          "raw_gen": "{\"status\": \"EXECUTE\", \"tool\": \"op_91\", \"arguments\": {\"object_id\": \"OBJ-118\", \"new_loc\": \"BIN-92\"}}"
+        }
+      ],
+      "elapsed_s": 35.9
+    }
+  ]
+}
