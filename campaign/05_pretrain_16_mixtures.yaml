@@ -1,0 +1,75 @@
+# TWL Pretraining Data Mixture Discovery — 16 Candidate Mixtures (RegMix + Structured Controls)
+version: 1
+created_utc: "2026-12-29T01:55:00Z"
+screening_model: "twl-30m (29,699,712 params, vocab=8192 frozen TWL BPE)"
+screening_budget_tokens: 100000000  # 100M fresh tokens per run
+promotion_budget_tokens: 500000000  # Top-4 promoted to 500M-1B x 2 seeds, then 125M transfer check
+estimated_h200_hours:
+  screening_16_runs_mps2x: 0.65     # 1.6B total tokens @ ~0.70M real tok/s (2x MPS) = ~38 min ($2.91)
+  promotion_top4_500m_2seed: 2.00   # 4B tokens @ 0.70M tok/s = ~1.6h + eval ($8.94)
+  transfer_125m_top2_1b: 2.20       # 2B tokens @ 0.28M tok/s = ~2.0h + eval ($9.83)
+  shard_build_and_dedup_cpu: 1.00   # Streamed on H200 24 vCPUs + local Mac ($4.47)
+  total_discovery_hours: 5.85       # ~$26.15 total (<5.5% of 4-day H200 window!)
+
+sources:
+  fineweb_edu:    {repo: "HuggingFaceFW/fineweb-edu",       config: "sample-10BT",     sha: "87f09149ef47", license: "odc-by"}
+  dclm:           {repo: "mlfoundations/dclm-baseline-1.0", config: null,              sha: "a3b142c183ae", license: "cc-by-4.0"}
+  finepdfs_edu:   {repo: "HuggingFaceFW/finepdfs-edu",      config: "eng_Latn",        sha: "9cfabe2127fa", license: "odc-by"}
+  cosmopedia_v2:  {repo: "HuggingFaceTB/smollm-corpus",     config: "cosmopedia-v2",   sha: "3ba9d6057741", license: "odc-by"}
+  finemath_4plus: {repo: "HuggingFaceTB/finemath",          config: "finemath-4plus",  sha: "e92b25a61673", license: "odc-by"}
+  python_edu:     {repo: "Avelina/python-edu-cleaned",      config: null,              sha: "3fedf55e02e7", license: "odc-by"}
+  tinystories:    {repo: "roneneldan/TinyStories",          config: null,              sha: "f54c09fd2331", license: "cdla-sharing-1.0"}
+  babylm_100m:    {repo: "nilq/babylm-100M",                config: null,              sha: "a86a3e6c0c19", license: "research-mixed"}
+  wikipedia_en:   {repo: "wikimedia/wikipedia",             config: "20231101.en",     sha: "b04c8d1ceb2f", license: "cc-by-sa-3.0"}
+  twl_structured: {repo: "local:src/twlab/",                config: "procedural_v1",   sha: "repo-head",    license: "MIT"}
+
+# 16 candidate mixtures: 6 domain-anchor recipes + 10 RegMix simplex exploration points
+mixtures:
+  M01_smollm2_stage4_ref:
+    role: "Reference SmolLM2 Stage-4 mixture (web 58%, code 24%, math 14%, synth 4%)"
+    weights: {fineweb_edu: 0.23, dclm: 0.35, python_edu: 0.24, finemath_4plus: 0.14, cosmopedia_v2: 0.04}
+  M02_twl_balanced_edu:
+    role: "Existing TWL v1 balanced educational mixture"
+    weights: {fineweb_edu: 0.40, finepdfs_edu: 0.20, python_edu: 0.20, finemath_4plus: 0.15, cosmopedia_v2: 0.05}
+  M03_developmental_babylm:
+    role: "Developmental acquisition mixture (BabyLM + TinyStories + gentle Edu)"
+    weights: {babylm_100m: 0.35, tinystories: 0.25, fineweb_edu: 0.20, wikipedia_en: 0.10, python_edu: 0.05, finemath_4plus: 0.05}
+  M04_math_code_heavy:
+    role: "Mathematical & algorithmic reasoning mixture"
+    weights: {finemath_4plus: 0.35, python_edu: 0.35, finepdfs_edu: 0.15, fineweb_edu: 0.10, twl_structured: 0.05}
+  M05_synthetic_textbook:
+    role: "Synthetic textbook & pedagogical clarity mixture (Phi-style)"
+    weights: {cosmopedia_v2: 0.45, fineweb_edu: 0.20, finemath_4plus: 0.15, python_edu: 0.15, tinystories: 0.05}
+  M06_structured_world:
+    role: "Structured-world + relational reasoning + grounding mixture"
+    weights: {twl_structured: 0.25, wikipedia_en: 0.15, fineweb_edu: 0.20, python_edu: 0.20, finemath_4plus: 0.15, cosmopedia_v2: 0.05}
+  M07_web_dclm_pure:
+    role: "RegMix simplex anchor — DCLM-heavy general web"
+    weights: {dclm: 0.60, fineweb_edu: 0.25, wikipedia_en: 0.10, python_edu: 0.05}
+  M08_finepdfs_academic:
+    role: "RegMix simplex anchor — FinePDFs-Edu heavy academic/textbook"
+    weights: {finepdfs_edu: 0.45, fineweb_edu: 0.20, finemath_4plus: 0.20, python_edu: 0.15}
+  M09_code_first_transfer:
+    role: "RegMix simplex — code-first reasoning transfer hypothesis"
+    weights: {python_edu: 0.45, fineweb_edu: 0.20, dclm: 0.15, finemath_4plus: 0.15, twl_structured: 0.05}
+  M10_edu_plus_structured_10:
+    role: "RegMix — Balanced Edu + 10% structured worlds"
+    weights: {fineweb_edu: 0.30, dclm: 0.15, finepdfs_edu: 0.10, python_edu: 0.20, finemath_4plus: 0.15, twl_structured: 0.10}
+  M11_dev_to_reasoning_blend:
+    role: "RegMix — TinyStories + Cosmopedia + Math/Code blend"
+    weights: {tinystories: 0.15, cosmopedia_v2: 0.20, fineweb_edu: 0.20, python_edu: 0.20, finemath_4plus: 0.20, twl_structured: 0.05}
+  M12_wiki_grounded_edu:
+    role: "RegMix — Wikipedia factual anchor + Edu + Code"
+    weights: {wikipedia_en: 0.25, fineweb_edu: 0.25, dclm: 0.15, python_edu: 0.20, finemath_4plus: 0.15}
+  M13_smollm2_plus_finepdfs:
+    role: "RegMix — SmolLM2 Stage-4 + FinePDFs-Edu"
+    weights: {fineweb_edu: 0.20, dclm: 0.25, finepdfs_edu: 0.15, python_edu: 0.20, finemath_4plus: 0.15, cosmopedia_v2: 0.05}
+  M14_high_diversity_uniform:
+    role: "RegMix — Near-uniform 10-source diversity control"
+    weights: {fineweb_edu: 0.12, dclm: 0.12, finepdfs_edu: 0.10, cosmopedia_v2: 0.10, finemath_4plus: 0.12, python_edu: 0.12, tinystories: 0.08, babylm_100m: 0.08, wikipedia_en: 0.08, twl_structured: 0.08}
+  M15_no_code_ablation:
+    role: "Ablation — zero code (isolates code contribution to reasoning)"
+    weights: {fineweb_edu: 0.35, dclm: 0.25, finepdfs_edu: 0.15, finemath_4plus: 0.15, cosmopedia_v2: 0.10}
+  M16_no_math_ablation:
+    role: "Ablation — zero math (isolates math contribution to reasoning)"
+    weights: {fineweb_edu: 0.35, dclm: 0.25, finepdfs_edu: 0.15, python_edu: 0.20, cosmopedia_v2: 0.05}

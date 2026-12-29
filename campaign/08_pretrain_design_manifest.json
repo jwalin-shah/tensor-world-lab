@@ -1,0 +1,201 @@
+{
+  "schema_version": "2.1.0",
+  "campaign": "TWL-96h-Stage-Gated-Foundation-and-Grounding-Campaign",
+  "project_id": "b445b431-6267-40b9-9eb0-cb166d0ed849",
+  "created_utc": "2026-12-29T02:47:00Z",
+  "status": "WAVE0_AND_WAVE1_READY_AWAITING_EXPLICIT_AUTHORIZATION",
+  "cloud_authorization_required": true,
+  "active_do_droplets": 0,
+  "hard_teardown_deadline_utc": "2027-01-02T18:00:00Z",
+  "budget_guardrails": {
+    "max_h200_hours": 96.0,
+    "hourly_rate_usd": 4.47,
+    "max_gpu_budget_usd": 429.12,
+    "remaining_credit_usd_est": 890.0,
+    "wave0_plus_wave1_hours": 12.0,
+    "wave0_plus_wave1_usd": 53.64,
+    "wave2_dynamic_pool_hours": 58.0,
+    "wave3_protected_hours": 26.0
+  },
+  "hardware": {
+    "target_droplet": "gpu-h200x1-141gb",
+    "region": "atl1",
+    "image": "gpu-h100x1-base",
+    "vram_gib": 139.8,
+    "confirmed_concurrency": 1,
+    "local_nvme_scratch_gb": 3840,
+    "remote_self_destruct_watchdog_utc": "2027-01-02T17:30:00Z"
+  },
+  "eval_split_policy": {
+    "dev_eval": {
+      "purpose": "All S1/S2/S4 promotion decisions and Wave 2 dynamic compute reallocation",
+      "bpb_dev_bytes": 1048576,
+      "per_capability_n": 200,
+      "metrics": ["dev_edu_bpb", "dev_blimp_acc", "dev_olmes_mc_acc", "dev_grounded_acc", "dev_brier", "wilson_ci95"]
+    },
+    "frozen_test_eval": {
+      "purpose": "Final unbiased reporting ONLY — touched strictly ONCE in Wave 3 (W3.3); never used for promotion or reallocation",
+      "manifest_path": "campaign/03_frozen_eval_manifest.json",
+      "bpb_test_bytes": 2097152,
+      "per_capability_n": 250
+    }
+  },
+  "checkpoint_schedule_tokens": {
+    "dense_early": [0, 1000000, 5000000, 10000000, 25000000, 50000000, 100000000],
+    "progressive_wide": [250000000, 500000000, 1000000000, 2500000000, 5000000000, 10000000000, 15000000000, 20000000000],
+    "wsd_cooldown_branches": [1000000000, 5000000000, "final"]
+  },
+  "data_and_unique_token_accounting": {
+    "proposed_reference_mixture": {
+      "name": "M_edu_base_v1",
+      "synthetic_worlds_included": false,
+      "staged_unique_tokens_wave2": 20000000000,
+      "staged_uint16_disk_gb": 40.0,
+      "sources": [
+        {"name": "dclm_baseline", "hf_repo": "mlfoundations/dclm-baseline-1.0", "weight": 0.40, "available_unique_tok_B": 3800, "staged_unique_tok_B": 8.0, "epochs_at_20B_run": 1.0},
+        {"name": "fineweb_edu", "hf_repo": "HuggingFaceFW/fineweb-edu", "weight": 0.35, "available_unique_tok_B": 1300.0, "staged_unique_tok_B": 7.0, "epochs_at_20B_run": 1.0, "note": "Uses full HuggingFaceFW/fineweb-edu shards (not capped at sample-10BT) so even 70% FineWeb-Edu Wave 2 mixtures stay at 1.0 epoch"},
+        {"name": "cosmopedia_v2", "hf_repo": "HuggingFaceTB/smollm-corpus:cosmopedia-v2", "weight": 0.10, "available_unique_tok_B": 28.0, "staged_unique_tok_B": 2.0, "epochs_at_20B_run": 1.0},
+        {"name": "finemath_4plus", "hf_repo": "HuggingFaceTB/finemath:finemath-4plus", "weight": 0.075, "available_unique_tok_B": 10.0, "staged_unique_tok_B": 1.5, "epochs_at_20B_run": 1.0},
+        {"name": "python_edu", "hf_repo": "Avelina/python-edu-cleaned", "weight": 0.075, "available_unique_tok_B": 2.0, "staged_unique_tok_B": 1.5, "epochs_at_20B_run": 1.0}
+      ]
+    },
+    "datadecide_qc7_fw3_verified": {
+      "hf_repo": "allenai/DataDecide-data-recipes",
+      "subdir": "preprocessed/dclm/v0_rep32_ft7percentile_fw3",
+      "license": "odc-by",
+      "verified_format": "headerless_raw_uint16_memmap (NOT standard .npy header; use np.memmap dtype=uint16)",
+      "verified_shards": 256,
+      "verified_total_gb": 435.95,
+      "verified_unique_tokens_B": 217.97,
+      "source_tokenizer": "allenai/OLMo-1B-0724-hf",
+      "eos_token_id": 50279,
+      "avg_doc_len_tokens": 1317.3,
+      "reconstruction_rule": "Split strictly on token_id==50279, decode with clean_up_tokenization_spaces=False, retokenize with TWL tokenizer and append TWL EOS between documents"
+    },
+    "procedural_worlds_policy": {
+      "path": "campaign/synthetic_worlds_10rep/",
+      "included_in_pretraining": false,
+      "used_in": "Wave 3 (W3.1 controlled 10-rep mid-training & W3.2 post-training)"
+    }
+  },
+  "waves": [
+    {
+      "wave": "Wave 0 — Representative Throughput & Cloud Data-Pipeline Calibration (S0)",
+      "hours": 0.75,
+      "est_usd": 3.35,
+      "script": "campaign/wave0_s0_bench_and_dataprep.py",
+      "representative_gpu_configs_count": 17,
+      "representative_gpu_configs": [
+        {"scale": "10M", "ctx": 512, "V": 4096, "modes": ["single", "2x_mps"]},
+        {"scale": "10M", "ctx": 512, "V": 8192, "modes": ["single", "2x_mps"]},
+        {"scale": "10M", "ctx": 1024, "V": 8192, "modes": ["2x_mps"]},
+        {"scale": "30M", "ctx": 256, "V": 8192, "modes": ["single"]},
+        {"scale": "30M", "ctx": 512, "V": 8192, "modes": ["single", "2x_mps"]},
+        {"scale": "30M", "ctx": 1024, "V": 8192, "modes": ["single", "2x_mps"]},
+        {"scale": "30M", "ctx": 1024, "V": 16384, "modes": ["2x_mps"]},
+        {"scale": "50M", "ctx": 512, "V": 16384, "modes": ["2x_mps"]},
+        {"scale": "50M", "ctx": 1024, "V": 16384, "modes": ["2x_mps"]},
+        {"scale": "125M", "ctx": 512, "V": 16384, "modes": ["2x_mps"]},
+        {"scale": "125M", "ctx": 1024, "V": 16384, "modes": ["single", "2x_mps"]},
+        {"scale": "125M", "ctx": 1024, "V": 32768, "modes": ["2x_mps"]}
+      ],
+      "cloud_data_pipeline_benchmark": {
+        "measures": ["download_mb_s", "parquet_zstd_decode_docs_s", "datadecide_detok_mb_s", "twl_tokenize_mtok_s", "packed_uint16_write_mb_s"],
+        "budget_minutes": 10
+      }
+    },
+    {
+      "wave": "Wave 1 — Controlled Screening & First-Wave Dev Validation (S1-S4)",
+      "hours": 11.25,
+      "est_usd": 50.29,
+      "script": "campaign/wave1_s1_s4_runner.py",
+      "unique_tokens_per_run_epochs": 1.0,
+      "stages": [
+        {
+          "stage_id": "S1_controlled_arch_vocab_opt_screen",
+          "hours": 2.0,
+          "est_usd": 8.94,
+          "control_run_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "runs": [
+            {"id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "role": "PRIMARY_CONTROL", "control_id": null, "match_mode": "reference", "delta": "none", "V": 8192, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_V01_vocab_4k_matched_nonemb", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_non_emb", "delta": "V: 8192 -> 4096", "V": 4096, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_V02_vocab_16k_matched_nonemb", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_non_emb", "delta": "V: 8192 -> 16384", "V": 16384, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_V03_wordpiece_8k", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_total_and_non_emb", "delta": "tok: bpe -> wordpiece", "V": 8192, "tok": "wordpiece", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_V04_untied_emb", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_non_emb", "delta": "tied: true -> false", "V": 8192, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": false, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_A01_deepthin_matched_total", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_total", "delta": "shape: L10/d512 -> L18/d384 (H6/KV2, d_ff=1152)", "V": 8192, "tok": "bpe", "L": 18, "d": 384, "H": 6, "KV": 2, "d_ff": 1152, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_A02_shallowwide_matched_total", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_total", "delta": "shape: L10/d512 -> L6/d640 (H10/KV2, d_ff=1984)", "V": 8192, "tok": "bpe", "L": 6, "d": 640, "H": 10, "KV": 2, "d_ff": 1984, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_A03_mha_control", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_total_and_non_emb", "delta": "KV heads: 4 (GQA) -> 8 (MHA), d_ff=1248 param-matched", "V": 8192, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 8, "d_ff": 1248, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_O01_muon_wsd", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_total_and_non_emb", "delta": "opt: adamw -> muon(2D)+adamw(1D/emb)", "V": 8192, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": true, "opt": "muon+adamw_emb", "sched": "wsd", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_O02_adamw_cosine", "role": "ABLATION", "control_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024", "match_mode": "matched_total_and_non_emb", "delta": "sched: wsd -> cosine", "V": 8192, "tok": "bpe", "L": 10, "d": 512, "H": 8, "KV": 4, "d_ff": 1408, "tied": true, "opt": "adamw", "sched": "cosine", "ctx": 1024, "tokens": 300000000},
+            {"id": "S1_X01_125M_arch_transfer_ctrl", "role": "125M_TRANSFER_CONTROL", "control_id": null, "match_mode": "125M_balanced_baseline", "delta": "125M balanced L16/d768 V16K d_ff=2048 AdamW", "V": 16384, "tok": "bpe", "L": 16, "d": 768, "H": 12, "KV": 4, "d_ff": 2048, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 250000000},
+            {"id": "S1_X02_125M_arch_transfer_deepthin", "role": "125M_TRANSFER_CHECK", "control_id": "S1_X01_125M_arch_transfer_ctrl", "match_mode": "matched_total", "delta": "Verify 30M->125M depth-width transfer (L30/d576, d_ff=1472)", "V": 16384, "tok": "bpe", "L": 30, "d": 576, "H": 9, "KV": 3, "d_ff": 1472, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 250000000},
+            {"id": "S1_X03_125M_vocab_transfer_32k", "role": "125M_TRANSFER_CHECK", "control_id": "S1_X01_125M_arch_transfer_ctrl", "match_mode": "matched_non_emb", "delta": "V: 16384 -> 32768 at 125M", "V": 32768, "tok": "bpe", "L": 16, "d": 768, "H": 12, "KV": 4, "d_ff": 2048, "tied": true, "opt": "adamw", "sched": "wsd", "ctx": 1024, "tokens": 250000000}
+          ]
+        },
+        {
+          "stage_id": "S2_focused_mixture_screen_30m_multiseed",
+          "hours": 2.5,
+          "est_usd": 11.18,
+          "tokens_per_run": 500000000,
+          "unique_tokens_per_run": 500000000,
+          "epochs": 1.0,
+          "mixtures": [
+            {"id": "M_edu_base_v1", "role": "PROPOSED_REFERENCE", "seeds": [42, 43]},
+            {"id": "M_datadecide_dclm_qc7_fw3_exact", "role": "EXTERNAL_SOTA_CONTROL", "seeds": [42, 43]},
+            {"id": "M_smollm2_135m_adapted", "role": "PUBLISHED_RECIPE_CONTROL", "seeds": [42, 43]},
+            {"id": "M_dclm_qc7_fw3_plus_math_code", "role": "HYPOTHESIS_CANDIDATE", "seeds": [42]},
+            {"id": "M_fineweb_edu_heavy_70_30", "role": "ABLATION", "seeds": [42]},
+            {"id": "M_tinystories_negative_ctrl", "role": "NEGATIVE_CONTROL", "seeds": [42]}
+          ]
+        },
+        {
+          "stage_id": "S3_first_wave_125m_paired_check",
+          "hours": 4.25,
+          "est_usd": 19.00,
+          "pair_semantics": "different_recipes_same_seed_42",
+          "runs": [
+            {"id": "TWL_125M_W1_winner", "tokens": 2500000000, "unique_tokens": 2500000000, "epochs": 1.0, "seed": 42, "control_id": "TWL_125M_W1_smollm2_ctrl"},
+            {"id": "TWL_125M_W1_smollm2_ctrl", "tokens": 2500000000, "unique_tokens": 2500000000, "epochs": 1.0, "seed": 42, "role": "CONTROL"}
+          ]
+        },
+        {
+          "stage_id": "S4_wave1_dev_eval_gate",
+          "hours": 2.5,
+          "est_usd": 11.18,
+          "eval_split": "dev_eval_only_frozen_test_untouched",
+          "gate": "Promote winning arch/vocab/mixture to Wave 2 using dev_eval (N>=200/task, 1MB dev BPB, Wilson 95% CIs)."
+        }
+      ]
+    },
+    {
+      "wave": "Wave 2 — Stage-Gated Dynamic Extended Foundation Scaling (58.0 hr Pool)",
+      "hours": 58.0,
+      "est_usd": 259.26,
+      "dynamic_reallocation_policy": {
+        "review_cadence_hours": 6.0,
+        "decision_eval_split": "dev_eval_only",
+        "metrics": ["delta_dev_bpb_per_gpu_hr", "delta_dev_capability_acc_per_gpu_hr"],
+        "early_stop_criterion": "dev_edu_bpb improvement < 0.005 over last 2B tokens AND dev_capability flat within Wilson CI",
+        "reallocation_target": "Reassign freed hours to highest marginal-gain scale (prioritizing 125M flagship or second 125M seed); never encroach on Wave 3 26.0 hr reserve"
+      },
+      "initial_allocation": [
+        {"id": "W2_TWL_10M", "scale": "10M", "pair_semantics": "2_independent_seeds (42, 43) of winning recipe", "tokens_per_run": 10000000000, "unique_tokens_per_run": 10000000000, "epochs": 1.0, "chinchilla_mult": "500xC", "initial_hours": 3.1},
+        {"id": "W2_TWL_30M", "scale": "30M", "pair_semantics": "2_recipes (S2_winner vs M_smollm2_135m_adapted), seed=42", "tokens_per_run": 20000000000, "unique_tokens_per_run": 20000000000, "epochs": 1.0, "chinchilla_mult": "333xC", "initial_hours": 13.9},
+        {"id": "W2_TWL_50M", "scale": "50M", "pair_semantics": "2_recipes (S2_winner vs M_datadecide_dclm_qc7_fw3_exact), seed=42", "tokens_per_run": 20000000000, "unique_tokens_per_run": 20000000000, "epochs": 1.0, "chinchilla_mult": "200xC", "initial_hours": 18.0},
+        {"id": "W2_TWL_125M", "scale": "125M", "pair_semantics": "2_recipes (S2_winner flagship vs M_smollm2_135m_adapted control), seed=42", "tokens_per_run": 13500000000, "unique_tokens_per_run": 13500000000, "epochs": 1.0, "chinchilla_mult": "54xC", "initial_hours": 23.0}
+      ]
+    },
+    {
+      "wave": "Wave 3 — Protected Mid-Training, Post-Training, Grounding, Frozen Final Eval & Export",
+      "hours": 26.0,
+      "est_usd": 116.22,
+      "protected_from_wave2_spillover": true,
+      "stages": [
+        {"id": "W3_1_10rep_grounding_midtrain", "hours": 8.0, "est_usd": 35.76},
+        {"id": "W3_2_targeted_sft_distill_rlvr", "hours": 8.0, "est_usd": 35.76},
+        {"id": "W3_3_frozen_test_final_eval_and_trajectories", "hours": 6.0, "est_usd": 26.82, "eval_split": "frozen_test_eval_first_and_only_touch"},
+        {"id": "W3_4_artifact_export_checksum_teardown", "hours": 4.0, "est_usd": 17.88}
+      ]
+    }
+  ]
+}

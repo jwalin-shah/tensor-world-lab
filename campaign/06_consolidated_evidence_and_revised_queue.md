@@ -1,0 +1,48 @@
+# TWL — Pretraining Research Consolidation, Audit & Revised 6-Tier Experiment Queue
+
+**Date:** 2026-12-29 | **Project:** Tensor World Lab (`b445b431-6267-40b9-9eb0-cb166d0ed849`)  
+**Policy:** Existing `05_pretrain_16_mixtures.yaml` is **preserved untouched** as an archival artifact, **NOT executed unchanged**. Zero active cloud GPUs.
+
+---
+
+## A. Consolidated Evidence Matrix (Published Literature & Released Checkpoints)
+
+| Research Question | Existing Evidence | Model Sizes / Arch | Unique & Consumed Tokens | Dataset Composition | Actual Measured Results | Limitations | Released Checkpoints & Code | Implications for TWL |
+|---|---|---|---|---|---|---|---|---|
+| **Do small proxy experiments predict best pretraining data?** | **DataDecide** (Magnusson et al., AI2 2025) | 14 sizes (`4M`–`1B`), Transformer, 3 seeds each | `100×` params (e.g., 1B = 100B tok) | **25 recipes:** Dolma 1.7 (+code/math/Reddit/Flan ablations), DCLM, DCLM+FW-Edu, FineWeb-Edu, FineWeb-Pro, Falcon, C4 | 150M proxy predicts 1B winner ~80% of the time on OLMES (10 QA tasks); continuous likelihood >80% predictable at 0.01% compute | Evaluates closed-book QA (OLMES), **not** external-knowledge adherence, fail-closed abstention, or tool-use learnability | `allenai/DataDecide-*` (30K+ ckpts, ungated!), `allenai/DataDecide-eval-results` | **DO NOT re-run FineWeb-Edu vs DCLM vs Dolma code/math ablations at 30M!** Reuse DataDecide checkpoints directly. |
+| **How does data mixing scale for tiny models?** | **SmolLM2** (Allal et al., HF 2025) | 135M, 360M, 1.7B (Llama-style GQA) | **135M: 2T; 360M: 4T; 1.7B: 11T** (size-specific recipes!) | Progressive multi-stage FineWeb-Edu, DCLM, Stack-Edu, FineMath, Cosmopedia v2 | Strong closed-book & math/code at 135M–1.7B | Extreme overtraining (2T–11T tokens) infeasible in 4-day window; 135M recipe ≠ 1.7B 4-stage recipe | `HuggingFaceTB/SmolLM2-{135M,360M,1.7B}` (cached locally) | Label any TWL mixture using SmolLM2 proportions as an **adapted recipe**, never "SmolLM2-135M reproduction". |
+| **Can regression predict optimal mixtures?** | **RegMix** (Liu et al., ICLR 2025) | **512 proxy models (1M)** → 1B target | 1B tokens/proxy | Dirichlet-sampled web/code/math domains | LightGBM over 512 proxies finds mixtures beating human heuristics | Requires **hundreds** of proxy points; fitting LightGBM on 16 points overfits severely | `sail-sg/regmix` | **Drop LightGBM surrogate on 16 runs.** Only use structured factorial ablations or ≥128 vectorized 1M proxies if ever needed. |
+| **Best sub-billion architecture?** | **MobileLLM** (Liu et al., ICML 2024) & **MobileLLM-R1/Pro** | 125M–1.5B deep-thin, GQA, tied emb, block weight sharing | 1T–4T tokens | Proprietary web/code/math/reasoning | Deep-thin + GQA + sharing beats wide-shallow at matched params | Pretraining corpus not public | `facebook/MobileLLM-*`, `MobileLLM-Pro`, `MobileLLM-R1`, `ParetoQ` (all cached!) | Do not re-ablate deep-thin vs wide-shallow; evaluate released MobileLLM checkpoints directly. |
+| **How do capabilities emerge during pretraining?** | **Pythia** (Biderman et al. 2023) & **Olmicro** (AI2) | Pythia `14M`–`12B` (154 ckpts/size); Olmicro `275M`–`2.7B` | Pythia: 300B Pile (deduped vs raw) | The Pile (Pythia); Dolma/OLMo (Olmicro) | Exact step-by-step emergence trajectories | Pile is older than FineWeb-Edu/DCLM; lacks modern math/code density | `EleutherAI/pythia-*-deduped` (154 steps), `allenai/olmicro-*-base` (ungated!) | Evaluate **released intermediate Pythia checkpoints** on grounding/tool-use learnability before training new models! |
+| **Low-data developmental learning?** | **BabyLM** (2023/2024) | 10M & 100M word tracks (OPT-125M, RoBERTa, GPT-BERT) | 10M / 100M words | Child-directed speech, subtitles, simple books | Strong grammar (BLiMP) at 100M words; weak factual/math | Weak on code/math/tool composition | `babylm/opt-125m-strict-2023`, `ltg/gpt-bert-babylm-small` (cached!) | Reuse `babylm/opt-125m-strict-2023` directly instead of re-pretraining a BabyLM baseline. |
+
+### Duplication Audit of Our Previous 16 Mixtures (`05_pretrain_16_mixtures.yaml`)
+- **DUPLICATE / ALREADY ANSWERED BY DATADECIDE (DO NOT RUN):** `M01` (adapted SmolLM2), `M07` (DCLM-pure), `M08` (FinePDFs), `M12` (Wiki+Edu), `M13` (SmolLM2+FinePDFs), `M15` (no-code ablation — Dolma-no-code already in DataDecide!), `M16` (no-math ablation — Dolma-no-math/code already in DataDecide!).
+- **ALREADY ANSWERED BY RELEASED CHECKPOINTS (EVALUATE, DON'T TRAIN):** `M03` (BabyLM/TinyStories — evaluate `babylm/opt-125m-strict-2023` & `TinyStories-33M`).
+- **GENUINELY NEW / UNANSWERED BY PRIOR ART:** **`M06` / `M10` (Structured-World + Multi-Representation Procedural Operations + Fail-Closed Abstention)** — DataDecide, SmolLM2, Pythia, and BabyLM **never tested** how adding controlled multi-representation structured worlds (Section D) affects external-knowledge adherence and post-training tool-use learnability!
+
+---
+
+## B. 11 Methodological Corrections Applied
+1. **SmolLM2-135M (2T) ≠ SmolLM2-1.7B (11T 4-stage):** Clearly separated; any TWL proxy mixture is labeled an **adapted recipe**.
+2. **No 16-point LightGBM surrogate:** Dropped RegMix surrogate overfitting; use controlled factorial ablations with reference + contrasting anchors.
+3. **100M-token proxy validity:** DataDecide proved **150M @ 100× tokens** predicts 1B (~80%), whereas 100M tokens on 30M is only `3.3×` params (high noise!) — any new pretraining comparison must validate ranking stability from 100M → 500M–1B tokens with ≥2 seeds.
+4. **Aggregate vs. single-model throughput:** Clearly separated: H200 `2×` CUDA MPS gives `0.80M` / `0.32M tok/s` **aggregate across 2 models** (= **`0.40M` / `0.16M tok/s` per individual model**; single dedicated `125M` = `0.31M tok/s` → **9.0h** wall clock for 10B tokens dedicated, or **17.4h** for 2×10B concurrently!).
+5. **Exact vs. near-duplicate detection:** Separate SHA-256 exact dedup from MinHash-LSH near-dedup (`Jaccard ≥ 0.8`).
+6. **Language & quality filtering:** Replace crude ASCII ratio with `fastText` lid.176 (`en ≥ 0.8`) + symbol/boilerplate ratio + `zstandard` support for DCLM + document-grouping for `babylm_100m`.
+7. **Tokenizer/embedding overhead audited:** `vocab=8192` tied = 2.1M params (`20.7%` of 10M, `7.1%` of 30M, `5.1%` of 125M) vs SmolLM2 `49,152` vocab (`61%` of 10M).
+8. **Data prep cost budgeted explicitly:** Multi-billion-token streaming + MinHash dedup + tokenization takes ~1–2h on 24 vCPUs (not free!).
+
+---
+
+## F. Revised 6-Tier Experiment Queue (Ranked by Scientific Information / GPU-Hour)
+
+| Tier | Category | Experiments | H200 Hrs (Est. \$) | Scientific Information Gained |
+|---:|---|---|---:|---|
+| **1** | **Already Answered (0h, \$0)** | FineWeb-Edu vs DCLM vs Dolma code/math ablations (DataDecide); Deep-thin vs wide-shallow (MobileLLM); 16-point RegMix surrogate (invalid). | **0.0h (\$0)** | Saved ~15–20 H200-hours by not duplicating DataDecide/MobileLLM. |
+| **2** | **Answerable Using Released Checkpoints (HIGHEST ROI)** | Evaluate **DataDecide** (`20M/60M/90M/150M` across FineWeb-Edu vs DCLM vs Dolma-no-code), **Pythia** (`14M/70M/160M/410M/1B` across 5 intermediate steps: `step0, 1k, 10k, 50k, 143k`), **Olmicro** (`275M/450M/810M`), **BabyLM** (`opt-125m-strict`), **MobileLLM-Pro/R1/ParetoQ**, **SmolLM2**, **Qwen3**, **LFM2** on our **Externally Grounded & Fail-Closed Suite** + `lm-eval` likelihood probes. | **14.0h (\$62.58)** | Directly tests **H1, H8, H9**: maps exact emergence thresholds for grammar, factual recall, supplied-information reasoning, counterfactual adherence, and abstention across 100+ released checkpoints! |
+| **3** | **Inexpensive Replication & Controlled Synthetic Multi-Rep (Section D)** | Train `TWL-30M` (2× CUDA MPS, 300M–500M tokens, 2 seeds) comparing **Section D's 10 representations of identical worlds** (stories vs textbook vs structured facts vs graph triples vs executable ops vs tool+abstention) under **matched tokens** AND **matched world exposure** (`campaign/multi_rep_world_gen.py`, frozen test worlds `900..999`). | **8.0h (\$35.76)** | Directly tests **H3, H4, H5, H6**: proves which representation format transfers operations to unseen worlds without memorizing answers! |
+| **4** | **Targeted Failure-Driven Post-Training & Composable Systems** | On top 4 base models (`LFM2-350M`, `Qwen3-0.6B-Base`, `MobileLLM-R1-950M-base`, `Qwen3-1.7B-Base`) + specialist extractors (`fastino/gliner2.5-base-v1`, `REBEL`, `ModernBERT`): Conditions **A–J** (closed-book → oracle → specialist → fail-closed 16-outcome runtime) + matched-token SFT (100 / 1K / 10K) + gated GRPO RL. | **44.0h (\$196.68)** | Directly tests **H1, H2, H4, H5, H6, H7, H10** & LifeOps RQ `ce8e1975`! |
+| **5** | **Genuinely New Pretraining (ONLY AFTER Tiers 2–3 Confirm Gap)** | Targeted `TWL-30M` / `TWL-125M` (1B–2B fresh tokens, 2 seeds) comparing **Best DataDecide/Edu reference vs. Edu + Winning Section-D Structured Representation** + Muon-Cosine vs AdamW. | **18.0h (\$80.46)** | Tests whether adding structured/operational representations during *pretraining* improves downstream grounded learnability over standard web/edu corpora. |
+| **6** | **Longer-Term Investigation (Post-Jan 3 / Future Sprint)** | Full 10B–30B `TWL-125M` pretraining; 512-proxy RegMix; native ternary BitNet pretraining from scratch. | *Deferred* | Avoids locking 4-day H200 window into a single low-information pretraining run. |
+| **Total** | **Tiers 2–5 + 12h Eval/Export/Teardown Buffer** | **Fits cleanly inside remaining ~111h H200 window (`2027-01-02 18:00 UTC`)** | **96.0h (\$429.12)** | **Leaves ~\$460 credit headroom & zero redundant pretraining!** |

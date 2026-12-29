@@ -1,0 +1,280 @@
+{
+  "all_pass": true,
+  "tests": {
+    "1_real_training_step": {
+      "pass": true,
+      "details": {
+        "adamw": {
+          "loss_start": 5.6016,
+          "loss_end": 3.7091,
+          "min_grad_norm": 0.8625,
+          "l2_param_delta": 5.3638
+        },
+        "muon": {
+          "loss_start": 5.6016,
+          "loss_end": 3.669,
+          "min_grad_norm": 0.9581,
+          "l2_param_delta": 5.8722
+        }
+      }
+    },
+    "2_checkpoint_save_resume_cursor": {
+      "pass": true,
+      "details": {
+        "restored_step": 3,
+        "restored_cursor": 384,
+        "batches_exact_match": true,
+        "max_loss_diff": 0.0,
+        "max_weight_diff": 0.0
+      }
+    },
+    "3_mixture_sampling_proportions": {
+      "pass": true,
+      "details": {
+        "n_draws": 20000,
+        "empirical": {
+          "dclm_baseline": 0.3996,
+          "fineweb_edu": 0.352,
+          "cosmopedia_v2": 0.0998,
+          "finemath_4plus": 0.0732,
+          "python_edu": 0.0754
+        },
+        "configured": {
+          "dclm_baseline": 0.4,
+          "fineweb_edu": 0.35,
+          "cosmopedia_v2": 0.1,
+          "finemath_4plus": 0.075,
+          "python_edu": 0.075
+        },
+        "max_abs_err": 0.002,
+        "chi2_pvalue": 0.8927
+      }
+    },
+    "4_canonical_doc_ids_and_bytes": {
+      "pass": true,
+      "details": {
+        "canonical_bytes": 343,
+        "tokenizers": {
+          "bpe_4k": {
+            "doc_ids_identical": true,
+            "raw_utf8_bytes": 343,
+            "total_tokens": 81,
+            "bytes_per_tok": 4.235
+          },
+          "bpe_8k": {
+            "doc_ids_identical": true,
+            "raw_utf8_bytes": 343,
+            "total_tokens": 81,
+            "bytes_per_tok": 4.235
+          },
+          "bpe_16k": {
+            "doc_ids_identical": true,
+            "raw_utf8_bytes": 343,
+            "total_tokens": 81,
+            "bytes_per_tok": 4.235
+          },
+          "wp_8k": {
+            "doc_ids_identical": true,
+            "raw_utf8_bytes": 343,
+            "total_tokens": 78,
+            "bytes_per_tok": 4.397
+          }
+        }
+      }
+    },
+    "5_dedup_and_split_isolation": {
+      "pass": true,
+      "details": {
+        "input_docs": 6,
+        "kept_docs": 2,
+        "exact_dups_removed": 1,
+        "near_dups_removed": 1,
+        "eval_contaminated_removed": 2,
+        "zero_split_overlap": true
+      }
+    },
+    "6_s2_expandability_to_wave2_20B": {
+      "pass": true,
+      "details": {
+        "M_edu_base_v1": {
+          "target_B": 20.0,
+          "max_source_epochs": 0.75,
+          "single_epoch_feasible": true
+        },
+        "M_datadecide_dclm_qc7_fw3_exact": {
+          "target_B": 20.0,
+          "max_source_epochs": 0.0918,
+          "single_epoch_feasible": true
+        },
+        "M_smollm2_135m_adapted": {
+          "target_B": 20.0,
+          "max_source_epochs": 1.0,
+          "single_epoch_feasible": true
+        },
+        "M_dclm_qc7_fw3_plus_math_code": {
+          "target_B": 20.0,
+          "max_source_epochs": 1.0,
+          "single_epoch_feasible": true
+        },
+        "M_fineweb_edu_heavy_70_30": {
+          "target_B": 20.0,
+          "max_source_epochs": 0.0108,
+          "single_epoch_feasible": true
+        }
+      }
+    },
+    "7_capability_aware_early_stopping": {
+      "pass": true,
+      "details": {
+        "both_flat": [
+          true,
+          "STOP: bpb_gain=0.0020<0.005 AND cap_gain=0.0030<0.015"
+        ],
+        "bpb_flat_cap_improving": [
+          false,
+          "CONTINUE: bpb_gain=0.0020, cap_gain=0.0450"
+        ],
+        "bpb_improving_cap_flat": [
+          false,
+          "CONTINUE: bpb_gain=0.0150, cap_gain=0.0020"
+        ],
+        "both_improving": [
+          false,
+          "CONTINUE: bpb_gain=0.0150, cap_gain=0.0400"
+        ]
+      }
+    },
+    "8_exact_params_and_matched_controls": {
+      "pass": true,
+      "details": {
+        "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024": {
+          "role": "CONTROL",
+          "total_M": 33.7,
+          "non_emb_M": 29.5
+        },
+        "S1_V01_vocab_4k_matched_nonemb": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_non_emb",
+          "total_M": 31.6,
+          "non_emb_M": 29.5,
+          "total_diff_pct": 6.22,
+          "non_emb_diff_pct": 0.0
+        },
+        "S1_V02_vocab_16k_matched_nonemb": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_non_emb",
+          "total_M": 37.89,
+          "non_emb_M": 29.5,
+          "total_diff_pct": 12.45,
+          "non_emb_diff_pct": 0.0
+        },
+        "S1_V03_wordpiece_8k": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_total_and_non_emb",
+          "total_M": 33.7,
+          "non_emb_M": 29.5,
+          "total_diff_pct": 0.0,
+          "non_emb_diff_pct": 0.0
+        },
+        "S1_V04_untied_emb": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_non_emb",
+          "total_M": 37.89,
+          "non_emb_M": 29.5,
+          "total_diff_pct": 12.45,
+          "non_emb_diff_pct": 0.0
+        },
+        "S1_A01_deepthin_matched_total": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_total",
+          "total_M": 34.13,
+          "non_emb_M": 30.98,
+          "total_diff_pct": 1.27,
+          "non_emb_diff_pct": 5.01
+        },
+        "S1_A02_shallowwide_matched_total": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_total",
+          "total_M": 34.01,
+          "non_emb_M": 28.76,
+          "total_diff_pct": 0.92,
+          "non_emb_diff_pct": 2.51
+        },
+        "S1_A03_mha_control": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_total_and_non_emb",
+          "total_M": 33.86,
+          "non_emb_M": 29.67,
+          "total_diff_pct": 0.49,
+          "non_emb_diff_pct": 0.56
+        },
+        "S1_O01_muon_wsd": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_total_and_non_emb",
+          "total_M": 33.7,
+          "non_emb_M": 29.5,
+          "total_diff_pct": 0.0,
+          "non_emb_diff_pct": 0.0
+        },
+        "S1_O02_adamw_cosine": {
+          "control": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024",
+          "mode": "matched_total_and_non_emb",
+          "total_M": 33.7,
+          "non_emb_M": 29.5,
+          "total_diff_pct": 0.0,
+          "non_emb_diff_pct": 0.0
+        },
+        "S1_X01_125M_arch_transfer_ctrl": {
+          "role": "CONTROL",
+          "total_M": 113.27,
+          "non_emb_M": 100.69
+        },
+        "S1_X02_125M_arch_transfer_deepthin": {
+          "control": "S1_X01_125M_arch_transfer_ctrl",
+          "mode": "matched_total",
+          "total_M": 112.32,
+          "non_emb_M": 102.89,
+          "total_diff_pct": 0.84,
+          "non_emb_diff_pct": 2.18
+        },
+        "S1_X03_125M_vocab_transfer_32k": {
+          "control": "S1_X01_125M_arch_transfer_ctrl",
+          "mode": "matched_non_emb",
+          "total_M": 125.85,
+          "non_emb_M": 100.69,
+          "total_diff_pct": 11.11,
+          "non_emb_diff_pct": 0.0
+        }
+      }
+    },
+    "9_watchdog_teardown_recovery": {
+      "pass": true,
+      "details": {
+        "ok_msg": "OK ($22.35/$53.64, 90.00h to deadline)",
+        "budget_msg": "BUDGET_CAP_REACHED ($53.68 >= $53.64)",
+        "deadline_msg": "HARD_DEADLINE_REACHED (2027-01-02T18:00:01+00:00 >= 2027-01-02T18:00:00+00:00)",
+        "recovery": {
+          "droplet_id": 999999,
+          "deleted": true,
+          "verified_absent_404": true,
+          "verify_http_code": 404,
+          "attempts": [
+            {
+              "attempt": 1,
+              "http_code": 500
+            },
+            {
+              "attempt": 2,
+              "http_code": 500
+            },
+            {
+              "attempt": 3,
+              "http_code": 204
+            }
+          ],
+          "fallback_halt_called": false
+        }
+      }
+    }
+  }
+}

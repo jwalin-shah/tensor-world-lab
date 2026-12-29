@@ -1,0 +1,2128 @@
+{
+  "started_utc": "2026-12-29T01:34:02.182704+00:00",
+  "gpu": "NVIDIA H200",
+  "vram_gb": 139.8,
+  "torch_version": "2.16.0+cu132",
+  "cuda_version": "13.2",
+  "exact_model_params": {
+    "10m": 10130688,
+    "30m": 29699712,
+    "50m": 49166848,
+    "125m": 124281600
+  },
+  "corpus": {
+    "created_utc": "2026-12-29T01:34:19.873641+00:00",
+    "sources": [
+      {
+        "dataset": "HuggingFaceFW/fineweb-edu",
+        "config": "sample-10BT",
+        "docs": 2500,
+        "status": "ok"
+      },
+      {
+        "dataset": "roneneldan/TinyStories",
+        "config": null,
+        "docs": 2500,
+        "status": "ok"
+      },
+      {
+        "dataset": "HuggingFaceTB/finemath",
+        "config": "finemath-4plus",
+        "docs": 1500,
+        "status": "ok"
+      },
+      {
+        "dataset": "Avelina/python-edu-cleaned",
+        "config": null,
+        "docs": 1500,
+        "status": "ok"
+      }
+    ],
+    "vocab_size": 8192,
+    "train_tokens_unique": 4146892,
+    "val_tokens_unique": 212730,
+    "train_sha256": "eae621af58d53ef843c12e6773e7095c28e2645187055a1ce7dc5a748df794c0",
+    "val_sha256": "ce0a4521a6540990b0d717759178caeac0708be334a453fa831d739e243f5eee",
+    "tokenizer_sha256": "cee7c4412645904d188c2d64e417431edca2068d2b49aee049816aa25f056f5a"
+  },
+  "exp1_dedicated": {
+    "all_runs": [
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 256,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 1.32,
+        "ms_per_step": 22.19,
+        "tok_per_sec": 1476686.7,
+        "achieved_tflops": 89.76,
+        "peak_mem_gb": 5.36,
+        "losses": [
+          8.625,
+          7.9062
+        ],
+        "finite": true,
+        "nvidia_smi": "13 %, 6 %, 6315 MiB, 185.10 W"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 256,
+        "batch_size": 256,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.25,
+        "ms_per_step": 41.28,
+        "tok_per_sec": 1587616.9,
+        "achieved_tflops": 96.5,
+        "peak_mem_gb": 10.66,
+        "losses": [
+          8.625,
+          7.875
+        ],
+        "finite": true,
+        "nvidia_smi": "99 %, 62 %, 11807 MiB, 401.08 W"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 256,
+        "batch_size": 512,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.35,
+        "ms_per_step": 77.1,
+        "tok_per_sec": 1699938.6,
+        "achieved_tflops": 103.33,
+        "peak_mem_gb": 21.27,
+        "losses": [
+          8.625,
+          7.8438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 70 %, 22705 MiB, 465.55 W"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.25,
+        "ms_per_step": 41.86,
+        "tok_per_sec": 1565435.0,
+        "achieved_tflops": 95.15,
+        "peak_mem_gb": 10.66,
+        "losses": [
+          8.625,
+          7.875
+        ],
+        "finite": true,
+        "nvidia_smi": "98 %, 60 %, 11821 MiB, 425.02 W"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 512,
+        "batch_size": 256,
+        "mode": "eager_adamw",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.34,
+        "ms_per_step": 79.31,
+        "tok_per_sec": 1652622.6,
+        "achieved_tflops": 100.45,
+        "peak_mem_gb": 21.27,
+        "losses": [
+          8.625,
+          7.8438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 69 %, 22705 MiB, 495.95 W"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 512,
+        "batch_size": 256,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.26,
+        "ms_per_step": 78.29,
+        "tok_per_sec": 1674270.6,
+        "achieved_tflops": 101.77,
+        "peak_mem_gb": 21.27,
+        "losses": [
+          8.625,
+          7.8438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 69 %, 22703 MiB, 497.90 W"
+      },
+      {
+        "model": "10m",
+        "seq_len": 512,
+        "batch_size": 256,
+        "mode": "compile_default_fused",
+        "status": "compile_err",
+        "error": "CalledProcessError: Command '['/usr/bin/gcc', '/root/.cache/uv/archive-v0/38xKOtZI-CDeeJFy/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o',"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 1024,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.25,
+        "ms_per_step": 43.16,
+        "tok_per_sec": 1518523.1,
+        "achieved_tflops": 92.3,
+        "peak_mem_gb": 10.66,
+        "losses": [
+          8.625,
+          7.9062
+        ],
+        "finite": true,
+        "nvidia_smi": "98 %, 58 %, 11823 MiB, 285.17 W"
+      },
+      {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 1024,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.34,
+        "ms_per_step": 80.73,
+        "tok_per_sec": 1623495.9,
+        "achieved_tflops": 98.68,
+        "peak_mem_gb": 21.27,
+        "losses": [
+          8.625,
+          7.875
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 67 %, 22703 MiB, 517.93 W"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 256,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.29,
+        "ms_per_step": 46.52,
+        "tok_per_sec": 704314.4,
+        "achieved_tflops": 125.51,
+        "peak_mem_gb": 10.07,
+        "losses": [
+          8.4375,
+          7.5312
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 55 %, 12117 MiB, 313.41 W"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 256,
+        "batch_size": 256,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.39,
+        "ms_per_step": 85.92,
+        "tok_per_sec": 762720.1,
+        "achieved_tflops": 135.92,
+        "peak_mem_gb": 19.98,
+        "losses": [
+          8.4375,
+          7.5
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 65 %, 21393 MiB, 557.75 W"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 512,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.29,
+        "ms_per_step": 46.41,
+        "tok_per_sec": 706129.6,
+        "achieved_tflops": 125.83,
+        "peak_mem_gb": 10.07,
+        "losses": [
+          8.5,
+          7.5625
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 53 %, 11673 MiB, 344.39 W"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "eager_adamw",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.39,
+        "ms_per_step": 89.62,
+        "tok_per_sec": 731289.7,
+        "achieved_tflops": 130.31,
+        "peak_mem_gb": 19.98,
+        "losses": [
+          8.4375,
+          7.5
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 62 %, 21369 MiB, 568.09 W"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.3,
+        "ms_per_step": 87.23,
+        "tok_per_sec": 751313.6,
+        "achieved_tflops": 133.88,
+        "peak_mem_gb": 19.98,
+        "losses": [
+          8.4375,
+          7.5
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 65 %, 21369 MiB, 548.23 W"
+      },
+      {
+        "model": "30m",
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "compile_default_fused",
+        "status": "compile_err",
+        "error": "CalledProcessError: Command '['/usr/bin/gcc', '/root/.cache/uv/archive-v0/38xKOtZI-CDeeJFy/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o',"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 1024,
+        "batch_size": 32,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.28,
+        "ms_per_step": 47.77,
+        "tok_per_sec": 685886.5,
+        "achieved_tflops": 122.22,
+        "peak_mem_gb": 10.07,
+        "losses": [
+          8.5,
+          7.5
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 52 %, 11721 MiB, 327.79 W"
+      },
+      {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 1024,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.39,
+        "ms_per_step": 90.03,
+        "tok_per_sec": 727950.7,
+        "achieved_tflops": 129.72,
+        "peak_mem_gb": 19.98,
+        "losses": [
+          8.4375,
+          7.5312
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 63 %, 21419 MiB, 568.68 W"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 256,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.3,
+        "ms_per_step": 57.5,
+        "tok_per_sec": 569887.0,
+        "achieved_tflops": 168.12,
+        "peak_mem_gb": 12.39,
+        "losses": [
+          8.3125,
+          7.375
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 59 %, 13969 MiB, 403.76 W"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 256,
+        "batch_size": 256,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.43,
+        "ms_per_step": 108.43,
+        "tok_per_sec": 604419.4,
+        "achieved_tflops": 178.3,
+        "peak_mem_gb": 24.5,
+        "losses": [
+          8.3125,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 65 %, 26025 MiB, 663.37 W"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 512,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.31,
+        "ms_per_step": 58.37,
+        "tok_per_sec": 561373.3,
+        "achieved_tflops": 165.61,
+        "peak_mem_gb": 12.39,
+        "losses": [
+          8.375,
+          7.375
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 58 %, 13581 MiB, 393.23 W"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "eager_adamw",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.44,
+        "ms_per_step": 112.06,
+        "tok_per_sec": 584818.7,
+        "achieved_tflops": 172.52,
+        "peak_mem_gb": 24.5,
+        "losses": [
+          8.3125,
+          7.3438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 63 %, 26025 MiB, 665.00 W"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.37,
+        "ms_per_step": 110.1,
+        "tok_per_sec": 595237.2,
+        "achieved_tflops": 175.6,
+        "peak_mem_gb": 24.5,
+        "losses": [
+          8.3125,
+          7.3438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 65 %, 26021 MiB, 672.81 W"
+      },
+      {
+        "model": "50m",
+        "seq_len": 512,
+        "batch_size": 128,
+        "mode": "compile_default_fused",
+        "status": "compile_err",
+        "error": "CalledProcessError: Command '['/usr/bin/gcc', '/root/.cache/uv/archive-v0/38xKOtZI-CDeeJFy/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o',"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 1024,
+        "batch_size": 32,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.3,
+        "ms_per_step": 60.14,
+        "tok_per_sec": 544831.1,
+        "achieved_tflops": 160.73,
+        "peak_mem_gb": 12.39,
+        "losses": [
+          8.3125,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 57 %, 14057 MiB, 449.61 W"
+      },
+      {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 1024,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.45,
+        "ms_per_step": 113.43,
+        "tok_per_sec": 577775.1,
+        "achieved_tflops": 170.44,
+        "peak_mem_gb": 24.5,
+        "losses": [
+          8.3125,
+          7.3438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 62 %, 26009 MiB, 680.53 W"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 256,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.32,
+        "ms_per_step": 55.06,
+        "tok_per_sec": 297558.5,
+        "achieved_tflops": 221.89,
+        "peak_mem_gb": 10.67,
+        "losses": [
+          8.125,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 49 %, 12511 MiB, 391.52 W"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 256,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.46,
+        "ms_per_step": 105.7,
+        "tok_per_sec": 310018.5,
+        "achieved_tflops": 231.18,
+        "peak_mem_gb": 20.63,
+        "losses": [
+          8.1875,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 58 %, 22547 MiB, 673.10 W"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 512,
+        "batch_size": 32,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.31,
+        "ms_per_step": 55.75,
+        "tok_per_sec": 293864.7,
+        "achieved_tflops": 219.13,
+        "peak_mem_gb": 10.67,
+        "losses": [
+          8.125,
+          7.2188
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 49 %, 12547 MiB, 406.22 W"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 512,
+        "batch_size": 64,
+        "mode": "eager_adamw",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.45,
+        "ms_per_step": 108.91,
+        "tok_per_sec": 300872.2,
+        "achieved_tflops": 224.36,
+        "peak_mem_gb": 20.63,
+        "losses": [
+          8.125,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 57 %, 22135 MiB, 683.62 W"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 512,
+        "batch_size": 64,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.36,
+        "ms_per_step": 105.97,
+        "tok_per_sec": 309219.4,
+        "achieved_tflops": 230.58,
+        "peak_mem_gb": 20.63,
+        "losses": [
+          8.125,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 58 %, 22629 MiB, 692.07 W"
+      },
+      {
+        "model": "125m",
+        "seq_len": 512,
+        "batch_size": 64,
+        "mode": "compile_default_fused",
+        "status": "compile_err",
+        "error": "CalledProcessError: Command '['/usr/bin/gcc', '/root/.cache/uv/archive-v0/38xKOtZI-CDeeJFy/lib/python3.12/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o',"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 1024,
+        "batch_size": 16,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.32,
+        "ms_per_step": 57.33,
+        "tok_per_sec": 285775.4,
+        "achieved_tflops": 213.1,
+        "peak_mem_gb": 10.67,
+        "losses": [
+          8.1875,
+          7.2188
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 47 %, 12571 MiB, 457.94 W"
+      },
+      {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 1024,
+        "batch_size": 32,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.46,
+        "ms_per_step": 109.06,
+        "tok_per_sec": 300458.1,
+        "achieved_tflops": 224.05,
+        "peak_mem_gb": 20.63,
+        "losses": [
+          8.1875,
+          7.2188
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 55 %, 22121 MiB, 691.24 W"
+      }
+    ],
+    "best_per_model": {
+      "10m": {
+        "model": "10m",
+        "params": 10130688,
+        "seq_len": 256,
+        "batch_size": 512,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.35,
+        "ms_per_step": 77.1,
+        "tok_per_sec": 1699938.6,
+        "achieved_tflops": 103.33,
+        "peak_mem_gb": 21.27,
+        "losses": [
+          8.625,
+          7.8438
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 70 %, 22705 MiB, 465.55 W"
+      },
+      "30m": {
+        "model": "30m",
+        "params": 29699712,
+        "seq_len": 256,
+        "batch_size": 256,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.39,
+        "ms_per_step": 85.92,
+        "tok_per_sec": 762720.1,
+        "achieved_tflops": 135.92,
+        "peak_mem_gb": 19.98,
+        "losses": [
+          8.4375,
+          7.5
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 65 %, 21393 MiB, 557.75 W"
+      },
+      "50m": {
+        "model": "50m",
+        "params": 49166848,
+        "seq_len": 256,
+        "batch_size": 256,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.43,
+        "ms_per_step": 108.43,
+        "tok_per_sec": 604419.4,
+        "achieved_tflops": 178.3,
+        "peak_mem_gb": 24.5,
+        "losses": [
+          8.3125,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 65 %, 26025 MiB, 663.37 W"
+      },
+      "125m": {
+        "model": "125m",
+        "params": 124281600,
+        "seq_len": 256,
+        "batch_size": 128,
+        "mode": "eager_fused",
+        "compile_sec": 0.0,
+        "warmup_sec": 0.46,
+        "ms_per_step": 105.7,
+        "tok_per_sec": 310018.5,
+        "achieved_tflops": 231.18,
+        "peak_mem_gb": 20.63,
+        "losses": [
+          8.1875,
+          7.3125
+        ],
+        "finite": true,
+        "nvidia_smi": "100 %, 58 %, 22547 MiB, 673.10 W"
+      }
+    }
+  },
+  "exp2_concurrent_plain": [
+    {
+      "combo": "2x10M",
+      "mps": false,
+      "n_workers": 2,
+      "agg_tok_per_sec": 1496539.5,
+      "agg_tflops": 90.97,
+      "sum_peak_mem_gb": 42.54,
+      "wall_sec": 7.91,
+      "nvidia_smi": "0 %, 0 %, 23240 MiB, 126.57 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 748541.3,
+          "tflops": 45.5,
+          "wall_sec": 3.5,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 747998.2,
+          "tflops": 45.47,
+          "wall_sec": 3.5,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.5938
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "4x10M",
+      "mps": false,
+      "n_workers": 4,
+      "agg_tok_per_sec": 1498280.9,
+      "agg_tflops": 91.07,
+      "sum_peak_mem_gb": 85.08,
+      "wall_sec": 13.03,
+      "nvidia_smi": "1 %, 0 %, 24340 MiB, 128.52 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 377114.6,
+          "tflops": 22.92,
+          "wall_sec": 6.95,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 373785.0,
+          "tflops": 22.72,
+          "wall_sec": 7.01,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.5938
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 373758.7,
+          "tflops": 22.72,
+          "wall_sec": 7.01,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 373622.6,
+          "tflops": 22.71,
+          "wall_sec": 7.02,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "8x10M",
+      "mps": false,
+      "n_workers": 8,
+      "agg_tok_per_sec": 1403855.0,
+      "agg_tflops": 85.32,
+      "sum_peak_mem_gb": 85.28,
+      "wall_sec": 15.68,
+      "nvidia_smi": "3 %, 0 %, 23462 MiB, 131.43 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 174596.2,
+          "tflops": 10.61,
+          "wall_sec": 7.51,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 174279.5,
+          "tflops": 10.59,
+          "wall_sec": 7.52,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 174516.8,
+          "tflops": 10.61,
+          "wall_sec": 7.51,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 174261.6,
+          "tflops": 10.59,
+          "wall_sec": 7.52,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 4,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 178406.8,
+          "tflops": 10.84,
+          "wall_sec": 7.35,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 5,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 174668.8,
+          "tflops": 10.62,
+          "wall_sec": 7.5,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 6,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 174737.3,
+          "tflops": 10.62,
+          "wall_sec": 7.5,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 7,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 178388.0,
+          "tflops": 10.84,
+          "wall_sec": 7.35,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.6875,
+            7.6562
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "2x30M",
+      "mps": false,
+      "n_workers": 2,
+      "agg_tok_per_sec": 674166.4,
+      "agg_tflops": 120.14,
+      "sum_peak_mem_gb": 39.94,
+      "wall_sec": 8.64,
+      "nvidia_smi": "0 %, 0 %, 23308 MiB, 129.80 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 337482.7,
+          "tflops": 60.14,
+          "wall_sec": 3.88,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3125
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 336683.7,
+          "tflops": 60.0,
+          "wall_sec": 3.89,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3438
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "2x50M",
+      "mps": false,
+      "n_workers": 2,
+      "agg_tok_per_sec": 533358.3,
+      "agg_tflops": 157.34,
+      "sum_peak_mem_gb": 49.0,
+      "wall_sec": 10.02,
+      "nvidia_smi": "2 %, 0 %, 23384 MiB, 130.81 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 266428.4,
+          "tflops": 78.6,
+          "wall_sec": 4.92,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.3125,
+            7.2188
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 266929.9,
+          "tflops": 78.74,
+          "wall_sec": 4.91,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.3125,
+            7.2188
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "2x125M",
+      "mps": false,
+      "n_workers": 2,
+      "agg_tok_per_sec": 277867.9,
+      "agg_tflops": 207.2,
+      "sum_peak_mem_gb": 41.24,
+      "wall_sec": 10.37,
+      "nvidia_smi": "0 %, 0 %, 22196 MiB, 133.00 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 138854.7,
+          "tflops": 103.54,
+          "wall_sec": 4.72,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.125,
+            7.2188
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 139013.2,
+          "tflops": 103.66,
+          "wall_sec": 4.71,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.125,
+            7.25
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "10M+30M+50M",
+      "mps": false,
+      "n_workers": 3,
+      "agg_tok_per_sec": 941550.4,
+      "agg_tflops": 134.76,
+      "sum_peak_mem_gb": 65.74,
+      "wall_sec": 11.21,
+      "nvidia_smi": "2 %, 0 %, 23906 MiB, 128.76 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 494891.5,
+          "tflops": 30.08,
+          "wall_sec": 5.3,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 231914.5,
+          "tflops": 41.33,
+          "wall_sec": 5.65,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3438
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 214744.4,
+          "tflops": 63.35,
+          "wall_sec": 6.1,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.25,
+            7.2188
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "10M+30M+50M+125M",
+      "mps": false,
+      "n_workers": 4,
+      "agg_tok_per_sec": 777378.6,
+      "agg_tflops": 156.95,
+      "sum_peak_mem_gb": 86.36,
+      "wall_sec": 14.05,
+      "nvidia_smi": "2 %, 0 %, 23906 MiB, 129.60 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 372459.2,
+          "tflops": 22.64,
+          "wall_sec": 7.04,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 172919.8,
+          "tflops": 30.81,
+          "wall_sec": 7.58,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3438
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 154220.1,
+          "tflops": 45.5,
+          "wall_sec": 8.5,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.25,
+            7.2188
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 77779.5,
+          "tflops": 58.0,
+          "wall_sec": 8.43,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.0625,
+            7.25
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "50M+125M",
+      "mps": false,
+      "n_workers": 2,
+      "agg_tok_per_sec": 412901.4,
+      "agg_tflops": 184.63,
+      "sum_peak_mem_gb": 45.12,
+      "wall_sec": 9.83,
+      "nvidia_smi": "4 %, 0 %, 23350 MiB, 131.04 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 273494.4,
+          "tflops": 80.68,
+          "wall_sec": 4.79,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.3125,
+            7.2188
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 139407.0,
+          "tflops": 103.95,
+          "wall_sec": 4.7,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.125,
+            7.25
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "10M+10M+30M+125M",
+      "mps": false,
+      "n_workers": 4,
+      "agg_tok_per_sec": 1004957.1,
+      "agg_tflops": 139.68,
+      "sum_peak_mem_gb": 83.13,
+      "wall_sec": 13.27,
+      "nvidia_smi": "1 %, 0 %, 23834 MiB, 130.69 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 372281.6,
+          "tflops": 22.63,
+          "wall_sec": 7.04,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 371298.3,
+          "tflops": 22.57,
+          "wall_sec": 7.06,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.5938
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 176975.8,
+          "tflops": 31.54,
+          "wall_sec": 7.41,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3125
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 84401.4,
+          "tflops": 62.94,
+          "wall_sec": 7.76,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.0625,
+            7.25
+          ]
+        }
+      ]
+    }
+  ],
+  "mps_daemon_started": true,
+  "exp2_concurrent_mps": [
+    {
+      "combo": "2x10M",
+      "mps": true,
+      "n_workers": 2,
+      "agg_tok_per_sec": 1766326.1,
+      "agg_tflops": 107.36,
+      "sum_peak_mem_gb": 42.54,
+      "wall_sec": 7.24,
+      "nvidia_smi": "0 %, 0 %, 23298 MiB, 130.17 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 884279.6,
+          "tflops": 53.75,
+          "wall_sec": 2.96,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 882046.5,
+          "tflops": 53.61,
+          "wall_sec": 2.97,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.5938
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "4x10M",
+      "mps": true,
+      "n_workers": 4,
+      "agg_tok_per_sec": 1765219.1,
+      "agg_tflops": 107.29,
+      "sum_peak_mem_gb": 85.08,
+      "wall_sec": 11.56,
+      "nvidia_smi": "0 %, 0 %, 24396 MiB, 130.61 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 442223.1,
+          "tflops": 26.88,
+          "wall_sec": 5.93,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 441139.0,
+          "tflops": 26.81,
+          "wall_sec": 5.94,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.5938
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 440775.9,
+          "tflops": 26.79,
+          "wall_sec": 5.95,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 441081.1,
+          "tflops": 26.81,
+          "wall_sec": 5.94,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "8x10M",
+      "mps": true,
+      "n_workers": 8,
+      "agg_tok_per_sec": 1676762.6,
+      "agg_tflops": 101.92,
+      "sum_peak_mem_gb": 85.28,
+      "wall_sec": 13.99,
+      "nvidia_smi": "4 %, 0 %, 26486 MiB, 132.77 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 208756.5,
+          "tflops": 12.69,
+          "wall_sec": 6.28,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 214155.3,
+          "tflops": 13.02,
+          "wall_sec": 6.12,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 209194.1,
+          "tflops": 12.72,
+          "wall_sec": 6.27,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 208755.0,
+          "tflops": 12.69,
+          "wall_sec": 6.28,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 4,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 208635.1,
+          "tflops": 12.68,
+          "wall_sec": 6.28,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 5,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 209289.8,
+          "tflops": 12.72,
+          "wall_sec": 6.26,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 6,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 208968.1,
+          "tflops": 12.7,
+          "wall_sec": 6.27,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.625,
+            7.6562
+          ]
+        },
+        {
+          "worker": 7,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 209008.7,
+          "tflops": 12.7,
+          "wall_sec": 6.27,
+          "peak_mem_gb": 10.66,
+          "losses": [
+            8.6875,
+            7.6562
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "2x30M",
+      "mps": true,
+      "n_workers": 2,
+      "agg_tok_per_sec": 797409.9,
+      "agg_tflops": 142.09,
+      "sum_peak_mem_gb": 39.94,
+      "wall_sec": 7.95,
+      "nvidia_smi": "0 %, 0 %, 23367 MiB, 129.83 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 399125.6,
+          "tflops": 71.12,
+          "wall_sec": 3.28,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3125
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 398284.3,
+          "tflops": 70.97,
+          "wall_sec": 3.29,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3438
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "2x50M",
+      "mps": true,
+      "n_workers": 2,
+      "agg_tok_per_sec": 617875.8,
+      "agg_tflops": 182.27,
+      "sum_peak_mem_gb": 49.0,
+      "wall_sec": 9.11,
+      "nvidia_smi": "1 %, 0 %, 23443 MiB, 131.09 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 309050.2,
+          "tflops": 91.17,
+          "wall_sec": 4.24,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.3125,
+            7.2188
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 308825.6,
+          "tflops": 91.1,
+          "wall_sec": 4.24,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.3125,
+            7.2188
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "2x125M",
+      "mps": true,
+      "n_workers": 2,
+      "agg_tok_per_sec": 324091.6,
+      "agg_tflops": 241.68,
+      "sum_peak_mem_gb": 41.24,
+      "wall_sec": 9.35,
+      "nvidia_smi": "3 %, 0 %, 23395 MiB, 132.58 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 162166.1,
+          "tflops": 120.93,
+          "wall_sec": 4.04,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.125,
+            7.2188
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 161925.5,
+          "tflops": 120.75,
+          "wall_sec": 4.05,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.125,
+            7.25
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "10M+30M+50M",
+      "mps": true,
+      "n_workers": 3,
+      "agg_tok_per_sec": 1132539.8,
+      "agg_tflops": 157.92,
+      "sum_peak_mem_gb": 65.74,
+      "wall_sec": 9.92,
+      "nvidia_smi": "1 %, 0 %, 23957 MiB, 129.30 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 627331.4,
+          "tflops": 38.13,
+          "wall_sec": 4.18,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 250424.4,
+          "tflops": 44.63,
+          "wall_sec": 5.23,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3438
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 254784.0,
+          "tflops": 75.16,
+          "wall_sec": 5.14,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.25,
+            7.2188
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "10M+30M+50M+125M",
+      "mps": true,
+      "n_workers": 4,
+      "agg_tok_per_sec": 945830.9,
+      "agg_tflops": 185.6,
+      "sum_peak_mem_gb": 86.36,
+      "wall_sec": 12.79,
+      "nvidia_smi": "1 %, 0 %, 23957 MiB, 129.52 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 481354.1,
+          "tflops": 29.26,
+          "wall_sec": 5.45,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 183604.5,
+          "tflops": 32.72,
+          "wall_sec": 7.14,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3438
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 190422.1,
+          "tflops": 56.17,
+          "wall_sec": 6.88,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.25,
+            7.2188
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 90450.2,
+          "tflops": 67.45,
+          "wall_sec": 7.25,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.0625,
+            7.25
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "50M+125M",
+      "mps": true,
+      "n_workers": 2,
+      "agg_tok_per_sec": 493233.9,
+      "agg_tflops": 216.65,
+      "sum_peak_mem_gb": 45.12,
+      "wall_sec": 9.1,
+      "nvidia_smi": "1 %, 0 %, 23409 MiB, 131.63 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "50m",
+          "params": 49166848,
+          "tok_per_sec": 335364.0,
+          "tflops": 98.93,
+          "wall_sec": 3.91,
+          "peak_mem_gb": 24.5,
+          "losses": [
+            8.3125,
+            7.2188
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 157869.9,
+          "tflops": 117.72,
+          "wall_sec": 4.15,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.125,
+            7.25
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "10M+10M+30M+125M",
+      "mps": true,
+      "n_workers": 4,
+      "agg_tok_per_sec": 1272476.1,
+      "agg_tflops": 168.88,
+      "sum_peak_mem_gb": 83.13,
+      "wall_sec": 11.81,
+      "nvidia_smi": "0 %, 0 %, 23900 MiB, 129.69 W",
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 485939.3,
+          "tflops": 29.54,
+          "wall_sec": 5.39,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.625
+          ]
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "params": 10130688,
+          "tok_per_sec": 485729.5,
+          "tflops": 29.52,
+          "wall_sec": 5.4,
+          "peak_mem_gb": 21.27,
+          "losses": [
+            8.625,
+            7.5938
+          ]
+        },
+        {
+          "worker": 2,
+          "model": "30m",
+          "params": 29699712,
+          "tok_per_sec": 201738.6,
+          "tflops": 35.95,
+          "wall_sec": 6.5,
+          "peak_mem_gb": 19.97,
+          "losses": [
+            8.4375,
+            7.3125
+          ]
+        },
+        {
+          "worker": 3,
+          "model": "125m",
+          "params": 124281600,
+          "tok_per_sec": 99068.7,
+          "tflops": 73.87,
+          "wall_sec": 6.62,
+          "peak_mem_gb": 20.62,
+          "losses": [
+            8.0625,
+            7.25
+          ]
+        }
+      ]
+    }
+  ],
+  "exp4_fixed_workload": {
+    "seq_4x10m_50M_rep1": {
+      "total_wall_sec": 134.14,
+      "est_cost_usd": 0.1666,
+      "agg_tok_per_sec": 1490979.6,
+      "mean_val_loss": 4.5698,
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.49,
+          "tok_per_sec": 1638021.5,
+          "final_train_loss": 4.6875,
+          "val_loss": 4.7168
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.42,
+          "tok_per_sec": 1641798.0,
+          "final_train_loss": 4.5312,
+          "val_loss": 4.6074
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.46,
+          "tok_per_sec": 1639570.6,
+          "final_train_loss": 4.25,
+          "val_loss": 4.4102
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.42,
+          "tok_per_sec": 1641815.3,
+          "final_train_loss": 4.4688,
+          "val_loss": 4.5449
+        }
+      ]
+    },
+    "seq_4x10m_50M_rep2": {
+      "total_wall_sec": 133.62,
+      "est_cost_usd": 0.1659,
+      "agg_tok_per_sec": 1496781.9,
+      "mean_val_loss": 4.5899,
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.48,
+          "tok_per_sec": 1638163.7,
+          "final_train_loss": 4.6562,
+          "val_loss": 4.6973
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.39,
+          "tok_per_sec": 1643105.4,
+          "final_train_loss": 4.5312,
+          "val_loss": 4.6152
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.48,
+          "tok_per_sec": 1638629.3,
+          "final_train_loss": 4.2812,
+          "val_loss": 4.4219
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 30.46,
+          "tok_per_sec": 1639207.2,
+          "final_train_loss": 4.5625,
+          "val_loss": 4.625
+        }
+      ]
+    },
+    "mps_4x10m_50M_rep1": {
+      "total_wall_sec": 117.82,
+      "est_cost_usd": 0.1463,
+      "agg_tok_per_sec": 1697504.7,
+      "mean_val_loss": 4.5659,
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.65,
+          "tok_per_sec": 443319.6,
+          "final_train_loss": 4.6562,
+          "val_loss": 4.6836
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.62,
+          "tok_per_sec": 443414.6,
+          "final_train_loss": 4.5625,
+          "val_loss": 4.6348
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.41,
+          "tok_per_sec": 444243.1,
+          "final_train_loss": 4.3125,
+          "val_loss": 4.4277
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.66,
+          "tok_per_sec": 443254.4,
+          "final_train_loss": 4.4375,
+          "val_loss": 4.5176
+        }
+      ]
+    },
+    "mps_4x10m_50M_rep2": {
+      "total_wall_sec": 117.86,
+      "est_cost_usd": 0.1463,
+      "agg_tok_per_sec": 1696928.6,
+      "mean_val_loss": 4.5884,
+      "workers": [
+        {
+          "worker": 0,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.41,
+          "tok_per_sec": 444250.4,
+          "final_train_loss": 4.6562,
+          "val_loss": 4.7129
+        },
+        {
+          "worker": 1,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.63,
+          "tok_per_sec": 443366.9,
+          "final_train_loss": 4.5312,
+          "val_loss": 4.6113
+        },
+        {
+          "worker": 2,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.61,
+          "tok_per_sec": 443451.0,
+          "final_train_loss": 4.3438,
+          "val_loss": 4.4629
+        },
+        {
+          "worker": 3,
+          "model": "10m",
+          "tokens": 49938432,
+          "steps": 381,
+          "wall_sec": 112.61,
+          "tok_per_sec": 443476.5,
+          "final_train_loss": 4.5,
+          "val_loss": 4.5664
+        }
+      ]
+    }
+  },
+  "exp2_vectorized_population": [
+    {
+      "n_models": 2,
+      "params_per_model": 5701632,
+      "per_model_tok_s": 2919451.3,
+      "agg_tok_per_sec": 5838902.6,
+      "peak_mem_gb": 6.13,
+      "finite": true
+    },
+    {
+      "n_models": 4,
+      "params_per_model": 5701632,
+      "per_model_tok_s": 1718110.7,
+      "agg_tok_per_sec": 6872442.8,
+      "peak_mem_gb": 12.3,
+      "finite": true
+    },
+    {
+      "n_models": 8,
+      "params_per_model": 5701632,
+      "per_model_tok_s": 916727.8,
+      "agg_tok_per_sec": 7333822.5,
+      "peak_mem_gb": 24.59,
+      "finite": true
+    }
+  ],
+  "exp3_profiling": {
+    "nsys_available": true,
+    "nsys_path": "/usr/local/bin/nsys",
+    "profiles": {
+      "10m": {
+        "avg_data_load_ms": 0.804,
+        "avg_optimizer_step_ms": 0.466,
+        "top_cuda_ops": [
+          {
+            "name": "aten::mul",
+            "cuda_ms": 130.64,
+            "cpu_ms": 23.43,
+            "calls": 2005
+          },
+          {
+            "name": "void at::native::elementwise_kernel<128, 4, at::na",
+            "cuda_ms": 111.05,
+            "cpu_ms": 0.0,
+            "calls": 1425
+          },
+          {
+            "name": "autograd::engine::evaluate_function: MulBackward0",
+            "cuda_ms": 88.12,
+            "cpu_ms": 21.33,
+            "calls": 660
+          },
+          {
+            "name": "aten::mm",
+            "cuda_ms": 65.81,
+            "cpu_ms": 17.74,
+            "calls": 615
+          },
+          {
+            "name": "MulBackward0",
+            "cuda_ms": 65.11,
+            "cpu_ms": 11.01,
+            "calls": 660
+          },
+          {
+            "name": "autograd::engine::evaluate_function: MmBackward0",
+            "cuda_ms": 42.04,
+            "cpu_ms": 14.71,
+            "calls": 205
+          }
+        ]
+      },
+      "125m": {
+        "avg_data_load_ms": 0.653,
+        "avg_optimizer_step_ms": 1.108,
+        "top_cuda_ops": [
+          {
+            "name": "aten::mm",
+            "cuda_ms": 164.14,
+            "cpu_ms": 29.36,
+            "calls": 975
+          },
+          {
+            "name": "aten::mul",
+            "cuda_ms": 157.92,
+            "cpu_ms": 48.62,
+            "calls": 3175
+          },
+          {
+            "name": "void at::native::elementwise_kernel<128, 4, at::na",
+            "cuda_ms": 134.41,
+            "cpu_ms": 0.0,
+            "calls": 2265
+          },
+          {
+            "name": "autograd::engine::evaluate_function: MmBackward0",
+            "cuda_ms": 110.47,
+            "cpu_ms": 24.28,
+            "calls": 325
+          },
+          {
+            "name": "MmBackward0",
+            "cuda_ms": 110.47,
+            "cpu_ms": 22.26,
+            "calls": 325
+          },
+          {
+            "name": "autograd::engine::evaluate_function: MulBackward0",
+            "cuda_ms": 101.06,
+            "cpu_ms": 48.17,
+            "calls": 1050
+          }
+        ]
+      }
+    }
+  },
+  "total_wall_sec": 876.0,
+  "finished_utc": "2026-12-29T01:48:39.665337+00:00"
+}

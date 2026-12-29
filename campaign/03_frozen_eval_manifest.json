@@ -1,0 +1,68 @@
+{
+  "schema": "twl.frozen_eval_manifest.v1",
+  "frozen_at_utc": "2026-12-29T00:34:51.079438+00:00",
+  "dev_vs_test_rule": "Automated search (Optuna/ASHA) may ONLY read dev splits; frozen test splits are evaluated once per promoted checkpoint.",
+  "frozen_test_sets": {
+    "twl_9domain_exec": {
+      "seed": 9001,
+      "split": "test",
+      "grader": "twlab/pretrain/eval_suite.py"
+    },
+    "twl_unseen_entities_ood": {
+      "entities": "E30..E99",
+      "hops": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "grader": "exact_tensor_logic"
+    },
+    "clrs30_ood64": {
+      "graph_size": 64,
+      "split": "test",
+      "grader": "google-deepmind/clrs"
+    },
+    "arc_agi_1_public_eval": {
+      "count": 400,
+      "split": "evaluation",
+      "metric": "pass@2"
+    },
+    "scan_length_and_cogs_gen": {
+      "splits": [
+        "length",
+        "addprim_jump",
+        "gen"
+      ],
+      "metric": "exact_match"
+    },
+    "gsm8k_math500_mbpp_bfcl": {
+      "splits": [
+        "test"
+      ],
+      "metric": "independent_exec_verifier"
+    },
+    "relbench_temporal_test": {
+      "dbs": [
+        "rel-f1",
+        "rel-stack"
+      ],
+      "split": "test",
+      "metric": "AUROC/MAE"
+    },
+    "cyberwave_so101_ood200": {
+      "episodes": 200,
+      "physics": [
+        "ice_mu0.09",
+        "mars_g",
+        "heavy_mass"
+      ],
+      "radius_cm": 3.2
+    }
+  },
+  "queue_sha256": "9d17c5347fa225f8e92cb72ea2245dc5894e475af08f6feab23c44d5e4b8d28e",
+  "hard_teardown_utc": "2027-01-02T18:00:00+00:00",
+  "manifest_sha256": "10e75f1de7953d1a8b16357cb7bc5f80fc628627303ce8e030cbaf8efc636a6b"
+}

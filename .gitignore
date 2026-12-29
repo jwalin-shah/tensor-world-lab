@@ -13,3 +13,8 @@ runs/
 .env.*
 .DS_Store
 data/
+
+# Large local datasets & caches
+campaign/*.parquet
+campaign/__pycache__/
+campaign/synthetic_worlds_10rep/
