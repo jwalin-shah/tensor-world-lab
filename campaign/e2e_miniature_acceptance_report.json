@@ -1,0 +1,88 @@
+{
+  "all_pass": true,
+  "tests": {
+    "e2e_wave0_miniature": {
+      "pass": true,
+      "configs_benchmarked": 3,
+      "sample_tok_per_sec": 73083.4,
+      "tokenize_mtok_per_sec": 0.324,
+      "dedup_docs_per_sec": 10296.8
+    },
+    "e2e_wave1_miniature": {
+      "pass": true,
+      "s1_runs_completed": 4,
+      "s1_winner": "S1_V03_wordpiece_8k",
+      "s2_runs_completed": 3,
+      "s2_winner": "M_fineweb_edu_heavy_70_30",
+      "s3_paired_runs": 2,
+      "s4_promote_to_wave2": true,
+      "s4_reason": "S3 winner loss 7.2144->6.4764, dev_edu_bpb=2.1636 vs ctrl=2.1839"
+    },
+    "token_weighted_10x_length_disparity": {
+      "pass": true,
+      "configured": {
+        "short_100tok": 0.6,
+        "long_1000tok": 0.4
+      },
+      "empirical_tokens": {
+        "short_100tok": 0.6016,
+        "long_1000tok": 0.3984
+      },
+      "max_abs_err": 0.0016
+    },
+    "streaming_lsh_2000_docs": {
+      "pass": true,
+      "n_docs": 2000,
+      "elapsed_s": 0.025,
+      "docs_per_sec": 81284.2,
+      "stats": {
+        "exact_dups_removed": 100,
+        "near_dups_removed": 50,
+        "eval_contaminated_removed": 50,
+        "kept": 1800
+      }
+    },
+    "full_resume_sched_sampler_cursor": {
+      "pass": true,
+      "ref_loss_end": 5.444,
+      "res_loss_end": 5.444,
+      "ref_lr_end": 0.0003,
+      "res_lr_end": 0.0003,
+      "max_weight_diff": 0.0,
+      "sampler_consumed_exact_match": true
+    },
+    "autonomous_watchdog_loop_recovery": {
+      "pass": true,
+      "heartbeat": {
+        "poll": 1,
+        "timestamp_utc": "2026-12-29T03:18:10.941897+00:00",
+        "droplet_id": 123456,
+        "elapsed_hours": 13.0,
+        "triggered": true,
+        "reason": "BUDGET_CAP_REACHED ($58.11 >= $53.64)",
+        "teardown_ok": true,
+        "teardown_receipt": {
+          "droplet_id": 123456,
+          "deleted": true,
+          "verified_absent_404": true,
+          "verify_http_code": 404,
+          "attempts": [
+            {
+              "attempt": 1,
+              "http_code": 500
+            },
+            {
+              "attempt": 2,
+              "http_code": 500
+            },
+            {
+              "attempt": 3,
+              "http_code": 204
+            }
+          ],
+          "fallback_halt_called": false
+        }
+      }
+    }
+  }
+}
