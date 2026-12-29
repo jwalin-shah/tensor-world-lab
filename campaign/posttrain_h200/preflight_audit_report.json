@@ -1,0 +1,246 @@
+{
+  "audited_utc": "2026-12-29T08:18:53Z",
+  "checks": {
+    "1_datasets_hashes_licenses_dups": {
+      "PASS": false,
+      "mixtures": {
+        "general_instruction": {
+          "rows": 20000,
+          "unique_prompts": 20000,
+          "sha256": "eb6db45599a48e34",
+          "sources": [
+            "allenai/tulu-3-sft-mixture"
+          ],
+          "licenses": [
+            "ODC-BY-1.0"
+          ]
+        },
+        "grounded_intelligence": {
+          "rows": 50000,
+          "unique_prompts": 50000,
+          "sha256": "22fe87b73c65ad50",
+          "sources": [
+            "twl_verified_procedural_v2"
+          ],
+          "licenses": [
+            "Apache-2.0 (TWL generated)"
+          ]
+        },
+        "atomic_intelligence": {
+          "rows": 97087,
+          "unique_prompts": 97087,
+          "sha256": "ed08705d08d0f6bb",
+          "sources": [
+            "ChilleD/SVAMP",
+            "allenai/sciq",
+            "openai/gsm8k/main",
+            "twl_verified_procedural_v2"
+          ],
+          "licenses": [
+            "Apache-2.0 (TWL generated)",
+            "CC-BY-NC-3.0",
+            "MIT"
+          ]
+        },
+        "reasoning_distillation": {
+          "rows": 20000,
+          "unique_prompts": 20000,
+          "sha256": "995cfa785a803049",
+          "sources": [
+            "nvidia/OpenMathInstruct-2"
+          ],
+          "licenses": [
+            "CC-BY-4.0"
+          ]
+        },
+        "retention_replay": {
+          "MISSING": true
+        }
+      },
+      "cross_mixture_exact_dups": {
+        "general_instruction__x__grounded_intelligence": 0,
+        "general_instruction__x__atomic_intelligence": 0,
+        "general_instruction__x__reasoning_distillation": 0,
+        "grounded_intelligence__x__atomic_intelligence": 0,
+        "grounded_intelligence__x__reasoning_distillation": 0,
+        "atomic_intelligence__x__reasoning_distillation": 0
+      }
+    },
+    "2_contamination_vs_universal_baseline": {
+      "PASS": true,
+      "total_exact_hits": 0,
+      "by_task": {
+        "blimp": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "arc_easy": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "arc_challenge": {
+          "n": 30,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "sciq": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 2
+        },
+        "openbookqa": {
+          "n": 30,
+          "exact_hits": 0,
+          "8gram_hits": 1
+        },
+        "mmlu": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "boolq": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "hellaswag": {
+          "n": 30,
+          "exact_hits": 0,
+          "8gram_hits": 1
+        },
+        "winogrande": {
+          "n": 30,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "entity_binding": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "arithmetic": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "relational_3hop": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "state_tracking": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "compositional_gen": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "cf_copy": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "cf_infer": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "balanced_abstention": {
+          "n": 60,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        },
+        "tool_selection": {
+          "n": 40,
+          "exact_hits": 0,
+          "8gram_hits": 0
+        }
+      }
+    },
+    "3_packed_attention_isolation_and_masking": {
+      "PASS": true,
+      "doc1_max_logit_diff_under_doc0_perturbation": 0.0,
+      "doc0_max_logit_diff": 0.7587,
+      "eos_boundaries_verified": true,
+      "completion_masking_verified": true,
+      "replay_vs_task_tokens_verified": true
+    },
+    "4_samples_and_verification_coverage": {
+      "PASS": true,
+      "programmatic_exact_verified_pct": 68.0,
+      "dataset_gold_label_pct": 32.0,
+      "samples_by_source": {
+        "allenai/tulu-3-sft-mixture": {
+          "prompt": "User: Cu\u00e1l es equivalente a una bombilla de 100w en led\nAssistant:",
+          "answer_only": " La equivalencia entre una bombilla incandescente de 100 vatios y un LED depende de varios factores,",
+          "concise_reasoning": " La equivalencia entre una bombilla incandescente de 100 vatios y un LED depende de varios factores, como la eficiencia energ\u00e9tica del LED y la cantidad de luz ",
+          "structured": "{\"response\": \"La equivalencia entre una bombilla incandescente de 100 vatios y un LED depende de varios factores, como la eficiencia energ\\u",
+          "license": "ODC-BY-1.0"
+        },
+        "twl_verified_procedural_v2": {
+          "prompt": "Graph edges: Sora-1010->Sink, Kira-1007->Taro-1008, Taro-1008->Nema-1009.\nQuestion: Is Nema-1009 reachable from Kira-1007?\nAnswer:",
+          "answer_only": " Yes",
+          "concise_reasoning": " Path exists: Kira-1007->Taro-1008->Nema-1009. Answer: Yes",
+          "structured": " {\"task\": \"reachability\", \"src\": \"Kira-1007\", \"dst\": \"Nema-1009\", \"reachable\": true}",
+          "license": "Apache-2.0 (TWL generated)"
+        },
+        "openai/gsm8k/main": {
+          "prompt": "Math problem: Carmen burns a candle for 1 hour every night.  A candle will last her 8 nights.  If she burns the candle for 2 hours a night, ",
+          "answer_only": " 6",
+          "concise_reasoning": " Burning a candle for 1 hour lasts her 8 nights so if she burns for 2 hours it will last her 8/2 = 4 nights\n1 candle now lasts 4 nights and she needs enough for",
+          "structured": "{\"answer\": \"6\"}",
+          "license": "MIT"
+        },
+        "allenai/sciq": {
+          "prompt": "Science question: What are the ends of long bones called?\nAnswer:",
+          "answer_only": " epiphysis",
+          "concise_reasoning": " Long bones ossify and get longer as they grow and develop. These bones grow from their ends, known as the epiphysis, and the presence of a growth plate, or epi",
+          "structured": "{\"answer\": \"epiphysis\"}",
+          "license": "CC-BY-NC-3.0"
+        },
+        "ChilleD/SVAMP": {
+          "prompt": "Math problem: There are 10 different books and 6 different movies in the ' crazy silly school ' series. If you read 14 of the movies and wat",
+          "answer_only": " 5",
+          "concise_reasoning": " Equation: ( 19.0 - 14.0 ) = 5. Answer: 5",
+          "structured": "{\"equation\": \"( 19.0 - 14.0 )\", \"answer\": \"5\"}",
+          "license": "MIT"
+        },
+        "nvidia/OpenMathInstruct-2": {
+          "prompt": "Problem: Solve for $y$:\n\n$$\\frac{y^2 - 3y + 2}{y - 2} = y + 1$$\nAnswer:",
+          "answer_only": " 2",
+          "concise_reasoning": " Start by multiplying both sides by $y - 2$ to eliminate the denominator:\n\\[ (y^2 - 3y + 2) = (y + 1)(y - 2) \\]\n\nExpand both sides:\n\\[ y^2 - 3y + 2 = y^2 - y - ",
+          "structured": "{\"final_answer\": \"2\"}",
+          "license": "CC-BY-4.0"
+        }
+      }
+    },
+    "5_unseen_operation_families_ood": {
+      "PASS": true,
+      "held_out_families": [
+        "modular_arithmetic",
+        "piecewise_conditional",
+        "list_reversal_indexing",
+        "categorical_syllogism"
+      ],
+      "items_per_family": {
+        "modular_arithmetic": 25,
+        "piecewise_conditional": 25,
+        "list_reversal_indexing": 25,
+        "categorical_syllogism": 25
+      },
+      "exact_overlap_with_train": 0
+    },
+    "10_fail_closed_s4_and_approval_gate": {
+      "PASS": true,
+      "exit_code": 2,
+      "output": "FAIL_CLOSED [S4_NOT_COMPLETE]: /mnt/scratch/wave1_out/wave1_promotion_decision.json does not exist yet. B1-B5 cannot start before S4 completes."
+    }
+  },
+  "all_preflight_checks_passed": false,
+  "elapsed_s": 4.67
+}
