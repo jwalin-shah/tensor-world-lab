@@ -94,20 +94,27 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             max_seq_len=64 if miniature else r["ctx"],
             tied_embeddings=r["tied"],
         )
+        is_125m = r["id"].startswith("S1_X") or r["d"] >= 768
         tcfg = TrainConfig(
             max_tokens=max_toks,
-            batch_size=4 if miniature else 16,
-            grad_accum_steps=2,
+            batch_size=4 if miniature else 32,
+            grad_accum_steps=2 if miniature else 1,
             seq_len=mcfg.max_seq_len,
             optimizer=r["opt"],
             schedule=r["sched"],
+            use_compile=(not miniature),
+            use_native_gqa=(not miniature and is_125m),
+            eval_every_steps=10 if miniature else 750,
             checkpoint_tokens=(0, max_toks) if miniature else tuple(manifest["checkpoint_schedule_tokens"]["dense_early"]),
             seed=42,
         )
         sampler = TokenWeightedMixtureSampler(src_arrays, ref_weights, seed=42)
         cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-        res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s1" / r["id"])
+        def _ev_fn(m, st, tk, _da=dev_arr, _db=tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len):
+            return {"dev_edu_bpb": round(evaluate_bpb(m, _da, _db, _sl, dev), 4)}
+        res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s1" / r["id"], dev_eval_fn=_ev_fn)
         dev_bpb = evaluate_bpb(res["model"], dev_arr, tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
+        print(f"  [S1] {r['id']:48s} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | wall={res['elapsed_s']:6.1f}s | dev_bpb={dev_bpb:.4f}", flush=True)
         s1_results.append({
             "id": r["id"],
             "control_id": r["control_id"],
@@ -117,6 +124,9 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             "loss_start": res["loss_start"],
             "loss_end": res["loss_end"],
             "tokens_seen": res["tokens_seen"],
+            "elapsed_s": res["elapsed_s"],
+            "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+            "eval_trajectory": res["eval_history"],
         })
 
     # Select S1 30M winner and PROPAGATE its exact arch/tok/opt/sched into S2!
@@ -151,18 +161,24 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             )
             tcfg = TrainConfig(
                 max_tokens=max_toks,
-                batch_size=4 if miniature else 16,
-                grad_accum_steps=2,
+                batch_size=4 if miniature else 32,
+                grad_accum_steps=2 if miniature else 1,
                 seq_len=mcfg.max_seq_len,
                 optimizer=w_spec["opt"],
                 schedule=w_spec["sched"],
+                use_compile=(not miniature),
+                use_native_gqa=False,
+                eval_every_steps=10 if miniature else 1500,
                 checkpoint_tokens=(0, max_toks) if miniature else tuple(manifest["checkpoint_schedule_tokens"]["dense_early"]),
                 seed=seed,
             )
             sampler = TokenWeightedMixtureSampler(src_arrays, weights, seed=seed)
             cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-            res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s2" / f"{mix_id}_s{seed}")
+            def _ev_s2(m, st, tk, _da=dev_arr, _db=win_tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len):
+                return {"dev_edu_bpb": round(evaluate_bpb(m, _da, _db, _sl, dev), 4)}
+            res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s2" / f"{mix_id}_s{seed}", dev_eval_fn=_ev_s2)
             dev_bpb = evaluate_bpb(res["model"], dev_arr, win_tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
+            print(f"  [S2] {mix_id:34s} s={seed} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f}", flush=True)
             seed_bpbs.append(dev_bpb)
             s2_results.append({
                 "mixture": mix_id,
@@ -176,6 +192,9 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
                 "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
                 "dev_edu_bpb": round(dev_bpb, 4),
                 "tokens_seen": res["tokens_seen"],
+                "elapsed_s": res["elapsed_s"],
+                "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+                "eval_trajectory": res["eval_history"],
             })
 
     # Rank non-negative-control S2 mixtures by mean dev_edu_bpb across seeds
@@ -205,19 +224,25 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
         )
         tcfg = TrainConfig(
             max_tokens=max_toks,
-            batch_size=4 if miniature else 8,
-            grad_accum_steps=2,
+            batch_size=4 if miniature else 32,
+            grad_accum_steps=2 if miniature else 1,
             seq_len=mcfg.max_seq_len,
             optimizer=w_spec["opt"],
             schedule=w_spec["sched"],
+            use_compile=(not miniature),
+            use_native_gqa=(not miniature),
+            eval_every_steps=10 if miniature else 5000,
             checkpoint_tokens=(0, max_toks) if miniature else tuple(manifest["checkpoint_schedule_tokens"]["dense_early"]),
             seed=42,
         )
         sampler = TokenWeightedMixtureSampler(src_arrays, w, seed=42)
         cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-        res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s3" / role)
+        def _ev_s3(m, st, tk, _da=dev_arr, _db=win_tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len):
+            return {"dev_edu_bpb": round(evaluate_bpb(m, _da, _db, _sl, dev), 4)}
+        res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s3" / role, dev_eval_fn=_ev_s3)
         dev_bpb = evaluate_bpb(res["model"], dev_arr, win_tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
         cap_eval = evaluate_dev_capabilities(res["model"], win_tok_obj, dev, mcfg.max_seq_len, n_per_cap=(12 if miniature else n_eval_per_cap))
+        print(f"  [S3] {role:8s} ({mix_id}) | tok={res['tokens_seen']/1e6:7.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap={cap_eval['macro_acc']:.4f}", flush=True)
         s3_runs.append({
             "role": role,
             "mixture": mix_id,
@@ -227,6 +252,9 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             "loss_start": res["loss_start"],
             "loss_end": res["loss_end"],
             "tokens_seen": res["tokens_seen"],
+            "elapsed_s": res["elapsed_s"],
+            "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+            "eval_trajectory": res["eval_history"],
         })
 
     win_s3, ctrl_s3 = s3_runs[0], s3_runs[1]

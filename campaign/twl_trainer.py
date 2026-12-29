@@ -59,6 +59,8 @@ class TrainConfig:
     min_lr_ratio: float = 0.10
     max_grad_norm: float = 1.0
     use_bf16: bool = True
+    use_compile: bool = False
+    use_native_gqa: bool = False
     checkpoint_tokens: Tuple[int, ...] = (0, 1_000_000, 5_000_000, 10_000_000, 25_000_000, 50_000_000, 100_000_000)
     eval_every_steps: int = 50
     seed: int = 42
@@ -110,10 +112,13 @@ class GQACausalAttention(nn.Module):
         v = self.v_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
         q = apply_rope(q, cos, sin)
         k = apply_rope(k, cos, sin)
-        if self.n_rep > 1:
-            k = k.repeat_interleave(self.n_rep, dim=1)
-            v = v.repeat_interleave(self.n_rep, dim=1)
-        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        if self.n_rep > 1 and getattr(self, "use_native_gqa", False):
+            out = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=True)
+        else:
+            if self.n_rep > 1:
+                k = k.repeat_interleave(self.n_rep, dim=1)
+                v = v.repeat_interleave(self.n_rep, dim=1)
+            out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
         return self.o_proj(out.transpose(1, 2).contiguous().view(B, T, C))
 
 
@@ -180,9 +185,9 @@ class TWLTransformer(nn.Module):
 
 
 def zeropower_via_newtonschulz5(G: torch.Tensor, steps: int = 5) -> torch.Tensor:
-    """Newton-Schulz orthogonalization for Muon 2D weight updates."""
+    """BF16 Newton-Schulz orthogonalization for Muon 2D weight updates."""
     a, b, c = (3.4445, -4.7750, 2.0315)
-    X = G.float()
+    X = G.bfloat16() if G.is_cuda else G.float()
     if X.size(0) > X.size(1):
         X = X.T
     X = X / (X.norm() + 1e-7)
@@ -193,6 +198,18 @@ def zeropower_via_newtonschulz5(G: torch.Tensor, steps: int = 5) -> torch.Tensor
     if G.size(0) > G.size(1):
         X = X.T
     return X.to(G.dtype)
+
+
+_COMPILED_NS5 = None
+
+
+def fast_newtonschulz5(G: torch.Tensor, steps: int = 5) -> torch.Tensor:
+    global _COMPILED_NS5
+    if G.is_cuda:
+        if _COMPILED_NS5 is None:
+            _COMPILED_NS5 = torch.compile(zeropower_via_newtonschulz5)
+        return _COMPILED_NS5(G, steps)
+    return zeropower_via_newtonschulz5(G, steps)
 
 
 class MuonWithAdamW(torch.optim.Optimizer):
@@ -233,7 +250,7 @@ class MuonWithAdamW(torch.optim.Optimizer):
                         st["buf"] = torch.zeros_like(g)
                     buf = st["buf"]
                     buf.mul_(group["momentum"]).add_(g)
-                    upd = zeropower_via_newtonschulz5(g + group["momentum"] * buf, steps=5)
+                    upd = fast_newtonschulz5(g + group["momentum"] * buf, steps=5)
                     scale = max(1.0, p.size(0) / max(p.size(1), 1)) ** 0.5
                     p.mul_(1.0 - lr * wd)
                     p.add_(upd, alpha=-lr * scale)
@@ -592,7 +609,8 @@ def evaluate_bpb(model: TWLTransformer, dev_tokens: np.ndarray, dev_raw_utf8_byt
 def build_optimizer(model: TWLTransformer, tcfg: TrainConfig) -> torch.optim.Optimizer:
     if tcfg.optimizer.startswith("muon"):
         return MuonWithAdamW(model, lr_muon=tcfg.lr_muon, lr_adamw=tcfg.lr, wd=tcfg.weight_decay)
-    return torch.optim.AdamW(model.parameters(), lr=tcfg.lr, weight_decay=tcfg.weight_decay)
+    use_fused = torch.cuda.is_available() and next(model.parameters()).is_cuda
+    return torch.optim.AdamW(model.parameters(), lr=tcfg.lr, weight_decay=tcfg.weight_decay, fused=use_fused)
 
 
 def train_model(
@@ -610,6 +628,10 @@ def train_model(
     random.seed(tcfg.seed)
 
     model = TWLTransformer(mcfg).to(device)
+    if tcfg.use_native_gqa:
+        for blk in model.blocks:
+            blk.attn.use_native_gqa = True
+    run_model = torch.compile(model) if (tcfg.use_compile and device.type == "cuda") else model
     opt = build_optimizer(model, tcfg)
     toks_per_step = tcfg.batch_size * tcfg.grad_accum_steps * tcfg.seq_len
     total_steps = max(1, math.ceil(tcfg.max_tokens / toks_per_step))
@@ -650,9 +672,9 @@ def train_model(
             data_time += time.time() - td0
             if use_autocast:
                 with torch.autocast(device_type=device.type, dtype=torch.bfloat16):
-                    loss = model(x, y) / tcfg.grad_accum_steps
+                    loss = run_model(x, y) / tcfg.grad_accum_steps
             else:
-                loss = model(x, y) / tcfg.grad_accum_steps
+                loss = run_model(x, y) / tcfg.grad_accum_steps
             loss.backward()
             step_loss += float(loss.item())
 
@@ -674,7 +696,7 @@ def train_model(
 
         if dev_eval_fn is not None and (step % tcfg.eval_every_steps == 0 or tokens_seen >= tcfg.max_tokens):
             ev = dev_eval_fn(model, step, tokens_seen)
-            eval_history.append({"step": step, "tokens_seen": tokens_seen, **ev})
+            eval_history.append({"step": step, "tokens_seen": tokens_seen, "wall_clock_s": round(time.time() - t_start, 2), **ev})
 
     elapsed = max(time.time() - t_start, 1e-6)
     return {
