@@ -110,28 +110,47 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
         )
         sampler = TokenWeightedMixtureSampler(src_arrays, ref_weights, seed=42)
         cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-        def _ev_fn(m, st, tk, _da=dev_arr, _db=tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len):
-            return {"dev_edu_bpb": round(evaluate_bpb(m, _da, _db, _sl, dev), 4)}
+        tok_obj_r = Tokenizer.from_file(tok_entry["tokenizer_path"])
+        def _ev_fn(m, st, tk, _da=dev_arr, _db=tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len, _to=tok_obj_r):
+            bpb = round(evaluate_bpb(m, _da, _db, _sl, dev), 4)
+            cap = evaluate_dev_capabilities(m, _to, dev, _sl, n_per_cap=(4 if miniature else 24))
+            return {"dev_edu_bpb": bpb, "macro_gold_prob": cap["macro_gold_prob"], "macro_margin": cap["macro_margin"], "macro_brier": cap["macro_brier"], "macro_acc": cap["macro_acc"]}
         res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s1" / r["id"], dev_eval_fn=_ev_fn)
         dev_bpb = evaluate_bpb(res["model"], dev_arr, tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
-        print(f"  [S1] {r['id']:48s} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | wall={res['elapsed_s']:6.1f}s | dev_bpb={dev_bpb:.4f}", flush=True)
+        cap_fin = evaluate_dev_capabilities(res["model"], tok_obj_r, dev, mcfg.max_seq_len, n_per_cap=(6 if miniature else 40))
+        bpt_est = tok_entry["dev_raw_utf8_bytes"] / max(1, tok_entry["dev_tokens"])
+        print(f"  [S1] {r['id']:48s} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap_gp={cap_fin['macro_gold_prob']:.4f}", flush=True)
         s1_results.append({
             "id": r["id"],
             "control_id": r["control_id"],
             "match_mode": r["match_mode"],
             "spec": r,
+            "param_breakdown": res["param_breakdown"],
             "dev_edu_bpb": round(dev_bpb, 4),
+            "dev_cap_summary": {"macro_gold_prob": cap_fin["macro_gold_prob"], "macro_margin": cap_fin["macro_margin"], "macro_brier": cap_fin["macro_brier"], "macro_acc": cap_fin["macro_acc"]},
             "loss_start": res["loss_start"],
             "loss_end": res["loss_end"],
             "tokens_seen": res["tokens_seen"],
+            "est_raw_bytes_exposed": int(res["tokens_seen"] * bpt_est),
+            "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
             "elapsed_s": res["elapsed_s"],
             "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+            "sustained_e2e_bytes_per_sec": round(res["tok_per_sec"] * bpt_est, 1),
+            "saved_checkpoints": res["saved_checkpoints"],
             "eval_trajectory": res["eval_history"],
         })
 
-    # Select S1 30M winner and PROPAGATE its exact arch/tok/opt/sched into S2!
+    # Retain Pareto winners (best BPB, best continuous capability, best efficiency) for S1 30M AND S1 125M transfer!
     s1_30m = [x for x in s1_results if not x["id"].startswith("S1_X")]
+    s1_125m = [x for x in s1_results if x["id"].startswith("S1_X")]
+    s1_pareto = {
+        "best_bpb_30m": min(s1_30m, key=lambda x: x["dev_edu_bpb"])["id"],
+        "best_capability_30m": max(s1_30m, key=lambda x: x["dev_cap_summary"]["macro_gold_prob"])["id"],
+        "best_efficiency_30m": max(s1_30m, key=lambda x: x["sustained_e2e_bytes_per_sec"] / max(x["dev_edu_bpb"], 0.1))["id"],
+        "best_125m_transfer": min(s1_125m, key=lambda x: x["dev_edu_bpb"])["id"] if s1_125m else None,
+    }
     s1_winner = min(s1_30m, key=lambda x: x["dev_edu_bpb"])
+    s1_125m_winner = min(s1_125m, key=lambda x: x["dev_edu_bpb"]) if s1_125m else None
     w_spec = s1_winner["spec"]
     win_tok_key = f"{w_spec['tok']}_{w_spec['V']}"
     win_tok_entry = corpus_meta["tokenizers"][win_tok_key]
@@ -174,11 +193,15 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             )
             sampler = TokenWeightedMixtureSampler(src_arrays, weights, seed=seed)
             cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-            def _ev_s2(m, st, tk, _da=dev_arr, _db=win_tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len):
-                return {"dev_edu_bpb": round(evaluate_bpb(m, _da, _db, _sl, dev), 4)}
+            def _ev_s2(m, st, tk, _da=dev_arr, _db=win_tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len, _to=win_tok_obj):
+                bpb = round(evaluate_bpb(m, _da, _db, _sl, dev), 4)
+                cap = evaluate_dev_capabilities(m, _to, dev, _sl, n_per_cap=(4 if miniature else 24))
+                return {"dev_edu_bpb": bpb, "macro_gold_prob": cap["macro_gold_prob"], "macro_margin": cap["macro_margin"], "macro_brier": cap["macro_brier"], "macro_acc": cap["macro_acc"]}
             res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s2" / f"{mix_id}_s{seed}", dev_eval_fn=_ev_s2)
             dev_bpb = evaluate_bpb(res["model"], dev_arr, win_tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
-            print(f"  [S2] {mix_id:34s} s={seed} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f}", flush=True)
+            cap_s2 = evaluate_dev_capabilities(res["model"], win_tok_obj, dev, mcfg.max_seq_len, n_per_cap=(6 if miniature else 40))
+            bpt_s2 = win_tok_entry["dev_raw_utf8_bytes"] / max(1, win_tok_entry["dev_tokens"])
+            print(f"  [S2] {mix_id:34s} s={seed} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap_gp={cap_s2['macro_gold_prob']:.4f}", flush=True)
             seed_bpbs.append(dev_bpb)
             s2_results.append({
                 "mixture": mix_id,
@@ -188,39 +211,63 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
                 "propagated_tok": win_tok_key,
                 "propagated_opt": w_spec["opt"],
                 "propagated_sched": w_spec["sched"],
+                "param_breakdown": res["param_breakdown"],
                 "configured_weights": weights,
                 "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
                 "dev_edu_bpb": round(dev_bpb, 4),
+                "dev_cap_summary": {"macro_gold_prob": cap_s2["macro_gold_prob"], "macro_margin": cap_s2["macro_margin"], "macro_brier": cap_s2["macro_brier"], "macro_acc": cap_s2["macro_acc"]},
                 "tokens_seen": res["tokens_seen"],
+                "est_raw_bytes_exposed": int(res["tokens_seen"] * bpt_s2),
                 "elapsed_s": res["elapsed_s"],
                 "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+                "saved_checkpoints": res["saved_checkpoints"],
                 "eval_trajectory": res["eval_history"],
             })
 
-    # Rank non-negative-control S2 mixtures by mean dev_edu_bpb across seeds
-    by_mix: Dict[str, List[float]] = {}
+    # Rank non-negative-control S2 mixtures & retain Pareto winners (BPB, capability, efficiency) + distinct S3 control!
+    by_mix_bpb: Dict[str, List[float]] = {}
+    by_mix_cap: Dict[str, List[float]] = {}
     for r in s2_results:
         if r["role"] != "NEGATIVE_CONTROL":
-            by_mix.setdefault(r["mixture"], []).append(r["dev_edu_bpb"])
-    s2_winner_mix = min(by_mix.keys(), key=lambda m: sum(by_mix[m]) / len(by_mix[m]))
+            by_mix_bpb.setdefault(r["mixture"], []).append(r["dev_edu_bpb"])
+            by_mix_cap.setdefault(r["mixture"], []).append(r["dev_cap_summary"]["macro_gold_prob"])
+    ranked_bpb = sorted(by_mix_bpb.keys(), key=lambda m: sum(by_mix_bpb[m]) / len(by_mix_bpb[m]))
+    s2_winner_mix = ranked_bpb[0]
+    s2_pareto = {
+        "best_bpb_mixture": s2_winner_mix,
+        "best_capability_mixture": max(by_mix_cap.keys(), key=lambda m: sum(by_mix_cap[m]) / len(by_mix_cap[m])),
+        "top3_for_learnability_probe": ranked_bpb[:3],
+    }
+    # Ensure distinct S3 comparison control if SmolLM2 wins S2!
+    if s2_winner_mix == "M_smollm2_135m_adapted":
+        s3_ctrl_mix = next((m for m in ("M_edu_base_v1", "M_datadecide_dclm_qc7_fw3_exact") if m in by_mix_bpb), ranked_bpb[1])
+    else:
+        s3_ctrl_mix = "M_smollm2_135m_adapted"
     mix_weights_by_id = {m["id"]: m["weights"] for m in s2_spec["mixtures"]}
+
+    # Use S1 125M transfer winner (if executed) to configure S3 125M architecture & vocab!
+    s3_spec = s1_125m_winner["spec"] if s1_125m_winner is not None else {"V": w_spec["V"], "tok": w_spec["tok"], "L": 16, "d": 768, "H": 12, "KV": 4, "d_ff": 2048, "tied": True, "ctx": w_spec["ctx"]}
+    s3_tok_key = f"{s3_spec['tok']}_{s3_spec['V']}" if f"{s3_spec['tok']}_{s3_spec['V']}" in corpus_meta["tokenizers"] else win_tok_key
+    s3_tok_entry = corpus_meta["tokenizers"][s3_tok_key]
+    s3_tok_obj = Tokenizer.from_file(s3_tok_entry["tokenizer_path"])
+    s3_dev_arr = np.fromfile(s3_tok_entry["dev_bin"], dtype=np.uint16)
 
     # --- S3 + S4: Paired Target Check + 7-Capability Dev Eval Gate ---
     s3_runs = []
-    for role, mix_id in [("winner", s2_winner_mix), ("control", "M_smollm2_135m_adapted")]:
+    for role, mix_id in [("winner", s2_winner_mix), ("control", s3_ctrl_mix)]:
         w = mix_weights_by_id[mix_id]
         max_toks = 1536 if miniature else 2_500_000_000
-        assert_sufficient_unique_tokens(win_tok_entry, w, max_toks, f"S3/{role}")
-        src_arrays = load_source_arrays(win_tok_entry, w)
+        assert_sufficient_unique_tokens(s3_tok_entry, w, max_toks, f"S3/{role}")
+        src_arrays = load_source_arrays(s3_tok_entry, w)
         mcfg = TWLModelConfig(
-            vocab_size=w_spec["V"],
-            d_model=96 if miniature else 768,
-            n_layers=3 if miniature else 16,
-            n_heads=4 if miniature else 12,
-            n_kv_heads=2 if miniature else 4,
-            d_ff=192 if miniature else 2048,
-            max_seq_len=64 if miniature else w_spec["ctx"],
-            tied_embeddings=w_spec["tied"],
+            vocab_size=s3_spec["V"],
+            d_model=96 if miniature else s3_spec["d"],
+            n_layers=3 if miniature else s3_spec["L"],
+            n_heads=4 if miniature else s3_spec["H"],
+            n_kv_heads=2 if miniature else s3_spec["KV"],
+            d_ff=192 if miniature else s3_spec["d_ff"],
+            max_seq_len=64 if miniature else s3_spec["ctx"],
+            tied_embeddings=s3_spec["tied"],
         )
         tcfg = TrainConfig(
             max_tokens=max_toks,
@@ -237,16 +284,21 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
         )
         sampler = TokenWeightedMixtureSampler(src_arrays, w, seed=42)
         cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-        def _ev_s3(m, st, tk, _da=dev_arr, _db=win_tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len):
-            return {"dev_edu_bpb": round(evaluate_bpb(m, _da, _db, _sl, dev), 4)}
+        def _ev_s3(m, st, tk, _da=s3_dev_arr, _db=s3_tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len, _to=s3_tok_obj):
+            bpb = round(evaluate_bpb(m, _da, _db, _sl, dev), 4)
+            cap = evaluate_dev_capabilities(m, _to, dev, _sl, n_per_cap=(4 if miniature else 32))
+            return {"dev_edu_bpb": bpb, "macro_gold_prob": cap["macro_gold_prob"], "macro_margin": cap["macro_margin"], "macro_acc": cap["macro_acc"]}
         res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s3" / role, dev_eval_fn=_ev_s3)
-        dev_bpb = evaluate_bpb(res["model"], dev_arr, win_tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
-        cap_eval = evaluate_dev_capabilities(res["model"], win_tok_obj, dev, mcfg.max_seq_len, n_per_cap=(12 if miniature else n_eval_per_cap))
-        print(f"  [S3] {role:8s} ({mix_id}) | tok={res['tokens_seen']/1e6:7.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap={cap_eval['macro_acc']:.4f}", flush=True)
+        dev_bpb = evaluate_bpb(res["model"], s3_dev_arr, s3_tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
+        cap_eval = evaluate_dev_capabilities(res["model"], s3_tok_obj, dev, mcfg.max_seq_len, n_per_cap=(12 if miniature else n_eval_per_cap))
+        print(f"  [S3] {role:8s} ({mix_id}) | tok={res['tokens_seen']/1e6:7.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap={cap_eval['macro_acc']:.4f} (gp={cap_eval['macro_gold_prob']:.4f})", flush=True)
         s3_runs.append({
             "role": role,
             "mixture": mix_id,
             "propagated_from_s1_id": s1_winner["id"],
+            "propagated_from_s1_125m_id": s1_125m_winner["id"] if s1_125m_winner else None,
+            "param_breakdown": res["param_breakdown"],
+            "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
             "dev_edu_bpb": round(dev_bpb, 4),
             "dev_capabilities": cap_eval,
             "loss_start": res["loss_start"],
@@ -254,6 +306,7 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             "tokens_seen": res["tokens_seen"],
             "elapsed_s": res["elapsed_s"],
             "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+            "saved_checkpoints": res["saved_checkpoints"],
             "eval_trajectory": res["eval_history"],
         })
 
@@ -266,10 +319,13 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
         "eval_split_used": "dev_eval_only",
         "frozen_test_untouched": True,
         "s1_winner_id": s1_winner["id"],
+        "s1_pareto_winners": s1_pareto,
         "s1_propagated_config": {"tok": win_tok_key, "opt": w_spec["opt"], "sched": w_spec["sched"], "L": w_spec["L"], "d": w_spec["d"]},
         "s2_mixtures_executed": sorted({r["mixture"] for r in s2_results}),
         "s2_total_seed_runs": len(s2_results),
         "s2_winner_mixture": s2_winner_mix,
+        "s2_pareto_winners": s2_pareto,
+        "s3_control_mixture": s3_ctrl_mix,
         "s3_paired_results": s3_runs,
         "s4_promote_to_wave2": promote,
         "s4_reason": promo_reason,

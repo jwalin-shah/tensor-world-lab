@@ -130,41 +130,54 @@ def _score_choice_probs(model, tok: Tokenizer, prompt: str, choices: List[str], 
 
 
 def evaluate_dev_capabilities(model, tok: Tokenizer, device: torch.device, max_seq: int, n_per_cap: int = 200) -> Dict[str, object]:
-    """Run all 7 capability evaluations on dev_eval and return per-capability accuracy, Wilson 95% CIs, Brier & macro avg."""
+    """Run all 7 capability evaluations on dev_eval returning discrete + continuous likelihood metrics."""
     model.eval()
     suite = build_dev_capability_suite(n_per_cap=n_per_cap)
     per_cap = {}
-    accs, chances, briers = [], [], []
+    accs, chances, briers, gold_probs, margins = [], [], [], [], []
     for cap_name, spec in suite.items():
         items = spec["items"]
         hits = 0
-        brier_sum = 0.0
+        brier_sum, gprob_sum, margin_sum = 0.0, 0.0, 0.0
         for it in items:
             probs = _score_choice_probs(model, tok, it["prompt"], it["choices"], device, max_seq)
+            g = it["gold"]
             pred = max(range(len(probs)), key=lambda idx: probs[idx])
-            if pred == it["gold"]:
+            if pred == g:
                 hits += 1
-            brier_sum += (probs[it["gold"]] - 1.0) ** 2
+            gp = probs[g]
+            best_other = max(p for idx, p in enumerate(probs) if idx != g)
+            gprob_sum += gp
+            margin_sum += (gp - best_other)
+            brier_sum += (gp - 1.0) ** 2
         n = len(items)
         acc = hits / max(1, n)
         brier = brier_sum / max(1, n)
+        mgp = gprob_sum / max(1, n)
+        mmarg = margin_sum / max(1, n)
         per_cap[cap_name] = {
             "n": n,
             "hits": hits,
             "acc": round(acc, 4),
             "chance": spec["chance"],
             "wilson_ci95": wilson_ci(hits, n),
+            "mean_gold_prob": round(mgp, 4),
+            "mean_margin": round(mmarg, 4),
             "brier": round(brier, 4),
         }
         accs.append(acc)
         chances.append(spec["chance"])
         briers.append(brier)
+        gold_probs.append(mgp)
+        margins.append(mmarg)
     model.train()
     return {
         "eval_split": "dev_eval_only",
         "n_per_capability": n_per_cap,
         "macro_acc": round(sum(accs) / len(accs), 4),
         "macro_chance": round(sum(chances) / len(chances), 4),
+        "macro_gold_prob": round(sum(gold_probs) / len(gold_probs), 4),
+        "macro_margin": round(sum(margins) / len(margins), 4),
         "macro_brier": round(sum(briers) / len(briers), 4),
         "capabilities": per_cap,
     }

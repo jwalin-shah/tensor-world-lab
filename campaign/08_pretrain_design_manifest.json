@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "campaign": "TWL-96h-Stage-Gated-Foundation-and-Grounding-Campaign",
   "project_id": "b445b431-6267-40b9-9eb0-cb166d0ed849",
   "created_utc": "2026-12-29T02:47:00Z",
@@ -76,6 +76,24 @@
       "path": "campaign/synthetic_worlds_10rep/",
       "included_in_pretraining": false,
       "used_in": "Wave 3 (W3.1 controlled 10-rep mid-training & W3.2 post-training)"
+    }
+  },
+  "proposed_gated_extensions_awaiting_review": {
+    "P_learnability_probe": {
+      "status": "PROPOSED_AWAITING_REVIEW",
+      "description": "Bounded post-training learnability probe across top 3 S2 checkpoints using identical 1,000 verified atomic reasoning/grounding examples; measures acquisition, dev_edu_bpb retention, and unseen compositional generalization.",
+      "est_h200_hours": 0.35,
+      "est_usd": 1.56
+    },
+    "M07_edu_90_worlds_10": {
+      "status": "PROPOSED_AWAITING_REVIEW",
+      "weights": {"M_edu_base_v1": 0.90, "synthetic_worlds_10rep_train": 0.10},
+      "pre_run_audit_gates": [
+        "Verify unique-token capacity of synthetic_worlds_10rep_train >= 50M unique tokens (or cap exposure <= 1.0 epoch)",
+        "Audit n-gram diversity and zero entity/world overlap with dev_eval and frozen_test_eval"
+      ],
+      "est_h200_hours": 0.20,
+      "est_usd": 0.89
     }
   },
   "waves": [
