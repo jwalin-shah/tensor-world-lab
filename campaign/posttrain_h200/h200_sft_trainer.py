@@ -52,6 +52,20 @@ def apply_lora(model: nn.Module, r: int = 16, targets=("q_proj", "k_proj", "v_pr
     return replaced
 
 
+def merge_lora(model: nn.Module) -> int:
+    """Merge all LoRALinear adapters back into standard nn.Linear so save_pretrained is 100% natively reloadable."""
+    merged = 0
+    for name, mod in list(model.named_modules()):
+        if isinstance(mod, LoRALinear):
+            with torch.no_grad():
+                delta = (mod.B @ mod.A) * mod.scale
+                mod.base.weight.data.add_(delta.to(mod.base.weight.dtype))
+            parent_name, attr = name.rsplit(".", 1)
+            setattr(model.get_submodule(parent_name), attr, mod.base)
+            merged += 1
+    return merged
+
+
 def build_4d_block_causal_mask(doc_ids: torch.Tensor, dtype: torch.dtype) -> torch.Tensor:
     """Build (B, 1, T, T) additive causal mask isolating documents: 0 where same doc & j<=i & doc>=0, else -inf."""
     B, T = doc_ids.shape
@@ -158,7 +172,7 @@ def run_packed_sft(
     seq_len: int = 1024,
     epochs: int = 2,
     replay_ratio: float = 0.10,
-    use_compile: bool = False,
+    use_compile: bool = True,
     random_init: bool = False,
     seed: int = 42,
     save_ckpt: bool = True,
@@ -250,6 +264,8 @@ def run_packed_sft(
 
     if save_ckpt and finite_ok:
         raw_m = model._orig_mod if hasattr(model, "_orig_mod") else model
+        if mode == "lora":
+            merge_lora(raw_m)
         raw_m.save_pretrained(out_dir / "checkpoint")
         tok.save_pretrained(out_dir / "checkpoint")
 

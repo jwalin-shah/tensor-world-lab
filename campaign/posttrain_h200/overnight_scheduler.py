@@ -39,20 +39,51 @@ def eval_ood_and_retention(ckpt_dir: Path, ood_suite: dict, tier1_suite: dict) -
     model = AutoModelForCausalLM.from_pretrained(str(ckpt_dir), torch_dtype=torch.bfloat16, trust_remote_code=True).to(dev)
     model.eval()
 
-    def _mc(items):
-        hits = 0
+    def _mc(items, eval_bs: int = 32):
+        # Batched MC scoring (~10x faster on H200 than bs=1!)
+        pad_id = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id or 0)
+        flat_seqs, flat_k, item_spans = [], [], []
         for it in items:
             p_ids = tok.encode(it["prompt"], add_special_tokens=True)
-            lps = []
+            st_idx = len(flat_seqs)
             for c in it["choices"]:
                 c_ids = tok.encode(c, add_special_tokens=False)
                 if not c_ids:
-                    lps.append(-1e9); continue
-                ids = (p_ids + c_ids)[-256:]
-                logits = model(torch.tensor([ids[:-1]], device=dev)).logits[0].float()
-                k = min(len(c_ids), len(ids) - 1); st = len(ids) - 1 - k
-                lps.append(sum(float(F.log_softmax(logits[st + j], dim=-1)[ids[st + 1 + j]].item()) for j in range(k)) / max(1, k))
-            hits += int(max(range(len(lps)), key=lambda j: lps[j]) == it["gold"])
+                    flat_seqs.append([pad_id, pad_id]); flat_k.append(0)
+                else:
+                    ids = (p_ids + c_ids)[-256:]
+                    flat_seqs.append(ids); flat_k.append(min(len(c_ids), len(ids) - 1))
+            item_spans.append((st_idx, len(flat_seqs), it["gold"]))
+
+        scores = []
+        for i in range(0, len(flat_seqs), eval_bs):
+            batch_seqs = flat_seqs[i:i + eval_bs]
+            batch_k = flat_k[i:i + eval_bs]
+            max_l = max(len(s) for s in batch_seqs)
+            inp = torch.full((len(batch_seqs), max_l - 1), pad_id, dtype=torch.long, device=dev)
+            tgt = torch.full((len(batch_seqs), max_l - 1), -100, dtype=torch.long, device=dev)
+            am = torch.zeros((len(batch_seqs), max_l - 1), dtype=torch.long, device=dev)
+            for bi, (s, k) in enumerate(zip(batch_seqs, batch_k)):
+                L = len(s) - 1
+                inp[bi, :L] = torch.tensor(s[:-1], dtype=torch.long, device=dev)
+                am[bi, :L] = 1
+                if k > 0:
+                    tgt[bi, L - k:L] = torch.tensor(s[-k:], dtype=torch.long, device=dev)
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=torch.cuda.is_available()):
+                logits = model(input_ids=inp, attention_mask=am).logits.float()
+            lp = F.log_softmax(logits, dim=-1)
+            for bi, k in enumerate(batch_k):
+                if k <= 0:
+                    scores.append(-1e9)
+                else:
+                    mask = tgt[bi] != -100
+                    tok_lps = lp[bi, mask].gather(-1, tgt[bi, mask].unsqueeze(-1)).squeeze(-1)
+                    scores.append(float(tok_lps.mean().item()))
+
+        hits = 0
+        for s_i, e_i, gold in item_spans:
+            sub = scores[s_i:e_i]
+            hits += int(max(range(len(sub)), key=lambda j: sub[j]) == gold)
         return round(hits / max(1, len(items)), 4)
 
     ood = {k: _mc(v) for k, v in ood_suite.items()}
@@ -195,18 +226,36 @@ def main():
         if time.time() > b6_dead: break
         _run_job("b6", fam, jid, repo, ds, var, mode, lr, bs, 2, rep, rinit=rinit, seed=seed)
 
-    # === B7: Extended Learning Adaptive Backlog (90m) ===
-    print("\n=== B7: EXTENDED LEARNING BACKLOG (90m) ===", flush=True)
-    b7_dead = min(b8_reserve_start, time.time() + 90 * 60)
-    for fam, jid, repo, ds, var, mode, lr, bs, rep, ep in [
-        ("smol135", "b7_smol135_atomic_65k_cr", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_65k.jsonl", "concise_reasoning", "full", 2e-5, 32, 0.10, 2),
-        ("smol135", "b7_smol135_grounded_50k_struct", "HuggingFaceTB/SmolLM2-135M", "grounded_intelligence_50k.jsonl", "structured", "full", 2e-5, 32, 0.10, 2),
-        ("lfm350", "b7_lfm350_grounded_16k_cr_lora", "LiquidAI/LFM2-350M", "grounded_intelligence_16k.jsonl", "concise_reasoning", "lora", 1e-4, 16, 0.10, 2),
-        ("lfm350", "b7_lfm350_atomic_16k_cr_lora", "LiquidAI/LFM2-350M", "atomic_intelligence_16k.jsonl", "concise_reasoning", "lora", 1e-4, 16, 0.10, 2),
-        ("qwen06b", "b7_qwen06b_atomic_65k_cr_lora", "Qwen/Qwen3-0.6B-Base", "atomic_intelligence_65k.jsonl", "concise_reasoning", "lora", 8e-5, 16, 0.10, 1),
-    ]:
-        if time.time() > b7_dead: break
-        _run_job("b7", fam, jid, repo, ds, var, mode, lr, bs, ep, rep)
+    # === B7: Extended Learning Adaptive Backlog (fill remaining window up to B8 reserve!) ===
+    print("\n=== B7: EXTENDED LEARNING ADAPTIVE BACKLOG ===", flush=True)
+    b7_jobs = [
+        ("smol135", "b7_smol135_atomic_65k_cr_ep3", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_65k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.10, 3, 42),
+        ("smol135", "b7_smol135_atomic_97k_cr_ep3", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_100k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.10, 3, 42),
+        ("smol135", "b7_smol135_atomic_97k_ao_ep3", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_100k.jsonl", "answer_only", "full", 2e-5, 64, 0.10, 3, 42),
+        ("smol135", "b7_smol135_grounded_50k_cr_ep3", "HuggingFaceTB/SmolLM2-135M", "grounded_intelligence_50k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.10, 3, 42),
+        ("smol135", "b7_smol135_grounded_50k_struct_ep3", "HuggingFaceTB/SmolLM2-135M", "grounded_intelligence_50k.jsonl", "structured", "full", 2e-5, 64, 0.10, 3, 42),
+        ("smol135", "b7_smol135_general_20k_ao_ep3", "HuggingFaceTB/SmolLM2-135M", "general_instruction_20k.jsonl", "answer_only", "full", 2e-5, 64, 0.10, 3, 42),
+        ("mob360", "b7_mob360_grounded_50k_cr_lora_ep3", "facebook/MobileLLM-R1-360M-base", "grounded_intelligence_50k.jsonl", "concise_reasoning", "lora", 1e-4, 32, 0.10, 3, 42),
+        ("mob360", "b7_mob360_atomic_65k_cr_lora_ep3", "facebook/MobileLLM-R1-360M-base", "atomic_intelligence_65k.jsonl", "concise_reasoning", "lora", 1e-4, 32, 0.10, 3, 42),
+        ("mob360", "b7_mob360_atomic_97k_cr_lora_ep2", "facebook/MobileLLM-R1-360M-base", "atomic_intelligence_100k.jsonl", "concise_reasoning", "lora", 8e-5, 32, 0.10, 2, 42),
+        ("mob360", "b7_mob360_grounded_50k_full_lr5e6", "facebook/MobileLLM-R1-360M-base", "grounded_intelligence_50k.jsonl", "concise_reasoning", "full", 5e-6, 32, 0.15, 2, 42),
+        ("lfm350", "b7_lfm350_grounded_16k_cr_lora_ep3", "LiquidAI/LFM2-350M", "grounded_intelligence_16k.jsonl", "concise_reasoning", "lora", 1e-4, 32, 0.10, 3, 42),
+        ("lfm350", "b7_lfm350_grounded_50k_cr_lora_ep3", "LiquidAI/LFM2-350M", "grounded_intelligence_50k.jsonl", "concise_reasoning", "lora", 1e-4, 32, 0.10, 3, 42),
+        ("lfm350", "b7_lfm350_atomic_65k_cr_lora_ep2", "LiquidAI/LFM2-350M", "atomic_intelligence_65k.jsonl", "concise_reasoning", "lora", 8e-5, 32, 0.10, 2, 42),
+        ("qwen06b", "b7_qwen06b_grounded_50k_cr_ep3", "Qwen/Qwen3-0.6B-Base", "grounded_intelligence_50k.jsonl", "concise_reasoning", "full", 1.5e-5, 32, 0.10, 3, 42),
+        ("qwen06b", "b7_qwen06b_atomic_65k_cr_ep2", "Qwen/Qwen3-0.6B-Base", "atomic_intelligence_65k.jsonl", "concise_reasoning", "full", 1.5e-5, 32, 0.10, 2, 42),
+        ("qwen06b", "b7_qwen06b_atomic_97k_cr_lora_ep3", "Qwen/Qwen3-0.6B-Base", "atomic_intelligence_100k.jsonl", "concise_reasoning", "lora", 8e-5, 32, 0.10, 3, 42),
+        ("qwen06b", "b7_qwen06b_distill_20k_cr_full_ep3", "Qwen/Qwen3-0.6B-Base", "reasoning_distillation_20k.jsonl", "concise_reasoning", "full", 1.5e-5, 32, 0.10, 3, 42),
+        ("qwen06b", "b7_qwen06b_distill_20k_struct_ep3", "Qwen/Qwen3-0.6B-Base", "reasoning_distillation_20k.jsonl", "structured", "full", 1.5e-5, 32, 0.10, 3, 42),
+        ("qwen06b", "b7_qwen06b_atomic_65k_cr_s43", "Qwen/Qwen3-0.6B-Base", "atomic_intelligence_65k.jsonl", "concise_reasoning", "full", 1.5e-5, 32, 0.10, 2, 43),
+        ("smol135", "b7_smol135_atomic_97k_cr_s43", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_100k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.10, 3, 43),
+        ("smol135", "b7_smol135_atomic_97k_cr_s44", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_100k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.10, 3, 44),
+        ("smol135", "b7_smol135_atomic_65k_rep5", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_65k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.05, 3, 42),
+        ("smol135", "b7_smol135_atomic_65k_rep20", "HuggingFaceTB/SmolLM2-135M", "atomic_intelligence_65k.jsonl", "concise_reasoning", "full", 2e-5, 64, 0.20, 3, 42),
+    ]
+    for fam, jid, repo, ds, var, mode, lr, bs, rep, ep, seed in b7_jobs:
+        if time.time() > b8_reserve_start: break
+        _run_job("b7", fam, jid, repo, ds, var, mode, lr, bs, ep, rep, seed=seed)
 
     # === B8: Final Qualification, Reload Verification & Export (Reserved 30m) ===
     print("\n=== B8: FINAL RELOADABILITY VERIFICATION & EXPORT ===", flush=True)
