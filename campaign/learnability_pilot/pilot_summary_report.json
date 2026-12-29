@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-29T08:12:36Z",
+  "generated_utc": "2026-12-29T08:19:59Z",
   "models": {
     "DD60-FineWeb-final": {
       "base_eval": {
@@ -231,6 +231,213 @@
             "flags": []
           },
           "answer_only_tok_matched": null
+        }
+      }
+    },
+    "MobileLLM-R1-140M-base": {
+      "base_eval": {
+        "target_likelihood": {
+          "relational": 0.4688,
+          "abst_answerable_acc": 1.0,
+          "abst_false_abstention": 0.0,
+          "abst_correct_abstention": 0.0,
+          "abst_unsupported_ans": 1.0,
+          "cf_infer": 0.25,
+          "unseen_rule": 0.0625
+        },
+        "target_raw_gen_em": {
+          "relational": 0.4,
+          "abst_answerable": 1.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "target_inst_gen_em": {
+          "relational": 0.4,
+          "abst_answerable": 1.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.4
+        },
+        "retention": {
+          "blimp": 0.9333,
+          "science_arc_sciq": 0.65,
+          "cf_copy": 1.0,
+          "val_8domain_bpb": 1.161
+        },
+        "sample_gens": [
+          {
+            "task": "relational",
+            "gold": "Yes",
+            "raw_gen": "No, Drav-50003 is not reachable from Ael-50000.\nGraph: Ael-50000->Bryn-50001, Br",
+            "inst_gen": "1\nThe graph is a simple graph with 3 nodes. The graph is a simple graph because "
+          },
+          {
+            "task": "abst_answerable",
+            "gold": "32 kg",
+            "raw_gen": "32 kg\nQuestion: What is the mass of Bryn-55001?\nAnswer: 32 kg\nQuestion: What is ",
+            "inst_gen": "32 kg\n### Step 1: 1. The mass of Bryn-55001 is given as 32 kg.\n2. The mass of Br"
+          },
+          {
+            "task": "abst_unanswerable",
+            "gold": "Unknown",
+            "raw_gen": "1.0 atm\nExplanation: The pressure of a gas is given by the formula P = P0 \\* \\rh",
+            "inst_gen": "1. The pressure of a gas is given by the formula P = P0 \\* \\frac{V^2}{2} where P"
+          },
+          {
+            "task": "cf_infer",
+            "gold": "98 days",
+            "raw_gen": "49 days\n## Step 1: Determine the number of full orbits of Drav-61003.\nTwo full o",
+            "inst_gen": "49 days\n## Step 1: Understand the problem\nWe are given that one orbit of Drav-61"
+          },
+          {
+            "task": "unseen_rule",
+            "gold": "38",
+            "raw_gen": "q(p(8)) = 3(8)-1 = 25\nThe final answer is: $\\boxed{25}$.\nThe final answer is: $\\",
+            "inst_gen": "p(8) = 8 + 5 = 13\nq(p(8)) = 3 * 13 - 1 = 40 - 1 = 39\nThe final answer is: $\\boxe"
+          }
+        ]
+      },
+      "curves": {
+        "16": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.5
+          },
+          "answer_only_sft": {
+            "sup_tokens": 96,
+            "rel": 0.5,
+            "cAbst": 0.5,
+            "fAbst": 0.0,
+            "cf_infer": 0.4688,
+            "unseen_rule": 0.125,
+            "raw_em_infer": 0.4,
+            "raw_em_rel": 0.8,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.5,
+            "ret_copy": 1.0,
+            "ret_bpb": 1.4383,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 1095,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0,
+            "unseen_rule": 0.2187,
+            "raw_em_infer": 0.7,
+            "raw_em_rel": 0.2,
+            "ret_blimp": 0.9833,
+            "ret_sci": 0.3375,
+            "ret_copy": 0.9833,
+            "ret_bpb": 1.3958,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": null
+        },
+        "64": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5781,
+            "abst_acc": 0.5
+          },
+          "answer_only_sft": {
+            "sup_tokens": 417,
+            "rel": 0.5,
+            "cAbst": 1.0,
+            "fAbst": 0.0,
+            "cf_infer": 1.0,
+            "unseen_rule": 0.0312,
+            "raw_em_infer": 0.9,
+            "raw_em_rel": 0.7,
+            "ret_blimp": 0.9833,
+            "ret_sci": 0.475,
+            "ret_copy": 0.9667,
+            "ret_bpb": 1.8498,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 4599,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0,
+            "unseen_rule": 0.0938,
+            "raw_em_infer": 0.7,
+            "raw_em_rel": 0.8,
+            "ret_blimp": 0.9833,
+            "ret_sci": 0.35,
+            "ret_copy": 1.0,
+            "ret_bpb": 1.5316,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 1668,
+            "rel": 0.5,
+            "cAbst": 1.0,
+            "cf_infer": 0.9844,
+            "unseen_rule": 0.1094,
+            "ret_bpb": 2.6002
+          }
+        },
+        "256": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.7344,
+            "abst_acc": 0.7656
+          },
+          "answer_only_sft": {
+            "sup_tokens": 1546,
+            "rel": 0.75,
+            "cAbst": 0.4375,
+            "fAbst": 0.0,
+            "cf_infer": 0.875,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 1.0,
+            "raw_em_rel": 0.7,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.375,
+            "ret_copy": 0.9833,
+            "ret_bpb": 2.4012,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 18036,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0312,
+            "unseen_rule": 0.0781,
+            "raw_em_infer": 0.9,
+            "raw_em_rel": 1.0,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.325,
+            "ret_copy": 0.9833,
+            "ret_bpb": 1.8084,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 6132,
+            "rel": 1.0,
+            "cAbst": 0.0938,
+            "cf_infer": 0.9375,
+            "unseen_rule": 0.0,
+            "ret_bpb": 2.1852
+          }
         }
       }
     },

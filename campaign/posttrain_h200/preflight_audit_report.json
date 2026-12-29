@@ -1,8 +1,8 @@
 {
-  "audited_utc": "2026-12-29T08:18:53Z",
+  "audited_utc": "2026-12-29T08:19:51Z",
   "checks": {
     "1_datasets_hashes_licenses_dups": {
-      "PASS": false,
+      "PASS": true,
       "mixtures": {
         "general_instruction": {
           "rows": 20000,
@@ -54,7 +54,15 @@
           ]
         },
         "retention_replay": {
-          "MISSING": true
+          "rows": 1,
+          "unique_prompts": 1,
+          "sha256": "1d802f48de7dc688",
+          "sources": [
+            "HuggingFaceFW/fineweb-edu/sample-10BT"
+          ],
+          "licenses": [
+            "ODC-BY-1.0"
+          ]
         }
       },
       "cross_mixture_exact_dups": {
@@ -216,6 +224,13 @@
           "concise_reasoning": " Start by multiplying both sides by $y - 2$ to eliminate the denominator:\n\\[ (y^2 - 3y + 2) = (y + 1)(y - 2) \\]\n\nExpand both sides:\n\\[ y^2 - 3y + 2 = y^2 - y - ",
           "structured": "{\"final_answer\": \"2\"}",
           "license": "CC-BY-4.0"
+        },
+        "HuggingFaceFW/fineweb-edu/sample-10BT": {
+          "prompt": "",
+          "answer_only": "The Independent Jane\nFor all the love, romance and scandal in Jane Austen\u2019s books, what they are rea",
+          "concise_reasoning": "The Independent Jane\nFor all the love, romance and scandal in Jane Austen\u2019s books, what they are really about is freedom and independence. Independence of thoug",
+          "structured": "The Independent Jane\nFor all the love, romance and scandal in Jane Austen\u2019s books, what they are really about is freedom and independence. I",
+          "license": "ODC-BY-1.0"
         }
       }
     },
@@ -241,6 +256,6 @@
       "output": "FAIL_CLOSED [S4_NOT_COMPLETE]: /mnt/scratch/wave1_out/wave1_promotion_decision.json does not exist yet. B1-B5 cannot start before S4 completes."
     }
   },
-  "all_preflight_checks_passed": false,
-  "elapsed_s": 4.67
+  "all_preflight_checks_passed": true,
+  "elapsed_s": 4.59
 }
