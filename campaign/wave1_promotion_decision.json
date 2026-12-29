@@ -1,0 +1,601 @@
+{
+  "completed_utc": "2026-12-29T10:49:27Z",
+  "eval_split_used": "dev_eval_only",
+  "frozen_test_untouched": true,
+  "s1_winner_id": "S1_V02_vocab_16k_matched_nonemb",
+  "s1_pareto_winners": {
+    "best_bpb_30m": "S1_V02_vocab_16k_matched_nonemb",
+    "best_capability_30m": "S1_O02_adamw_cosine",
+    "best_efficiency_30m": "S1_A02_shallowwide_matched_total",
+    "best_125m_transfer": "S1_X03_125M_vocab_transfer_32k"
+  },
+  "s1_propagated_config": {
+    "tok": "bpe_16384",
+    "opt": "adamw",
+    "sched": "wsd",
+    "L": 10,
+    "d": 512
+  },
+  "s2_mixtures_executed": [
+    "M_datadecide_dclm_qc7_fw3_exact",
+    "M_dclm_qc7_fw3_plus_math_code",
+    "M_edu_base_v1",
+    "M_fineweb_edu_heavy_70_30",
+    "M_smollm2_135m_adapted",
+    "M_tinystories_negative_ctrl"
+  ],
+  "s2_total_seed_runs": 9,
+  "s2_winner_mixture": "M_fineweb_edu_heavy_70_30",
+  "s2_pareto_winners": {
+    "best_bpb_mixture": "M_fineweb_edu_heavy_70_30",
+    "best_capability_mixture": "M_smollm2_135m_adapted",
+    "top3_for_learnability_probe": [
+      "M_fineweb_edu_heavy_70_30",
+      "M_edu_base_v1",
+      "M_datadecide_dclm_qc7_fw3_exact"
+    ]
+  },
+  "s3_control_mixture": "M_smollm2_135m_adapted",
+  "s3_paired_results": [
+    {
+      "role": "winner",
+      "mixture": "M_fineweb_edu_heavy_70_30",
+      "propagated_from_s1_id": "S1_V02_vocab_16k_matched_nonemb",
+      "propagated_from_s1_125m_id": "S1_X03_125M_vocab_transfer_32k",
+      "param_breakdown": {
+        "total": 125854464,
+        "vocab": 25165824,
+        "non_emb": 100688640
+      },
+      "empirical_token_shares": {
+        "fineweb_edu": 0.7,
+        "dclm_baseline": 0.3
+      },
+      "dev_edu_bpb": 1.2052,
+      "dev_capabilities": {
+        "eval_split": "dev_eval_only",
+        "n_per_capability": 200,
+        "macro_acc": 0.6429,
+        "macro_chance": 0.3809,
+        "macro_gold_prob": 0.5591,
+        "macro_margin": 0.1988,
+        "macro_brier": 0.2565,
+        "capabilities": {
+          "linguistic_competence": {
+            "n": 200,
+            "hits": 200,
+            "acc": 1.0,
+            "chance": 0.5,
+            "wilson_ci95": [
+              0.9812,
+              1.0
+            ],
+            "mean_gold_prob": 0.668,
+            "mean_margin": 0.3361,
+            "brier": 0.1258
+          },
+          "factual_knowledge": {
+            "n": 200,
+            "hits": 150,
+            "acc": 0.75,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.6857,
+              0.8049
+            ],
+            "mean_gold_prob": 0.5646,
+            "mean_margin": 0.2577,
+            "brier": 0.2597
+          },
+          "supplied_info_reasoning": {
+            "n": 200,
+            "hits": 61,
+            "acc": 0.305,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.2454,
+              0.372
+            ],
+            "mean_gold_prob": 0.3295,
+            "mean_margin": -0.1393,
+            "brier": 0.457
+          },
+          "relational_reasoning": {
+            "n": 200,
+            "hits": 100,
+            "acc": 0.5,
+            "chance": 0.5,
+            "wilson_ci95": [
+              0.4314,
+              0.5686
+            ],
+            "mean_gold_prob": 0.4986,
+            "mean_margin": -0.0028,
+            "brier": 0.3022
+          },
+          "compositional_gen": {
+            "n": 200,
+            "hits": 0,
+            "acc": 0.0,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.0,
+              0.0188
+            ],
+            "mean_gold_prob": 0.2848,
+            "mean_margin": -0.2628,
+            "brier": 0.5149
+          },
+          "counterfactual_grounding": {
+            "n": 200,
+            "hits": 189,
+            "acc": 0.945,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.9042,
+              0.969
+            ],
+            "mean_gold_prob": 0.8003,
+            "mean_margin": 0.6173,
+            "brier": 0.0812
+          },
+          "fail_closed_abstention": {
+            "n": 200,
+            "hits": 200,
+            "acc": 1.0,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.9812,
+              1.0
+            ],
+            "mean_gold_prob": 0.7676,
+            "mean_margin": 0.5858,
+            "brier": 0.0546
+          }
+        }
+      },
+      "loss_start": 10.5917,
+      "loss_end": 2.9932,
+      "tokens_seen": 2500001792,
+      "elapsed_s": 5728.902,
+      "sustained_e2e_tok_per_sec": 436384.1,
+      "saved_checkpoints": [
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_0.pt",
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_1000000.pt",
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_5000000.pt",
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_10000000.pt",
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_25000000.pt",
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_50000000.pt",
+        "/mnt/scratch/wave1_out/s3/winner/ckpt_tok_100000000.pt"
+      ],
+      "eval_trajectory": [
+        {
+          "step": 5000,
+          "tokens_seen": 163840000,
+          "wall_clock_s": 404.97,
+          "dev_edu_bpb": 1.4774,
+          "macro_gold_prob": 0.5086,
+          "macro_margin": 0.0948,
+          "macro_acc": 0.5223
+        },
+        {
+          "step": 10000,
+          "tokens_seen": 327680000,
+          "wall_clock_s": 778.21,
+          "dev_edu_bpb": 1.3881,
+          "macro_gold_prob": 0.5378,
+          "macro_margin": 0.1609,
+          "macro_acc": 0.5938
+        },
+        {
+          "step": 15000,
+          "tokens_seen": 491520000,
+          "wall_clock_s": 1151.66,
+          "dev_edu_bpb": 1.321,
+          "macro_gold_prob": 0.5852,
+          "macro_margin": 0.257,
+          "macro_acc": 0.6384
+        },
+        {
+          "step": 20000,
+          "tokens_seen": 655360000,
+          "wall_clock_s": 1525.18,
+          "dev_edu_bpb": 1.304,
+          "macro_gold_prob": 0.5585,
+          "macro_margin": 0.2137,
+          "macro_acc": 0.6473
+        },
+        {
+          "step": 25000,
+          "tokens_seen": 819200000,
+          "wall_clock_s": 1898.39,
+          "dev_edu_bpb": 1.2802,
+          "macro_gold_prob": 0.5775,
+          "macro_margin": 0.2345,
+          "macro_acc": 0.5938
+        },
+        {
+          "step": 30000,
+          "tokens_seen": 983040000,
+          "wall_clock_s": 2271.84,
+          "dev_edu_bpb": 1.2687,
+          "macro_gold_prob": 0.5685,
+          "macro_margin": 0.2168,
+          "macro_acc": 0.5714
+        },
+        {
+          "step": 35000,
+          "tokens_seen": 1146880000,
+          "wall_clock_s": 2644.82,
+          "dev_edu_bpb": 1.2566,
+          "macro_gold_prob": 0.5592,
+          "macro_margin": 0.1955,
+          "macro_acc": 0.6295
+        },
+        {
+          "step": 40000,
+          "tokens_seen": 1310720000,
+          "wall_clock_s": 3017.76,
+          "dev_edu_bpb": 1.2455,
+          "macro_gold_prob": 0.5678,
+          "macro_margin": 0.2153,
+          "macro_acc": 0.6607
+        },
+        {
+          "step": 45000,
+          "tokens_seen": 1474560000,
+          "wall_clock_s": 3390.81,
+          "dev_edu_bpb": 1.2321,
+          "macro_gold_prob": 0.5681,
+          "macro_margin": 0.2154,
+          "macro_acc": 0.6429
+        },
+        {
+          "step": 50000,
+          "tokens_seen": 1638400000,
+          "wall_clock_s": 3763.58,
+          "dev_edu_bpb": 1.2443,
+          "macro_gold_prob": 0.576,
+          "macro_margin": 0.2299,
+          "macro_acc": 0.6339
+        },
+        {
+          "step": 55000,
+          "tokens_seen": 1802240000,
+          "wall_clock_s": 4136.84,
+          "dev_edu_bpb": 1.2413,
+          "macro_gold_prob": 0.5579,
+          "macro_margin": 0.1902,
+          "macro_acc": 0.6071
+        },
+        {
+          "step": 60000,
+          "tokens_seen": 1966080000,
+          "wall_clock_s": 4509.73,
+          "dev_edu_bpb": 1.2435,
+          "macro_gold_prob": 0.572,
+          "macro_margin": 0.2251,
+          "macro_acc": 0.6473
+        },
+        {
+          "step": 65000,
+          "tokens_seen": 2129920000,
+          "wall_clock_s": 4882.81,
+          "dev_edu_bpb": 1.2406,
+          "macro_gold_prob": 0.5495,
+          "macro_margin": 0.1923,
+          "macro_acc": 0.6696
+        },
+        {
+          "step": 70000,
+          "tokens_seen": 2293760000,
+          "wall_clock_s": 5255.79,
+          "dev_edu_bpb": 1.2352,
+          "macro_gold_prob": 0.5688,
+          "macro_margin": 0.2294,
+          "macro_acc": 0.5893
+        },
+        {
+          "step": 75000,
+          "tokens_seen": 2457600000,
+          "wall_clock_s": 5628.6,
+          "dev_edu_bpb": 1.2095,
+          "macro_gold_prob": 0.5703,
+          "macro_margin": 0.2235,
+          "macro_acc": 0.6384
+        },
+        {
+          "step": 76294,
+          "tokens_seen": 2500001792,
+          "wall_clock_s": 5728.9,
+          "dev_edu_bpb": 1.2052,
+          "macro_gold_prob": 0.5661,
+          "macro_margin": 0.2154,
+          "macro_acc": 0.6473
+        }
+      ]
+    },
+    {
+      "role": "control",
+      "mixture": "M_smollm2_135m_adapted",
+      "propagated_from_s1_id": "S1_V02_vocab_16k_matched_nonemb",
+      "propagated_from_s1_125m_id": "S1_X03_125M_vocab_transfer_32k",
+      "param_breakdown": {
+        "total": 125854464,
+        "vocab": 25165824,
+        "non_emb": 100688640
+      },
+      "empirical_token_shares": {
+        "fineweb_edu": 0.7,
+        "cosmopedia_v2": 0.1,
+        "finemath_4plus": 0.1,
+        "python_edu": 0.1
+      },
+      "dev_edu_bpb": 1.2715,
+      "dev_capabilities": {
+        "eval_split": "dev_eval_only",
+        "n_per_capability": 200,
+        "macro_acc": 0.6714,
+        "macro_chance": 0.3809,
+        "macro_gold_prob": 0.5905,
+        "macro_margin": 0.26,
+        "macro_brier": 0.2561,
+        "capabilities": {
+          "linguistic_competence": {
+            "n": 200,
+            "hits": 200,
+            "acc": 1.0,
+            "chance": 0.5,
+            "wilson_ci95": [
+              0.9812,
+              1.0
+            ],
+            "mean_gold_prob": 0.7319,
+            "mean_margin": 0.4637,
+            "brier": 0.0779
+          },
+          "factual_knowledge": {
+            "n": 200,
+            "hits": 200,
+            "acc": 1.0,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.9812,
+              1.0
+            ],
+            "mean_gold_prob": 0.6523,
+            "mean_margin": 0.4078,
+            "brier": 0.1739
+          },
+          "supplied_info_reasoning": {
+            "n": 200,
+            "hits": 44,
+            "acc": 0.22,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.1682,
+              0.2824
+            ],
+            "mean_gold_prob": 0.3142,
+            "mean_margin": -0.1883,
+            "brier": 0.4931
+          },
+          "relational_reasoning": {
+            "n": 200,
+            "hits": 100,
+            "acc": 0.5,
+            "chance": 0.5,
+            "wilson_ci95": [
+              0.4314,
+              0.5686
+            ],
+            "mean_gold_prob": 0.4987,
+            "mean_margin": -0.0026,
+            "brier": 0.4236
+          },
+          "compositional_gen": {
+            "n": 200,
+            "hits": 0,
+            "acc": 0.0,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.0,
+              0.0188
+            ],
+            "mean_gold_prob": 0.281,
+            "mean_margin": -0.2442,
+            "brier": 0.52
+          },
+          "counterfactual_grounding": {
+            "n": 200,
+            "hits": 196,
+            "acc": 0.98,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.9497,
+              0.9922
+            ],
+            "mean_gold_prob": 0.9547,
+            "mean_margin": 0.9196,
+            "brier": 0.014
+          },
+          "fail_closed_abstention": {
+            "n": 200,
+            "hits": 200,
+            "acc": 1.0,
+            "chance": 0.3333,
+            "wilson_ci95": [
+              0.9812,
+              1.0
+            ],
+            "mean_gold_prob": 0.7008,
+            "mean_margin": 0.4644,
+            "brier": 0.0904
+          }
+        }
+      },
+      "loss_start": 10.5771,
+      "loss_end": 2.8007,
+      "tokens_seen": 2500001792,
+      "elapsed_s": 5699.798,
+      "sustained_e2e_tok_per_sec": 438612.3,
+      "saved_checkpoints": [
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_0.pt",
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_1000000.pt",
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_5000000.pt",
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_10000000.pt",
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_25000000.pt",
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_50000000.pt",
+        "/mnt/scratch/wave1_out/s3/control/ckpt_tok_100000000.pt"
+      ],
+      "eval_trajectory": [
+        {
+          "step": 5000,
+          "tokens_seen": 163840000,
+          "wall_clock_s": 380.78,
+          "dev_edu_bpb": 1.5859,
+          "macro_gold_prob": 0.5764,
+          "macro_margin": 0.2403,
+          "macro_acc": 0.6607
+        },
+        {
+          "step": 10000,
+          "tokens_seen": 327680000,
+          "wall_clock_s": 753.87,
+          "dev_edu_bpb": 1.4779,
+          "macro_gold_prob": 0.6144,
+          "macro_margin": 0.3158,
+          "macro_acc": 0.6875
+        },
+        {
+          "step": 15000,
+          "tokens_seen": 491520000,
+          "wall_clock_s": 1126.9,
+          "dev_edu_bpb": 1.4216,
+          "macro_gold_prob": 0.5898,
+          "macro_margin": 0.2708,
+          "macro_acc": 0.6652
+        },
+        {
+          "step": 20000,
+          "tokens_seen": 655360000,
+          "wall_clock_s": 1499.82,
+          "dev_edu_bpb": 1.3977,
+          "macro_gold_prob": 0.5543,
+          "macro_margin": 0.199,
+          "macro_acc": 0.6071
+        },
+        {
+          "step": 25000,
+          "tokens_seen": 819200000,
+          "wall_clock_s": 1872.47,
+          "dev_edu_bpb": 1.3767,
+          "macro_gold_prob": 0.5769,
+          "macro_margin": 0.2373,
+          "macro_acc": 0.6473
+        },
+        {
+          "step": 30000,
+          "tokens_seen": 983040000,
+          "wall_clock_s": 2245.32,
+          "dev_edu_bpb": 1.3598,
+          "macro_gold_prob": 0.5681,
+          "macro_margin": 0.2281,
+          "macro_acc": 0.6071
+        },
+        {
+          "step": 35000,
+          "tokens_seen": 1146880000,
+          "wall_clock_s": 2618.03,
+          "dev_edu_bpb": 1.3446,
+          "macro_gold_prob": 0.603,
+          "macro_margin": 0.2806,
+          "macro_acc": 0.6786
+        },
+        {
+          "step": 40000,
+          "tokens_seen": 1310720000,
+          "wall_clock_s": 2990.72,
+          "dev_edu_bpb": 1.3465,
+          "macro_gold_prob": 0.6288,
+          "macro_margin": 0.3261,
+          "macro_acc": 0.7545
+        },
+        {
+          "step": 45000,
+          "tokens_seen": 1474560000,
+          "wall_clock_s": 3363.31,
+          "dev_edu_bpb": 1.3294,
+          "macro_gold_prob": 0.5877,
+          "macro_margin": 0.2547,
+          "macro_acc": 0.692
+        },
+        {
+          "step": 50000,
+          "tokens_seen": 1638400000,
+          "wall_clock_s": 3735.97,
+          "dev_edu_bpb": 1.3198,
+          "macro_gold_prob": 0.5788,
+          "macro_margin": 0.2467,
+          "macro_acc": 0.7188
+        },
+        {
+          "step": 55000,
+          "tokens_seen": 1802240000,
+          "wall_clock_s": 4108.67,
+          "dev_edu_bpb": 1.3159,
+          "macro_gold_prob": 0.5825,
+          "macro_margin": 0.2486,
+          "macro_acc": 0.6116
+        },
+        {
+          "step": 60000,
+          "tokens_seen": 1966080000,
+          "wall_clock_s": 4481.51,
+          "dev_edu_bpb": 1.3138,
+          "macro_gold_prob": 0.599,
+          "macro_margin": 0.2832,
+          "macro_acc": 0.692
+        },
+        {
+          "step": 65000,
+          "tokens_seen": 2129920000,
+          "wall_clock_s": 4854.25,
+          "dev_edu_bpb": 1.3052,
+          "macro_gold_prob": 0.5934,
+          "macro_margin": 0.2605,
+          "macro_acc": 0.6473
+        },
+        {
+          "step": 70000,
+          "tokens_seen": 2293760000,
+          "wall_clock_s": 5226.84,
+          "dev_edu_bpb": 1.2968,
+          "macro_gold_prob": 0.5707,
+          "macro_margin": 0.2216,
+          "macro_acc": 0.625
+        },
+        {
+          "step": 75000,
+          "tokens_seen": 2457600000,
+          "wall_clock_s": 5599.58,
+          "dev_edu_bpb": 1.2755,
+          "macro_gold_prob": 0.5859,
+          "macro_margin": 0.2517,
+          "macro_acc": 0.692
+        },
+        {
+          "step": 76294,
+          "tokens_seen": 2500001792,
+          "wall_clock_s": 5699.8,
+          "dev_edu_bpb": 1.2715,
+          "macro_gold_prob": 0.5983,
+          "macro_margin": 0.2733,
+          "macro_acc": 0.692
+        }
+      ]
+    }
+  ],
+  "s4_promote_to_wave2": false,
+  "s4_reason": "bpb_ok=True (1.2052 vs ctrl 1.2715), cap_ok=False (0.6429 vs ctrl 0.6714), above_chance=True (chance=0.3809)"
+}
