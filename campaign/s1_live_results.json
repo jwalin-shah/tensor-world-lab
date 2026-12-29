@@ -1450,5 +1450,249 @@
         "macro_acc": 0.6488
       }
     ]
+  },
+  {
+    "id": "S1_X02_125M_arch_transfer_deepthin",
+    "control_id": "S1_X01_125M_arch_transfer_ctrl",
+    "match_mode": "matched_total",
+    "spec": {
+      "id": "S1_X02_125M_arch_transfer_deepthin",
+      "role": "125M_TRANSFER_CHECK",
+      "control_id": "S1_X01_125M_arch_transfer_ctrl",
+      "match_mode": "matched_total",
+      "delta": "Verify 30M->125M depth-width transfer (L30/d576, d_ff=1472)",
+      "V": 16384,
+      "tok": "bpe",
+      "L": 30,
+      "d": 576,
+      "H": 9,
+      "KV": 3,
+      "d_ff": 1472,
+      "tied": true,
+      "opt": "adamw",
+      "sched": "wsd",
+      "ctx": 1024,
+      "tokens": 250000000
+    },
+    "param_breakdown": {
+      "total": 112322880,
+      "vocab": 9437184,
+      "non_emb": 102885696
+    },
+    "dev_edu_bpb": 1.354,
+    "dev_cap_summary": {
+      "macro_gold_prob": 0.5608,
+      "macro_margin": 0.2034,
+      "macro_brier": 0.2687,
+      "macro_acc": 0.6536
+    },
+    "loss_start": 9.8015,
+    "loss_end": 3.4326,
+    "tokens_seen": 250019840,
+    "est_raw_bytes_exposed": 980327170,
+    "empirical_token_shares": {
+      "dclm_baseline": 0.4,
+      "fineweb_edu": 0.35,
+      "cosmopedia_v2": 0.1,
+      "finemath_4plus": 0.075,
+      "python_edu": 0.075
+    },
+    "elapsed_s": 1355.047,
+    "sustained_e2e_tok_per_sec": 184510.1,
+    "sustained_e2e_bytes_per_sec": 723463.6,
+    "saved_checkpoints": [
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_0.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_1000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_5000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_10000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_25000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_50000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_100000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X02_125M_arch_transfer_deepthin/ckpt_tok_250000000.pt"
+    ],
+    "eval_trajectory": [
+      {
+        "step": 1500,
+        "tokens_seen": 49152000,
+        "wall_clock_s": 268.38,
+        "dev_edu_bpb": 1.6888,
+        "macro_gold_prob": 0.4304,
+        "macro_margin": -0.0459,
+        "macro_brier": 0.3824,
+        "macro_acc": 0.369
+      },
+      {
+        "step": 3000,
+        "tokens_seen": 98304000,
+        "wall_clock_s": 533.98,
+        "dev_edu_bpb": 1.5091,
+        "macro_gold_prob": 0.4559,
+        "macro_margin": 0.0142,
+        "macro_brier": 0.37,
+        "macro_acc": 0.4524
+      },
+      {
+        "step": 4500,
+        "tokens_seen": 147456000,
+        "wall_clock_s": 798.02,
+        "dev_edu_bpb": 1.4472,
+        "macro_gold_prob": 0.5147,
+        "macro_margin": 0.1183,
+        "macro_brier": 0.3138,
+        "macro_acc": 0.5952
+      },
+      {
+        "step": 6000,
+        "tokens_seen": 196608000,
+        "wall_clock_s": 1062.17,
+        "dev_edu_bpb": 1.4067,
+        "macro_gold_prob": 0.5333,
+        "macro_margin": 0.1539,
+        "macro_brier": 0.2943,
+        "macro_acc": 0.631
+      },
+      {
+        "step": 7500,
+        "tokens_seen": 245760000,
+        "wall_clock_s": 1324.68,
+        "dev_edu_bpb": 1.3578,
+        "macro_gold_prob": 0.5591,
+        "macro_margin": 0.2062,
+        "macro_brier": 0.2758,
+        "macro_acc": 0.6488
+      },
+      {
+        "step": 7630,
+        "tokens_seen": 250019840,
+        "wall_clock_s": 1355.05,
+        "dev_edu_bpb": 1.354,
+        "macro_gold_prob": 0.562,
+        "macro_margin": 0.2112,
+        "macro_brier": 0.2665,
+        "macro_acc": 0.6607
+      }
+    ]
+  },
+  {
+    "id": "S1_X03_125M_vocab_transfer_32k",
+    "control_id": "S1_X01_125M_arch_transfer_ctrl",
+    "match_mode": "matched_non_emb",
+    "spec": {
+      "id": "S1_X03_125M_vocab_transfer_32k",
+      "role": "125M_TRANSFER_CHECK",
+      "control_id": "S1_X01_125M_arch_transfer_ctrl",
+      "match_mode": "matched_non_emb",
+      "delta": "V: 16384 -> 32768 at 125M",
+      "V": 32768,
+      "tok": "bpe",
+      "L": 16,
+      "d": 768,
+      "H": 12,
+      "KV": 4,
+      "d_ff": 2048,
+      "tied": true,
+      "opt": "adamw",
+      "sched": "wsd",
+      "ctx": 1024,
+      "tokens": 250000000
+    },
+    "param_breakdown": {
+      "total": 125854464,
+      "vocab": 25165824,
+      "non_emb": 100688640
+    },
+    "dev_edu_bpb": 1.3437,
+    "dev_cap_summary": {
+      "macro_gold_prob": 0.5863,
+      "macro_margin": 0.255,
+      "macro_brier": 0.2366,
+      "macro_acc": 0.7321
+    },
+    "loss_start": 10.5845,
+    "loss_end": 3.2387,
+    "tokens_seen": 250019840,
+    "est_raw_bytes_exposed": 1043271710,
+    "empirical_token_shares": {
+      "dclm_baseline": 0.4,
+      "fineweb_edu": 0.35,
+      "cosmopedia_v2": 0.1,
+      "finemath_4plus": 0.075,
+      "python_edu": 0.075
+    },
+    "elapsed_s": 1046.834,
+    "sustained_e2e_tok_per_sec": 238834.3,
+    "sustained_e2e_bytes_per_sec": 996597.2,
+    "saved_checkpoints": [
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_0.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_1000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_5000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_10000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_25000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_50000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_100000000.pt",
+      "/mnt/scratch/wave1_out/s1/S1_X03_125M_vocab_transfer_32k/ckpt_tok_250000000.pt"
+    ],
+    "eval_trajectory": [
+      {
+        "step": 1500,
+        "tokens_seen": 49152000,
+        "wall_clock_s": 208.24,
+        "dev_edu_bpb": 1.6365,
+        "macro_gold_prob": 0.4648,
+        "macro_margin": 0.0138,
+        "macro_brier": 0.3675,
+        "macro_acc": 0.4583
+      },
+      {
+        "step": 3000,
+        "tokens_seen": 98304000,
+        "wall_clock_s": 412.86,
+        "dev_edu_bpb": 1.4905,
+        "macro_gold_prob": 0.5851,
+        "macro_margin": 0.258,
+        "macro_brier": 0.2713,
+        "macro_acc": 0.6429
+      },
+      {
+        "step": 4500,
+        "tokens_seen": 147456000,
+        "wall_clock_s": 617.51,
+        "dev_edu_bpb": 1.4362,
+        "macro_gold_prob": 0.5972,
+        "macro_margin": 0.2798,
+        "macro_brier": 0.2363,
+        "macro_acc": 0.7321
+      },
+      {
+        "step": 6000,
+        "tokens_seen": 196608000,
+        "wall_clock_s": 821.0,
+        "dev_edu_bpb": 1.4057,
+        "macro_gold_prob": 0.6051,
+        "macro_margin": 0.2985,
+        "macro_brier": 0.2348,
+        "macro_acc": 0.6845
+      },
+      {
+        "step": 7500,
+        "tokens_seen": 245760000,
+        "wall_clock_s": 1024.53,
+        "dev_edu_bpb": 1.3487,
+        "macro_gold_prob": 0.5768,
+        "macro_margin": 0.2406,
+        "macro_brier": 0.2457,
+        "macro_acc": 0.7321
+      },
+      {
+        "step": 7630,
+        "tokens_seen": 250019840,
+        "wall_clock_s": 1046.83,
+        "dev_edu_bpb": 1.3437,
+        "macro_gold_prob": 0.577,
+        "macro_margin": 0.2393,
+        "macro_brier": 0.2465,
+        "macro_acc": 0.7262
+      }
+    ]
   }
 ]

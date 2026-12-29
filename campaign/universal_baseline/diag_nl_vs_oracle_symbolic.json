@@ -1,0 +1,34 @@
+{
+  "n_per_regime": 40,
+  "oracle_world_state_symbolic_acc": 1.0,
+  "canonical_template_nl_plus_symbolic_acc": 1.0,
+  "unseen_paraphrase_nl_plus_regex_symbolic_acc": 0.0,
+  "unseen_paraphrase_fail_closed_extraction_abstain_rate": 1.0,
+  "finding": "Deterministic symbolic reasoning is 1.00 given structured world state, but brittle regex NL extraction drops to 0.00 on unseen paraphrases (failing closed cleanly rather than hallucinating). This isolates the exact learned-neural-interface gap: small neural models are needed for flexible NL->symbol semantic parsing, while symbolic engines guarantee 1.00 execution & 0.00 hallucination.",
+  "sample_extraction_failures": [
+    {
+      "prompt": "Astronomers recorded a full revolution of Vex-100 around its star every 45 Earth days. How long would two revolutions last?",
+      "gold": 90,
+      "extracted": null,
+      "outcome": "EXTRACTION_FAILED_ABSTAIN"
+    },
+    {
+      "prompt": "Every 96 days, Kor-101 returns to the same point in its sky. Compute the duration of a pair of cycles for Kor-101.",
+      "gold": 192,
+      "extracted": null,
+      "outcome": "EXTRACTION_FAILED_ABSTAIN"
+    },
+    {
+      "prompt": "The orbital cadence of Zan-102 was measured at 143 diurnal periods per lap; what is the total for 2 laps?",
+      "gold": 286,
+      "extracted": null,
+      "outcome": "EXTRACTION_FAILED_ABSTAIN"
+    },
+    {
+      "prompt": "It requires 146 days for Mir-103 to circle its host once. Two circles therefore require how many days?",
+      "gold": 292,
+      "extracted": null,
+      "outcome": "EXTRACTION_FAILED_ABSTAIN"
+    }
+  ]
+}

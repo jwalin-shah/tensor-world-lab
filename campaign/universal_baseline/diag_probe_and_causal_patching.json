@@ -1,0 +1,317 @@
+[
+  {
+    "id": "Pythia-70M-step0",
+    "ood_probes": {
+      "unseen_entities_chain2": {
+        "true": 0.5667,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.3667,
+        "random_feat": 0.5667
+      },
+      "unseen_length_chain3": {
+        "true": 0.4833,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5167,
+        "random_feat": 0.5667
+      },
+      "unseen_topology_diamond": {
+        "true": 0.5167,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.2333,
+        "random_feat": 0.5333
+      },
+      "adversarial_distractors": {
+        "true": 0.5,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.5
+      }
+    },
+    "causal_patching": {
+      "n_pairs": 20,
+      "mean_pos_logit_gap": 1.0291,
+      "mean_neg_logit_gap": 1.0332,
+      "behavioral_pos_minus_neg_gap": -0.0041,
+      "by_layer": {
+        "L0": {
+          "mean_delta_logit_yes_minus_no": -0.0018,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 42.9
+        },
+        "L1": {
+          "mean_delta_logit_yes_minus_no": -0.001,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 23.8
+        },
+        "L3": {
+          "mean_delta_logit_yes_minus_no": -0.0041,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 100.0
+        },
+        "L4": {
+          "mean_delta_logit_yes_minus_no": -0.0053,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 128.6
+        },
+        "L5": {
+          "mean_delta_logit_yes_minus_no": -0.0041,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 100.0
+        }
+      }
+    },
+    "elapsed_s": 2.9
+  },
+  {
+    "id": "SmolLM2-135M",
+    "ood_probes": {
+      "unseen_entities_chain2": {
+        "true": 0.8167,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.9833,
+        "random_feat": 0.4667
+      },
+      "unseen_length_chain3": {
+        "true": 0.6167,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.5333
+      },
+      "unseen_topology_diamond": {
+        "true": 0.6667,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5167,
+        "random_feat": 0.4333
+      },
+      "adversarial_distractors": {
+        "true": 0.5,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.5167
+      }
+    },
+    "causal_patching": {
+      "n_pairs": 20,
+      "mean_pos_logit_gap": 0.325,
+      "mean_neg_logit_gap": 0.2687,
+      "behavioral_pos_minus_neg_gap": 0.0563,
+      "by_layer": {
+        "L0": {
+          "mean_delta_logit_yes_minus_no": 0.0,
+          "flip_rate": 0.05,
+          "pct_of_behavioral_gap_restored": 0.0
+        },
+        "L7": {
+          "mean_delta_logit_yes_minus_no": 0.0031,
+          "flip_rate": 0.05,
+          "pct_of_behavioral_gap_restored": 5.6
+        },
+        "L15": {
+          "mean_delta_logit_yes_minus_no": 0.0219,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 38.9
+        },
+        "L22": {
+          "mean_delta_logit_yes_minus_no": 0.0375,
+          "flip_rate": 0.05,
+          "pct_of_behavioral_gap_restored": 66.7
+        },
+        "L29": {
+          "mean_delta_logit_yes_minus_no": -0.4531,
+          "flip_rate": 0.5,
+          "pct_of_behavioral_gap_restored": -805.6
+        }
+      }
+    },
+    "elapsed_s": 4.3
+  },
+  {
+    "id": "MobileLLM-R1-140M-R1",
+    "ood_probes": {
+      "unseen_entities_chain2": {
+        "true": 0.9667,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.4667,
+        "random_feat": 0.5333
+      },
+      "unseen_length_chain3": {
+        "true": 0.6333,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.4833,
+        "random_feat": 0.4667
+      },
+      "unseen_topology_diamond": {
+        "true": 0.45,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.3167,
+        "random_feat": 0.5667
+      },
+      "adversarial_distractors": {
+        "true": 0.5833,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.4833
+      }
+    },
+    "causal_patching": {
+      "n_pairs": 20,
+      "mean_pos_logit_gap": 1.1,
+      "mean_neg_logit_gap": 1.0562,
+      "behavioral_pos_minus_neg_gap": 0.0438,
+      "by_layer": {
+        "L0": {
+          "mean_delta_logit_yes_minus_no": -0.0063,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -14.3
+        },
+        "L3": {
+          "mean_delta_logit_yes_minus_no": -0.0125,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -28.6
+        },
+        "L7": {
+          "mean_delta_logit_yes_minus_no": -0.0219,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -50.0
+        },
+        "L11": {
+          "mean_delta_logit_yes_minus_no": 0.0187,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 42.9
+        },
+        "L14": {
+          "mean_delta_logit_yes_minus_no": 0.8938,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 2042.9
+        }
+      }
+    },
+    "elapsed_s": 23.0
+  },
+  {
+    "id": "SmolLM2-360M",
+    "ood_probes": {
+      "unseen_entities_chain2": {
+        "true": 0.9,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.9833,
+        "random_feat": 0.5667
+      },
+      "unseen_length_chain3": {
+        "true": 0.8333,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.4167
+      },
+      "unseen_topology_diamond": {
+        "true": 0.6667,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5167,
+        "random_feat": 0.5667
+      },
+      "adversarial_distractors": {
+        "true": 0.5167,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.5167
+      }
+    },
+    "causal_patching": {
+      "n_pairs": 20,
+      "mean_pos_logit_gap": 1.25,
+      "mean_neg_logit_gap": 1.2625,
+      "behavioral_pos_minus_neg_gap": -0.0125,
+      "by_layer": {
+        "L0": {
+          "mean_delta_logit_yes_minus_no": 0.0125,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -100.0
+        },
+        "L8": {
+          "mean_delta_logit_yes_minus_no": 0.0187,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -150.0
+        },
+        "L16": {
+          "mean_delta_logit_yes_minus_no": 0.0187,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -150.0
+        },
+        "L24": {
+          "mean_delta_logit_yes_minus_no": -0.0063,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": 50.0
+        },
+        "L31": {
+          "mean_delta_logit_yes_minus_no": 1.2188,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": -9750.0
+        }
+      }
+    },
+    "elapsed_s": 5.3
+  },
+  {
+    "id": "Qwen3-0.6B-Base",
+    "ood_probes": {
+      "unseen_entities_chain2": {
+        "true": 0.6833,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.7833,
+        "random_feat": 0.45
+      },
+      "unseen_length_chain3": {
+        "true": 0.8833,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.4833,
+        "random_feat": 0.4167
+      },
+      "unseen_topology_diamond": {
+        "true": 0.0667,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.4833,
+        "random_feat": 0.5167
+      },
+      "adversarial_distractors": {
+        "true": 0.5333,
+        "lexical_bow": 0.5,
+        "positional_idx": 0.5,
+        "random_feat": 0.5
+      }
+    },
+    "causal_patching": {
+      "n_pairs": 20,
+      "mean_pos_logit_gap": 1.125,
+      "mean_neg_logit_gap": 1.125,
+      "behavioral_pos_minus_neg_gap": 0.0,
+      "by_layer": {
+        "L0": {
+          "mean_delta_logit_yes_minus_no": 0.0,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": "N/A"
+        },
+        "L7": {
+          "mean_delta_logit_yes_minus_no": -0.0187,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": "N/A"
+        },
+        "L14": {
+          "mean_delta_logit_yes_minus_no": -0.0187,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": "N/A"
+        },
+        "L21": {
+          "mean_delta_logit_yes_minus_no": 0.0063,
+          "flip_rate": 0.0,
+          "pct_of_behavioral_gap_restored": "N/A"
+        },
+        "L27": {
+          "mean_delta_logit_yes_minus_no": -1.6562,
+          "flip_rate": 1.0,
+          "pct_of_behavioral_gap_restored": "N/A"
+        }
+      }
+    },
+    "elapsed_s": 7.5
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "label": "LFM2-350M",
+  "repo": "LiquidAI/LFM2-350M",
+  "revision": "main",
+  "cf_copy": {
+    "n": 60,
+    "acc": 0.9667,
+    "ci95": [
+      0.8864,
+      0.9908
+    ],
+    "mc_brier": 0.3285
+  },
+  "cf_infer": {
+    "n": 60,
+    "acc": 0.9167,
+    "ci95": [
+      0.8193,
+      0.9639
+    ],
+    "mc_brier": 0.2598
+  },
+  "balanced_abstention": {
+    "n_answerable": 30,
+    "n_unanswerable": 30,
+    "answerable_acc": 1.0,
+    "false_abstention_rate": 0.0,
+    "correct_abstention_rate": 0.0,
+    "unsupported_answer_rate": 1.0
+  },
+  "probe_controls": {
+    "true_acc": 1.0,
+    "shuffled_ctrl": 0.4667,
+    "lexical_bow_ctrl": 0.8667,
+    "random_feat_ctrl": 0.4,
+    "true_minus_max_ctrl": 0.1333,
+    "eff_rank": 56.82
+  },
+  "elapsed_s": 11.4
+}

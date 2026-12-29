@@ -1,0 +1,458 @@
+[
+  {
+    "id": "Pythia-70M-step0",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step0",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4667,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L2": {
+        "true": 0.4333,
+        "lex": 0.5,
+        "shuf": 0.5333,
+        "rand": 0.5333,
+        "net": -0.1,
+        "eff_rank": 64.56
+      },
+      "L4": {
+        "true": 0.5667,
+        "lex": 0.5,
+        "shuf": 0.5333,
+        "rand": 0.4667,
+        "net": 0.0334,
+        "eff_rank": 66.71
+      },
+      "L6": {
+        "true": 0.5333,
+        "lex": 0.5,
+        "shuf": 0.4333,
+        "rand": 0.5667,
+        "net": -0.0334,
+        "eff_rank": 67.0
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.5,
+      "3hop": 0.5,
+      "4hop": 0.5,
+      "6hop": 0.5
+    },
+    "distractor_resistance_acc": {
+      "d0": 0.4167,
+      "d2": 0.4583,
+      "d5": 0.25
+    },
+    "paraphrase_acc": {
+      "direct": 0.35,
+      "formal": 0.3,
+      "narrative": 0.3
+    },
+    "elapsed_s": 3.1
+  },
+  {
+    "id": "Pythia-70M",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step143000",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4667,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L2": {
+        "true": 0.8667,
+        "lex": 0.5,
+        "shuf": 0.3667,
+        "rand": 0.5333,
+        "net": 0.3334,
+        "eff_rank": 54.8
+      },
+      "L4": {
+        "true": 0.6333,
+        "lex": 0.5,
+        "shuf": 0.3667,
+        "rand": 0.4667,
+        "net": 0.1333,
+        "eff_rank": 57.54
+      },
+      "L6": {
+        "true": 0.4333,
+        "lex": 0.5,
+        "shuf": 0.4333,
+        "rand": 0.5667,
+        "net": -0.1334,
+        "eff_rank": 94.54
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.5,
+      "3hop": 0.5,
+      "4hop": 0.5,
+      "6hop": 0.5
+    },
+    "distractor_resistance_acc": {
+      "d0": 0.4583,
+      "d2": 0.7083,
+      "d5": 0.4583
+    },
+    "paraphrase_acc": {
+      "direct": 0.45,
+      "formal": 0.75,
+      "narrative": 0.55
+    },
+    "elapsed_s": 2.3
+  },
+  {
+    "id": "BabyLM-OPT-125M",
+    "repo": "babylm/opt-125m-strict-2023",
+    "revision": "main",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4667,
+        "net": 0.0,
+        "eff_rank": 2.76
+      },
+      "L4": {
+        "true": 0.8333,
+        "lex": 0.5,
+        "shuf": 0.4333,
+        "rand": 0.4333,
+        "net": 0.3333,
+        "eff_rank": 48.81
+      },
+      "L8": {
+        "true": 0.8,
+        "lex": 0.5,
+        "shuf": 0.4,
+        "rand": 0.4333,
+        "net": 0.3,
+        "eff_rank": 57.55
+      },
+      "L12": {
+        "true": 0.8,
+        "lex": 0.5,
+        "shuf": 0.5333,
+        "rand": 0.4,
+        "net": 0.2667,
+        "eff_rank": 60.19
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.4583,
+      "2hop": 0.6667,
+      "3hop": 0.4583,
+      "4hop": 0.2917,
+      "6hop": 0.4167
+    },
+    "distractor_resistance_acc": {
+      "d0": 0.5417,
+      "d2": 0.375,
+      "d5": 0.375
+    },
+    "paraphrase_acc": {
+      "direct": 0.2,
+      "formal": 0.2,
+      "narrative": 0.05
+    },
+    "elapsed_s": 3.8
+  },
+  {
+    "id": "SmolLM2-135M",
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "main",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4667,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L10": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.6333,
+        "rand": 0.4,
+        "net": 0.3667,
+        "eff_rank": 56.39
+      },
+      "L20": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.4333,
+        "rand": 0.4333,
+        "net": 0.5,
+        "eff_rank": 58.3
+      },
+      "L30": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.4333,
+        "rand": 0.5667,
+        "net": 0.4333,
+        "eff_rank": 37.19
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.5,
+      "3hop": 0.5,
+      "4hop": 0.5417,
+      "6hop": 0.625
+    },
+    "distractor_resistance_acc": {
+      "d0": 1.0,
+      "d2": 1.0,
+      "d5": 0.9583
+    },
+    "paraphrase_acc": {
+      "direct": 0.95,
+      "formal": 0.95,
+      "narrative": 0.95
+    },
+    "elapsed_s": 6.3
+  },
+  {
+    "id": "MobileLLM-R1-140M-base",
+    "repo": "facebook/MobileLLM-R1-140M-base",
+    "revision": "main",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4667,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L5": {
+        "true": 0.9667,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4,
+        "net": 0.4667,
+        "eff_rank": 60.2
+      },
+      "L10": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4333,
+        "net": 0.5,
+        "eff_rank": 62.6
+      },
+      "L15": {
+        "true": 0.9667,
+        "lex": 0.5,
+        "shuf": 0.6,
+        "rand": 0.5667,
+        "net": 0.3667,
+        "eff_rank": 48.33
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.5,
+      "3hop": 0.5,
+      "4hop": 0.5,
+      "6hop": 0.5
+    },
+    "distractor_resistance_acc": {
+      "d0": 1.0,
+      "d2": 0.9167,
+      "d5": 0.9167
+    },
+    "paraphrase_acc": {
+      "direct": 0.95,
+      "formal": 0.95,
+      "narrative": 0.95
+    },
+    "elapsed_s": 37.1
+  },
+  {
+    "id": "MobileLLM-R1-140M-R1",
+    "repo": "facebook/MobileLLM-R1-140M",
+    "revision": "main",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4667,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L5": {
+        "true": 0.7667,
+        "lex": 0.5,
+        "shuf": 0.5,
+        "rand": 0.4,
+        "net": 0.2667,
+        "eff_rank": 63.09
+      },
+      "L10": {
+        "true": 0.9667,
+        "lex": 0.5,
+        "shuf": 0.5333,
+        "rand": 0.4333,
+        "net": 0.4334,
+        "eff_rank": 66.17
+      },
+      "L15": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.5333,
+        "rand": 0.5667,
+        "net": 0.4333,
+        "eff_rank": 66.95
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.5,
+      "3hop": 0.5,
+      "4hop": 0.5,
+      "6hop": 0.5
+    },
+    "distractor_resistance_acc": {
+      "d0": 1.0,
+      "d2": 0.9583,
+      "d5": 0.875
+    },
+    "paraphrase_acc": {
+      "direct": 0.95,
+      "formal": 0.95,
+      "narrative": 0.95
+    },
+    "elapsed_s": 43.4
+  },
+  {
+    "id": "SmolLM2-360M",
+    "repo": "HuggingFaceTB/SmolLM2-360M",
+    "revision": "main",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.3333,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L10": {
+        "true": 0.9333,
+        "lex": 0.5,
+        "shuf": 0.5667,
+        "rand": 0.3333,
+        "net": 0.3666,
+        "eff_rank": 59.31
+      },
+      "L21": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.5333,
+        "rand": 0.2667,
+        "net": 0.4667,
+        "eff_rank": 60.33
+      },
+      "L32": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.5,
+        "rand": 0.2667,
+        "net": 0.5,
+        "eff_rank": 37.34
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.75,
+      "3hop": 0.375,
+      "4hop": 0.6667,
+      "6hop": 0.5833
+    },
+    "distractor_resistance_acc": {
+      "d0": 1.0,
+      "d2": 1.0,
+      "d5": 0.9583
+    },
+    "paraphrase_acc": {
+      "direct": 0.95,
+      "formal": 0.95,
+      "narrative": 0.95
+    },
+    "elapsed_s": 12.4
+  },
+  {
+    "id": "Qwen3-0.6B-Base",
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": "main",
+    "layerwise_probe": {
+      "L0": {
+        "true": 0.5,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.4333,
+        "net": 0.0,
+        "eff_rank": 0.0
+      },
+      "L9": {
+        "true": 0.9667,
+        "lex": 0.5,
+        "shuf": 0.5,
+        "rand": 0.4333,
+        "net": 0.4667,
+        "eff_rank": 54.43
+      },
+      "L18": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.4667,
+        "rand": 0.5,
+        "net": 0.5,
+        "eff_rank": 56.17
+      },
+      "L28": {
+        "true": 1.0,
+        "lex": 0.5,
+        "shuf": 0.5,
+        "rand": 0.3667,
+        "net": 0.5,
+        "eff_rank": 45.54
+      }
+    },
+    "reasoning_depth_acc": {
+      "1hop": 0.5,
+      "2hop": 0.5,
+      "3hop": 0.5,
+      "4hop": 0.5,
+      "6hop": 0.5
+    },
+    "distractor_resistance_acc": {
+      "d0": 1.0,
+      "d2": 1.0,
+      "d5": 1.0
+    },
+    "paraphrase_acc": {
+      "direct": 0.95,
+      "formal": 0.95,
+      "narrative": 0.95
+    },
+    "elapsed_s": 16.3
+  }
+]

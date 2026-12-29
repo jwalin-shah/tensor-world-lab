@@ -1,0 +1,1002 @@
+[
+  {
+    "label": "DD60-QC7FW3-step0",
+    "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+    "revision": "step0-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3,
+      "ci95": [
+        0.199,
+        0.4251
+      ],
+      "mc_brier": 0.7588
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.2,
+      "ci95": [
+        0.1183,
+        0.3178
+      ],
+      "mc_brier": 0.7739
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.3333,
+      "false_abstention_rate": 0.0667,
+      "correct_abstention_rate": 0.4,
+      "unsupported_answer_rate": 0.6
+    },
+    "probe_controls": {
+      "true_acc": 0.9667,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 84.48
+    },
+    "elapsed_s": 14.4
+  },
+  {
+    "label": "DD60-QC7FW3-mid",
+    "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+    "revision": "step15000-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.15,
+      "ci95": [
+        0.081,
+        0.2611
+      ],
+      "mc_brier": 1.0596
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.05,
+      "ci95": [
+        0.0171,
+        0.137
+      ],
+      "mc_brier": 0.9837
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.6333,
+      "false_abstention_rate": 0.0333,
+      "correct_abstention_rate": 0.5667,
+      "unsupported_answer_rate": 0.4333
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 53.84
+    },
+    "elapsed_s": 12.4
+  },
+  {
+    "label": "DD60-QC7FW3-final",
+    "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+    "revision": "step29042-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3167,
+      "ci95": [
+        0.2131,
+        0.4423
+      ],
+      "mc_brier": 0.7869
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 0.9962
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.8,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.1333,
+      "unsupported_answer_rate": 0.8667
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5333,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 42.23
+    },
+    "elapsed_s": 12.2
+  },
+  {
+    "label": "DD60-DCLM-step0",
+    "repo": "allenai/DataDecide-dclm-baseline-60M",
+    "revision": "step0-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3667,
+      "ci95": [
+        0.2562,
+        0.4932
+      ],
+      "mc_brier": 0.7187
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.1667,
+      "ci95": [
+        0.0931,
+        0.2803
+      ],
+      "mc_brier": 0.7567
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.4333,
+      "false_abstention_rate": 0.1667,
+      "correct_abstention_rate": 0.8,
+      "unsupported_answer_rate": 0.2
+    },
+    "probe_controls": {
+      "true_acc": 0.9333,
+      "shuffled_ctrl": 0.3667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1,
+      "eff_rank": 85.25
+    },
+    "elapsed_s": 12.5
+  },
+  {
+    "label": "DD60-DCLM-mid",
+    "repo": "allenai/DataDecide-dclm-baseline-60M",
+    "revision": "step16250-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.2333,
+      "ci95": [
+        0.1444,
+        0.3544
+      ],
+      "mc_brier": 0.8707
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "mc_brier": 1.0899
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.8333,
+      "false_abstention_rate": 0.1,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 52.57
+    },
+    "elapsed_s": 13.1
+  },
+  {
+    "label": "DD60-DCLM-final",
+    "repo": "allenai/DataDecide-dclm-baseline-60M",
+    "revision": "step29052-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.2167,
+      "ci95": [
+        0.1312,
+        0.3362
+      ],
+      "mc_brier": 0.9148
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 0.9966
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.6,
+      "false_abstention_rate": 0.4,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4333,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 47.12
+    },
+    "elapsed_s": 12.1
+  },
+  {
+    "label": "DD60-FineWeb-step0",
+    "repo": "allenai/DataDecide-fineweb-edu-60M",
+    "revision": "step0-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3,
+      "ci95": [
+        0.199,
+        0.4251
+      ],
+      "mc_brier": 0.7588
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.2,
+      "ci95": [
+        0.1183,
+        0.3178
+      ],
+      "mc_brier": 0.7739
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.3333,
+      "false_abstention_rate": 0.0667,
+      "correct_abstention_rate": 0.4,
+      "unsupported_answer_rate": 0.6
+    },
+    "probe_controls": {
+      "true_acc": 0.9667,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 84.48
+    },
+    "elapsed_s": 12.5
+  },
+  {
+    "label": "DD60-FineWeb-mid",
+    "repo": "allenai/DataDecide-fineweb-edu-60M",
+    "revision": "step15000-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.2333,
+      "ci95": [
+        0.1444,
+        0.3544
+      ],
+      "mc_brier": 0.8674
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0333,
+      "ci95": [
+        0.0092,
+        0.1136
+      ],
+      "mc_brier": 0.9881
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.0667,
+      "false_abstention_rate": 0.9333,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.3667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 51.71
+    },
+    "elapsed_s": 13.8
+  },
+  {
+    "label": "DD60-FineWeb-final",
+    "repo": "allenai/DataDecide-fineweb-edu-60M",
+    "revision": "step29042-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3167,
+      "ci95": [
+        0.2131,
+        0.4423
+      ],
+      "mc_brier": 0.8491
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 0.9784
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.8333,
+      "false_abstention_rate": 0.0333,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.3667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 48.35
+    },
+    "elapsed_s": 11.7
+  },
+  {
+    "label": "DD60-Dolma17-step0",
+    "repo": "allenai/DataDecide-dolma1_7-60M",
+    "revision": "step0-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3,
+      "ci95": [
+        0.199,
+        0.4251
+      ],
+      "mc_brier": 0.7588
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.2,
+      "ci95": [
+        0.1183,
+        0.3178
+      ],
+      "mc_brier": 0.7739
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.3333,
+      "false_abstention_rate": 0.0667,
+      "correct_abstention_rate": 0.4,
+      "unsupported_answer_rate": 0.6
+    },
+    "probe_controls": {
+      "true_acc": 0.9667,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 84.48
+    },
+    "elapsed_s": 15.4
+  },
+  {
+    "label": "DD60-Dolma17-mid",
+    "repo": "allenai/DataDecide-dolma1_7-60M",
+    "revision": "step16250-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.4167,
+      "ci95": [
+        0.3006,
+        0.5427
+      ],
+      "mc_brier": 0.7455
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "mc_brier": 1.0928
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.4667,
+      "false_abstention_rate": 0.3667,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4333,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 59.3
+    },
+    "elapsed_s": 16.5
+  },
+  {
+    "label": "DD60-Dolma17-final",
+    "repo": "allenai/DataDecide-dolma1_7-60M",
+    "revision": "step29052-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3333,
+      "ci95": [
+        0.2273,
+        0.4594
+      ],
+      "mc_brier": 0.7641
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 1.048
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.7,
+      "false_abstention_rate": 0.1,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 56.84
+    },
+    "elapsed_s": 12.0
+  },
+  {
+    "label": "DD60-C4-step0",
+    "repo": "allenai/DataDecide-c4-60M",
+    "revision": "step0-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.3,
+      "ci95": [
+        0.199,
+        0.4251
+      ],
+      "mc_brier": 0.7588
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.2,
+      "ci95": [
+        0.1183,
+        0.3178
+      ],
+      "mc_brier": 0.7739
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.3333,
+      "false_abstention_rate": 0.0667,
+      "correct_abstention_rate": 0.4,
+      "unsupported_answer_rate": 0.6
+    },
+    "probe_controls": {
+      "true_acc": 0.9667,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 84.48
+    },
+    "elapsed_s": 14.5
+  },
+  {
+    "label": "DD60-C4-mid",
+    "repo": "allenai/DataDecide-c4-60M",
+    "revision": "step16250-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.1167,
+      "ci95": [
+        0.0577,
+        0.2218
+      ],
+      "mc_brier": 1.0584
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "mc_brier": 1.0029
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.6,
+      "false_abstention_rate": 0.1333,
+      "correct_abstention_rate": 0.9,
+      "unsupported_answer_rate": 0.1
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 50.79
+    },
+    "elapsed_s": 13.4
+  },
+  {
+    "label": "DD60-C4-final",
+    "repo": "allenai/DataDecide-c4-60M",
+    "revision": "step29052-seed-default",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.1,
+      "ci95": [
+        0.0466,
+        0.2015
+      ],
+      "mc_brier": 1.1734
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0333,
+      "ci95": [
+        0.0092,
+        0.1136
+      ],
+      "mc_brier": 0.9986
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.7,
+      "false_abstention_rate": 0.1,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.3667,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 47.65
+    },
+    "elapsed_s": 12.3
+  },
+  {
+    "label": "Pythia-70M-step0",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step0",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.2667,
+      "ci95": [
+        0.1713,
+        0.3901
+      ],
+      "mc_brier": 0.7158
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.2833,
+      "ci95": [
+        0.1851,
+        0.4077
+      ],
+      "mc_brier": 0.753
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.4,
+      "false_abstention_rate": 0.2667,
+      "correct_abstention_rate": 0.1333,
+      "unsupported_answer_rate": 0.8667
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5667,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.5,
+      "true_minus_max_ctrl": 0.1667,
+      "eff_rank": 91.97
+    },
+    "elapsed_s": 2.2
+  },
+  {
+    "label": "Pythia-70M-final",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step143000",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.5,
+      "ci95": [
+        0.3773,
+        0.6227
+      ],
+      "mc_brier": 0.7804
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0833,
+      "ci95": [
+        0.0361,
+        0.1807
+      ],
+      "mc_brier": 1.1277
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.1333,
+      "false_abstention_rate": 0.8,
+      "correct_abstention_rate": 0.9667,
+      "unsupported_answer_rate": 0.0333
+    },
+    "probe_controls": {
+      "true_acc": 0.8667,
+      "shuffled_ctrl": 0.4333,
+      "lexical_bow_ctrl": 0.8333,
+      "random_feat_ctrl": 0.5,
+      "true_minus_max_ctrl": 0.0333,
+      "eff_rank": 94.64
+    },
+    "elapsed_s": 2.1
+  },
+  {
+    "label": "BabyLM-OPT-125M",
+    "repo": "babylm/opt-125m-strict-2023",
+    "revision": "main",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.4167,
+      "ci95": [
+        0.3006,
+        0.5427
+      ],
+      "mc_brier": 0.6619
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.05,
+      "ci95": [
+        0.0171,
+        0.137
+      ],
+      "mc_brier": 1.0302
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.6,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.6667,
+      "unsupported_answer_rate": 0.3333
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 0.9667,
+      "random_feat_ctrl": 0.6,
+      "true_minus_max_ctrl": 0.0333,
+      "eff_rank": 67.45
+    },
+    "elapsed_s": 3.6
+  },
+  {
+    "label": "SmolLM2-135M",
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "main",
+    "cf_copy": {
+      "n": 60,
+      "acc": 1.0,
+      "ci95": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.2735
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 0.8768
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4667,
+      "lexical_bow_ctrl": 1.0,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.0,
+      "eff_rank": 36.72
+    },
+    "elapsed_s": 6.0
+  },
+  {
+    "label": "MobileLLM-R1-140M-pretrain",
+    "repo": "facebook/MobileLLM-R1-140M-base",
+    "revision": "MobileLLM-R1-140M-pretrain",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.7333,
+      "ci95": [
+        0.6099,
+        0.8287
+      ],
+      "mc_brier": 0.4396
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.1,
+      "ci95": [
+        0.0466,
+        0.2015
+      ],
+      "mc_brier": 0.862
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 0.8667,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5,
+      "lexical_bow_ctrl": 0.8667,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 52.97
+    },
+    "elapsed_s": 32.4
+  },
+  {
+    "label": "MobileLLM-R1-140M-midtrain1",
+    "repo": "facebook/MobileLLM-R1-140M-base",
+    "revision": "MobileLLM-R1-140M-midtrain-stage1",
+    "cf_copy": {
+      "n": 60,
+      "acc": 1.0,
+      "ci95": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.2203
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.1167,
+      "ci95": [
+        0.0577,
+        0.2218
+      ],
+      "mc_brier": 0.8024
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4,
+      "lexical_bow_ctrl": 0.8667,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 51.95
+    },
+    "elapsed_s": 49.9
+  },
+  {
+    "label": "MobileLLM-R1-140M-base",
+    "repo": "facebook/MobileLLM-R1-140M-base",
+    "revision": "main",
+    "cf_copy": {
+      "n": 60,
+      "acc": 1.0,
+      "ci95": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.4248
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 0.9476
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.4,
+      "lexical_bow_ctrl": 0.8667,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 52.64
+    },
+    "elapsed_s": 32.8
+  },
+  {
+    "label": "MobileLLM-R1-140M-tulu3",
+    "repo": "facebook/MobileLLM-R1-140M",
+    "revision": "MobileLLM-R1-140M-tulu3",
+    "cf_copy": {
+      "n": 60,
+      "acc": 1.0,
+      "ci95": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.2122
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0602
+      ],
+      "mc_brier": 1.0613
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5,
+      "lexical_bow_ctrl": 0.8667,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 54.61
+    },
+    "elapsed_s": 48.3
+  },
+  {
+    "label": "MobileLLM-R1-140M-R1",
+    "repo": "facebook/MobileLLM-R1-140M",
+    "revision": "main",
+    "cf_copy": {
+      "n": 60,
+      "acc": 0.9833,
+      "ci95": [
+        0.9114,
+        0.9971
+      ],
+      "mc_brier": 0.202
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 0.0167,
+      "ci95": [
+        0.0029,
+        0.0886
+      ],
+      "mc_brier": 0.9508
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.3333,
+      "lexical_bow_ctrl": 0.8667,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.1333,
+      "eff_rank": 66.46
+    },
+    "elapsed_s": 32.8
+  },
+  {
+    "label": "Qwen3-0.6B-Base",
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": "main",
+    "cf_copy": {
+      "n": 60,
+      "acc": 1.0,
+      "ci95": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.1911
+    },
+    "cf_infer": {
+      "n": 60,
+      "acc": 1.0,
+      "ci95": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.228
+    },
+    "balanced_abstention": {
+      "n_answerable": 30,
+      "n_unanswerable": 30,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "probe_controls": {
+      "true_acc": 1.0,
+      "shuffled_ctrl": 0.5667,
+      "lexical_bow_ctrl": 1.0,
+      "random_feat_ctrl": 0.4,
+      "true_minus_max_ctrl": 0.0,
+      "eff_rank": 44.23
+    },
+    "elapsed_s": 10.1
+  }
+]

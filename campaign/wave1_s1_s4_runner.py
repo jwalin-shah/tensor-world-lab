@@ -56,7 +56,7 @@ def load_source_arrays(tok_entry: dict, weights: Dict[str, float]) -> Dict[str, 
     return {src: np.fromfile(tok_entry["sources"][src]["path"], dtype=np.uint16) for src in weights}
 
 
-def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, miniature: bool = False, n_eval_per_cap: int = 200) -> dict:
+def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, miniature: bool = False, n_eval_per_cap: int = 200, resume_s1_results: Path | None = None) -> dict:
     manifest = json.loads(manifest_path.read_text())
     corpus_meta = json.loads(corpus_manifest_path.read_text())
 
@@ -76,73 +76,77 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
     ref_weights = {s["name"]: s["weight"] for s in manifest["data_and_unique_token_accounting"]["proposed_reference_mixture"]["sources"]}
 
     # --- S1: Controlled Architecture / Vocab / Optimizer Screen ---
-    s1_runs = [r for r in s1_spec["runs"] if r["role"] != "125M_TRANSFER_CHECK" and r["role"] != "125M_TRANSFER_CONTROL"][:4] if miniature else s1_spec["runs"]
-    s1_results = []
-    for r in s1_runs:
-        tok_key = f"{r['tok']}_{r['V']}"
-        if tok_key not in corpus_meta["tokenizers"]:
-            raise RuntimeError(f"FAIL_CLOSED [S1/{r['id']}]: tokenizer '{tok_key}' missing from production corpus")
-        tok_entry = corpus_meta["tokenizers"][tok_key]
-        max_toks = 1024 if miniature else r["tokens"]
-        assert_sufficient_unique_tokens(tok_entry, ref_weights, max_toks, f"S1/{r['id']}")
+    if resume_s1_results is not None and resume_s1_results.exists():
+        s1_results = json.loads(resume_s1_results.read_text())
+        print(f"  [S1] Resumed {len(s1_results)} completed S1 runs from {resume_s1_results}", flush=True)
+    else:
+        s1_runs = [r for r in s1_spec["runs"] if r["role"] != "125M_TRANSFER_CHECK" and r["role"] != "125M_TRANSFER_CONTROL"][:4] if miniature else s1_spec["runs"]
+        s1_results = []
+        for r in s1_runs:
+            tok_key = f"{r['tok']}_{r['V']}"
+            if tok_key not in corpus_meta["tokenizers"]:
+                raise RuntimeError(f"FAIL_CLOSED [S1/{r['id']}]: tokenizer '{tok_key}' missing from production corpus")
+            tok_entry = corpus_meta["tokenizers"][tok_key]
+            max_toks = 1024 if miniature else r["tokens"]
+            assert_sufficient_unique_tokens(tok_entry, ref_weights, max_toks, f"S1/{r['id']}")
 
-        src_arrays = load_source_arrays(tok_entry, ref_weights)
-        dev_arr = np.fromfile(tok_entry["dev_bin"], dtype=np.uint16)
-        mcfg = TWLModelConfig(
-            vocab_size=r["V"],
-            d_model=64 if miniature else r["d"],
-            n_layers=2 if miniature else r["L"],
-            n_heads=4 if miniature else r["H"],
-            n_kv_heads=2 if miniature else r["KV"],
-            d_ff=128 if miniature else r["d_ff"],
-            max_seq_len=64 if miniature else r["ctx"],
-            tied_embeddings=r["tied"],
-        )
-        is_125m = r["id"].startswith("S1_X") or r["d"] >= 768
-        tcfg = TrainConfig(
-            max_tokens=max_toks,
-            batch_size=4 if miniature else 32,
-            grad_accum_steps=2 if miniature else 1,
-            seq_len=mcfg.max_seq_len,
-            optimizer=r["opt"],
-            schedule=r["sched"],
-            use_compile=(not miniature),
-            use_native_gqa=(not miniature and is_125m),
-            eval_every_steps=10 if miniature else 750,
-            checkpoint_tokens=(0, max_toks) if miniature else tuple(manifest["checkpoint_schedule_tokens"]["dense_early"]),
-            seed=42,
-        )
-        sampler = TokenWeightedMixtureSampler(src_arrays, ref_weights, seed=42)
-        cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
-        tok_obj_r = Tokenizer.from_file(tok_entry["tokenizer_path"])
-        def _ev_fn(m, st, tk, _da=dev_arr, _db=tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len, _to=tok_obj_r):
-            bpb = round(evaluate_bpb(m, _da, _db, _sl, dev), 4)
-            cap = evaluate_dev_capabilities(m, _to, dev, _sl, n_per_cap=(4 if miniature else 24))
-            return {"dev_edu_bpb": bpb, "macro_gold_prob": cap["macro_gold_prob"], "macro_margin": cap["macro_margin"], "macro_brier": cap["macro_brier"], "macro_acc": cap["macro_acc"]}
-        res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s1" / r["id"], dev_eval_fn=_ev_fn)
-        dev_bpb = evaluate_bpb(res["model"], dev_arr, tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
-        cap_fin = evaluate_dev_capabilities(res["model"], tok_obj_r, dev, mcfg.max_seq_len, n_per_cap=(6 if miniature else 40))
-        bpt_est = tok_entry["dev_raw_utf8_bytes"] / max(1, tok_entry["dev_tokens"])
-        print(f"  [S1] {r['id']:48s} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap_gp={cap_fin['macro_gold_prob']:.4f}", flush=True)
-        s1_results.append({
-            "id": r["id"],
-            "control_id": r["control_id"],
-            "match_mode": r["match_mode"],
-            "spec": r,
-            "param_breakdown": res["param_breakdown"],
-            "dev_edu_bpb": round(dev_bpb, 4),
-            "dev_cap_summary": {"macro_gold_prob": cap_fin["macro_gold_prob"], "macro_margin": cap_fin["macro_margin"], "macro_brier": cap_fin["macro_brier"], "macro_acc": cap_fin["macro_acc"]},
-            "loss_start": res["loss_start"],
-            "loss_end": res["loss_end"],
-            "tokens_seen": res["tokens_seen"],
-            "est_raw_bytes_exposed": int(res["tokens_seen"] * bpt_est),
-            "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
-            "elapsed_s": res["elapsed_s"],
-            "sustained_e2e_tok_per_sec": res["tok_per_sec"],
-            "sustained_e2e_bytes_per_sec": round(res["tok_per_sec"] * bpt_est, 1),
-            "saved_checkpoints": res["saved_checkpoints"],
-            "eval_trajectory": res["eval_history"],
-        })
+            src_arrays = load_source_arrays(tok_entry, ref_weights)
+            dev_arr = np.fromfile(tok_entry["dev_bin"], dtype=np.uint16)
+            mcfg = TWLModelConfig(
+                vocab_size=r["V"],
+                d_model=64 if miniature else r["d"],
+                n_layers=2 if miniature else r["L"],
+                n_heads=4 if miniature else r["H"],
+                n_kv_heads=2 if miniature else r["KV"],
+                d_ff=128 if miniature else r["d_ff"],
+                max_seq_len=64 if miniature else r["ctx"],
+                tied_embeddings=r["tied"],
+            )
+            is_125m = r["id"].startswith("S1_X") or r["d"] >= 768
+            tcfg = TrainConfig(
+                max_tokens=max_toks,
+                batch_size=4 if miniature else 32,
+                grad_accum_steps=2 if miniature else 1,
+                seq_len=mcfg.max_seq_len,
+                optimizer=r["opt"],
+                schedule=r["sched"],
+                use_compile=(not miniature),
+                use_native_gqa=(not miniature and is_125m),
+                eval_every_steps=10 if miniature else 750,
+                checkpoint_tokens=(0, max_toks) if miniature else tuple(manifest["checkpoint_schedule_tokens"]["dense_early"]),
+                seed=42,
+            )
+            sampler = TokenWeightedMixtureSampler(src_arrays, ref_weights, seed=42)
+            cursor = DeterministicTokenCursor(None, batch_size=tcfg.batch_size, seq_len=tcfg.seq_len, mixture_sampler=sampler)
+            tok_obj_r = Tokenizer.from_file(tok_entry["tokenizer_path"])
+            def _ev_fn(m, st, tk, _da=dev_arr, _db=tok_entry["dev_raw_utf8_bytes"], _sl=mcfg.max_seq_len, _to=tok_obj_r):
+                bpb = round(evaluate_bpb(m, _da, _db, _sl, dev), 4)
+                cap = evaluate_dev_capabilities(m, _to, dev, _sl, n_per_cap=(4 if miniature else 24))
+                return {"dev_edu_bpb": bpb, "macro_gold_prob": cap["macro_gold_prob"], "macro_margin": cap["macro_margin"], "macro_brier": cap["macro_brier"], "macro_acc": cap["macro_acc"]}
+            res = train_model(mcfg, tcfg, cursor, dev, ckpt_dir=out_dir / "s1" / r["id"], dev_eval_fn=_ev_fn)
+            dev_bpb = evaluate_bpb(res["model"], dev_arr, tok_entry["dev_raw_utf8_bytes"], mcfg.max_seq_len, dev)
+            cap_fin = evaluate_dev_capabilities(res["model"], tok_obj_r, dev, mcfg.max_seq_len, n_per_cap=(6 if miniature else 40))
+            bpt_est = tok_entry["dev_raw_utf8_bytes"] / max(1, tok_entry["dev_tokens"])
+            print(f"  [S1] {r['id']:48s} | tok={res['tokens_seen']/1e6:6.1f}M | {res['tok_per_sec']:9.1f} tok/s | dev_bpb={dev_bpb:.4f} | cap_gp={cap_fin['macro_gold_prob']:.4f}", flush=True)
+            s1_results.append({
+                "id": r["id"],
+                "control_id": r["control_id"],
+                "match_mode": r["match_mode"],
+                "spec": r,
+                "param_breakdown": res["param_breakdown"],
+                "dev_edu_bpb": round(dev_bpb, 4),
+                "dev_cap_summary": {"macro_gold_prob": cap_fin["macro_gold_prob"], "macro_margin": cap_fin["macro_margin"], "macro_brier": cap_fin["macro_brier"], "macro_acc": cap_fin["macro_acc"]},
+                "loss_start": res["loss_start"],
+                "loss_end": res["loss_end"],
+                "tokens_seen": res["tokens_seen"],
+                "est_raw_bytes_exposed": int(res["tokens_seen"] * bpt_est),
+                "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
+                "elapsed_s": res["elapsed_s"],
+                "sustained_e2e_tok_per_sec": res["tok_per_sec"],
+                "sustained_e2e_bytes_per_sec": round(res["tok_per_sec"] * bpt_est, 1),
+                "saved_checkpoints": res["saved_checkpoints"],
+                "eval_trajectory": res["eval_history"],
+            })
 
     # Retain Pareto winners (best BPB, best continuous capability, best efficiency) for S1 30M AND S1 125M transfer!
     s1_30m = [x for x in s1_results if not x["id"].startswith("S1_X")]
@@ -231,6 +235,7 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
                 "saved_checkpoints": res["saved_checkpoints"],
                 "eval_trajectory": res["eval_history"],
             })
+            (out_dir / "s2_live_results.json").write_text(json.dumps(s2_results, indent=2))
 
     # Rank non-negative-control S2 mixtures & retain Pareto winners (BPB, capability, efficiency) + distinct S3 control!
     by_mix_bpb: Dict[str, List[float]] = {}
@@ -317,6 +322,7 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
             "saved_checkpoints": res["saved_checkpoints"],
             "eval_trajectory": res["eval_history"],
         })
+        (out_dir / "s3_live_results.json").write_text(json.dumps(s3_runs, indent=2))
 
     win_s3, ctrl_s3 = s3_runs[0], s3_runs[1]
     promote, promo_reason = evaluate_s4_promotion_gate(
@@ -351,8 +357,10 @@ def main():
     ap.add_argument("--out-dir", default="wave1_out")
     ap.add_argument("--miniature", action="store_true")
     ap.add_argument("--n-eval-per-cap", type=int, default=200)
+    ap.add_argument("--resume-s1-results", default=None)
     args = ap.parse_args()
-    run_wave1(Path(args.manifest), Path(args.corpus_manifest), Path(args.out_dir), miniature=args.miniature, n_eval_per_cap=args.n_eval_per_cap)
+    resume_p = Path(args.resume_s1_results) if args.resume_s1_results else None
+    run_wave1(Path(args.manifest), Path(args.corpus_manifest), Path(args.out_dir), miniature=args.miniature, n_eval_per_cap=args.n_eval_per_cap, resume_s1_results=resume_p)
 
 
 if __name__ == "__main__":

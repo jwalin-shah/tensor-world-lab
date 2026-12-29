@@ -1,0 +1,673 @@
+[
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.3267,
+        "ppl": 27.85,
+        "bpb": 1.2703,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.3854,
+        "ppl": 29.53,
+        "bpb": 1.3856,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 2.9405,
+        "ppl": 18.92,
+        "bpb": 1.0025,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.0425,
+        "ppl": 20.96,
+        "bpb": 1.4226,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.162,
+        "ppl": 8.69,
+        "bpb": 1.095,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.782,
+        "ppl": 16.15,
+        "bpb": 1.0726,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.2418,
+        "ppl": 3.46,
+        "bpb": 0.7549,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8596,
+        "ppl": 2.36,
+        "bpb": 0.7496,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120grown \u0120and \u0120grown . \u010a The \u0120process \u0120of \u0120plant ing \u0120is \u0120called \u0120plant ing . \u010a The \u0120process \u0120of \u0120plant ing \u0120is \u0120called \u0120plant ing . \u010a The \u0120process \u0120of \u0120plant",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120a \u0120list \u0120of \u0120integers \u0120that \u0120are \u0120not \u0120in \u0120the \u0120list . \u010a \u010a ``` python \u010a def \u0120find _ sort ed _ sort ed _ sort ed _ sort ed _",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01203 . 5 \u0120miles \u0120per \u0120hour . \u010a \u010a The \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour , \u0120the \u0120distance \u0120is \u01203 . 5 \u0120miles \u0120per \u0120hour , \u0120the \u0120distance \u0120is \u01203",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120about \u01201 . 5 \u0120million \u0120years . \u010a \u010a The \u0120first \u0120time \u0120I \u0120saw \u0120the \u0120first \u0120time \u0120I \u0120saw \u0120the \u0120first \u0120time \u0120I \u0120saw \u0120the \u0120first \u0120time \u0120I \u0120saw \u0120the \u0120first \u0120time"
+    },
+    "run_id": "S1_CTRL_30M_v8k_bpe_bal_gqa2_tied_adamw_wsd_ctx1024"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_V01_vocab_4k_matched_nonemb/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 2.9663,
+        "ppl": 19.42,
+        "bpb": 1.2854,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.1109,
+        "ppl": 22.44,
+        "bpb": 1.4143,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 2.6046,
+        "ppl": 13.53,
+        "bpb": 1.0309,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 2.7235,
+        "ppl": 15.23,
+        "bpb": 1.4125,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 1.9746,
+        "ppl": 7.2,
+        "bpb": 1.1003,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.5947,
+        "ppl": 13.39,
+        "bpb": 1.102,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.2265,
+        "ppl": 3.41,
+        "bpb": 0.8526,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8289,
+        "ppl": 2.29,
+        "bpb": 0.7229,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hes is \u0120is \u0120the \u0120bi ological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120grow n . \u010a The se \u0120plants \u0120are \u0120the \u0120most \u0120common ly \u0120found \u0120in \u0120the \u0120plant , \u0120and \u0120are \u0120found \u0120in \u0120the \u0120plant . \u0120The \u0120plant \u0120is \u0120the \u0120most \u0120common ly",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120b inary \u0120search \u0120function \u0120on \u0120a \u0120sort ed \u0120list . \u010a \u010a ### \u0120C ode \u0120S earch \u010a \u010a C ode \u0120S earch \u0120is \u0120a \u0120Python \u0120program \u0120that \u0120can \u0120be \u0120used \u0120to \u0120create \u0120a \u0120list \u0120of \u0120all \u0120the \u0120elements \u0120in \u0120a",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120tra in \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01204 . 5 \u0120hours . \u010a \u010a The \u0120tra in \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours . \u010a \u010a The \u0120tra in \u0120travel s \u012060 \u0120miles \u0120per",
+      "Record (World-99): Planet Kora orbits Star Solis": "R ec ord \u0120( W orld - 99 ): \u0120Pl an et \u0120K or a \u0120or b its \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K or a 's \u0120or b ital \u0120period \u0120is \u0120about \u01203 00 \u0120years . \u010a \u010a The \u0120K or a 's \u0120or b its \u0120are \u0120a \u0120major \u0120part \u0120of \u0120the \u0120K or a 's \u0120or b its . \u0120The \u0120K or"
+    },
+    "run_id": "S1_V01_vocab_4k_matched_nonemb"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_V02_vocab_16k_matched_nonemb/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.6143,
+        "ppl": 37.13,
+        "bpb": 1.2475,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.5799,
+        "ppl": 35.87,
+        "bpb": 1.3449,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 3.189,
+        "ppl": 24.26,
+        "bpb": 0.9688,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.2554,
+        "ppl": 25.93,
+        "bpb": 1.4148,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.2035,
+        "ppl": 9.06,
+        "bpb": 1.0275,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.9104,
+        "ppl": 18.36,
+        "bpb": 1.0595,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.28,
+        "ppl": 3.6,
+        "bpb": 0.7286,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8493,
+        "ppl": 2.34,
+        "bpb": 0.7185,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os ynthesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120and \u0120animals \u0120are \u0120able \u0120to \u0120produce \u0120food . \u010a The \u0120most \u0120important \u0120thing \u0120to \u0120do \u0120is \u0120to \u0120make \u0120sure \u0120that \u0120the \u0120plant \u0120is \u0120not \u0120only \u0120a \u0120food \u0120source , \u0120it \u0120is \u0120also",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120a \u0120list \u0120of \u0120lists . \u010a \u010a The \u0120` num py ` \u0120function \u0120is \u0120a \u0120list \u0120of \u0120lists . \u010a \u010a The \u0120` num py ` \u0120function \u0120is \u0120a \u0120list \u0120of",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travels \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01201 . 5 \u0120miles \u0120per \u0120hour . \u010a \u010a ## \u0120How \u0120many \u0120miles \u0120are \u0120in \u0120a \u0120train ? \u010a \u010a The \u0120distance \u0120is \u01201 . 5 \u0120miles \u0120per \u0120hour . \u0120The \u0120distance",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( World - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120Star \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120orb ital \u0120period \u0120is \u0120the \u0120time \u0120of \u0120the \u0120Moon . \u010a \u010a The \u0120Moon \u0120is \u0120the \u0120longest - r unning \u0120star \u0120in \u0120the \u0120universe . \u0120It \u0120is \u0120the \u0120longest - r unning \u0120star \u0120in \u0120the \u0120universe"
+    },
+    "run_id": "S1_V02_vocab_16k_matched_nonemb"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_V03_wordpiece_8k/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 1.1359,
+        "ppl": 3.11,
+        "bpb": 1.369,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 1.2652,
+        "ppl": 3.54,
+        "bpb": 1.4931,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 0.9867,
+        "ppl": 2.68,
+        "bpb": 1.2099,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 1.2215,
+        "ppl": 3.39,
+        "bpb": 1.4204,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 1.1552,
+        "ppl": 3.17,
+        "bpb": 1.1762,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 1.1068,
+        "ppl": 3.02,
+        "bpb": 1.2775,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.0665,
+        "ppl": 2.91,
+        "bpb": 1.2886,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.7347,
+        "ppl": 2.08,
+        "bpb": 0.9045,
+        "tokens_scored": 4096
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "P ##h ##o ##t ##o ##s ##y ##n ##t ##h ##e ##s ##i ##s i ##s t ##h ##e b ##i ##o ##l ##o ##g ##i ##c ##a ##l p ##r ##o ##c ##e ##s ##s b ##y w ##h ##i ##c ##h p ##l ##a ##n ##t ##s a ##r ##e a ##l ##s ##o p ##r ##o ##d ##u ##c ##e ##d . T ##h ##e ##r ##e a ##r ##e t ##w ##o p ##r ##o ##c ##e",
+      "In Python, a binary search function on a sorted ": "I ##n P ##y ##t ##h ##o ##n , a b ##i ##n ##a ##r ##y s ##e ##a ##r ##c ##h f ##u ##n ##c ##t ##i ##o ##n o ##n a s ##o ##r ##t ##e ##d l ##i ##s ##t o ##f s ##e ##a ##r ##c ##h ##e ##s i ##s a ##l ##s ##o a ##n i ##n ##t ##e ##g ##e ##r . T ##h ##e s ##e ##a",
+      "If a train travels 60 miles per hour for 2.5 hou": "I ##f a t ##r ##a ##i ##n t ##r ##a ##v ##e ##l ##s 6 ##0 m ##i ##l ##e ##s p ##e ##r h ##o ##u ##r f ##o ##r 2 . 5 h ##o ##u ##r ##s , t ##h ##e d ##i ##s ##t ##a ##n ##c ##e i ##s 1 ##0 ##0 m ##i ##l ##e ##s p ##e ##r h ##o ##u ##r . T ##h ##e t ##r ##a ##i ##n t ##r ##a ##v ##e ##l ##s 1",
+      "Record (World-99): Planet Kora orbits Star Solis": "R ##e ##c ##o ##r ##d ( W ##o ##r ##l ##d - 9 ##9 ) ##: P ##l ##a ##n ##e ##t K ##o ##r ##a o ##r ##b ##i ##t ##s S ##t ##a ##r S ##o ##l ##i ##s i ##n 4 ##2 ##0 d ##a ##y ##s . I ##n W ##o ##r ##l ##d - 9 ##9 , K ##o ##r ##a ' s o ##r ##b ##i ##t ##a ##l p ##e ##r ##i ##o ##d i ##s a ##l ##s ##o a ##n i ##n ##t ##e ##r ##e ##s ##t ##i ##n ##g p ##r ##o ##b ##l ##e ##m . T ##h ##e ##r ##e a ##r"
+    },
+    "run_id": "S1_V03_wordpiece_8k"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_V04_untied_emb/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.328,
+        "ppl": 27.88,
+        "bpb": 1.2708,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.3795,
+        "ppl": 29.36,
+        "bpb": 1.3832,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 2.9262,
+        "ppl": 18.66,
+        "bpb": 0.9976,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.0522,
+        "ppl": 21.16,
+        "bpb": 1.4271,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.1377,
+        "ppl": 8.48,
+        "bpb": 1.0827,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.8078,
+        "ppl": 16.57,
+        "bpb": 1.0826,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.3717,
+        "ppl": 3.94,
+        "bpb": 0.8338,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8255,
+        "ppl": 2.28,
+        "bpb": 0.72,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120exposed \u0120to \u0120the \u0120same \u0120chemical \u0120and \u0120chemical \u0120properties . \u010a The \u0120process \u0120is \u0120based \u0120on \u0120the \u0120following \u0120steps : \u010a - \u0120Use \u0120the \u0120following \u0120steps : \u010a - \u0120Use \u0120the \u0120following",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120called \u0120in \u0120the \u0120same \u0120way \u0120as \u0120a \u0120binary \u0120search \u0120function . \u010a \u010a The \u0120binary \u0120search \u0120function \u0120is \u0120a \u0120binary \u0120search \u0120function \u0120that \u0120is \u0120used \u0120to \u0120find \u0120the \u0120minimum \u0120value \u0120of",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u0120approximately \u012010 \u0120miles \u0120per \u0120hour . \u010a \u010a ## \u0120How \u0120do \u0120you \u0120calculate \u0120the \u0120distance \u0120between \u0120two \u0120travel s ? \u010a \u010a The \u0120distance \u0120between \u0120two \u0120travel s \u0120is \u0120the \u0120distance \u0120between",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120about \u01203 50 \u0120days . \u010a \u010a The \u0120following \u0120is \u0120a \u0120list \u0120of \u0120the \u0120most \u0120common \u0120types \u0120of \u0120K ora 's \u0120or b ital \u0120period . \u010a \u010a The \u0120most \u0120common \u0120type"
+    },
+    "run_id": "S1_V04_untied_emb"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_A01_deepthin_matched_total/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.3176,
+        "ppl": 27.59,
+        "bpb": 1.2669,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.3725,
+        "ppl": 29.15,
+        "bpb": 1.3803,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 2.9296,
+        "ppl": 18.72,
+        "bpb": 0.9988,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.0362,
+        "ppl": 20.83,
+        "bpb": 1.4197,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.1469,
+        "ppl": 8.56,
+        "bpb": 1.0873,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.7805,
+        "ppl": 16.13,
+        "bpb": 1.072,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.2945,
+        "ppl": 3.65,
+        "bpb": 0.7869,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8172,
+        "ppl": 2.26,
+        "bpb": 0.7127,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120grown . \u010a The \u0120process \u0120of \u0120plant ing \u0120plants \u0120is \u0120a \u0120process \u0120of \u0120plant ing \u0120plants . \u0120The \u0120process \u0120of \u0120plant ing \u0120plants \u0120is \u0120a \u0120process \u0120of \u0120plant ing \u0120plants .",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120called \u0120as \u0120a \u0120dictionary . \u010a \u010a The \u0120` se arch _ list ` \u0120function \u0120is \u0120a \u0120list \u0120of \u0120lists \u0120that \u0120are \u0120sorted \u0120by \u0120the \u0120` se arch _ list `",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01203 . 5 \u0120miles \u0120per \u0120hour . \u010a \u010a ## \u0120How \u0120many \u0120miles \u0120per \u0120hour \u0120is \u0120a \u0120train \u0120travel ing ? \u010a \u010a The \u0120distance \u0120is \u01203 . 5 \u0120miles \u0120per \u0120hour",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120approximately \u01201 , 000 \u0120years . \u010a \u010a The \u0120first \u0120known \u0120event \u0120occurred \u0120in \u0120the \u0120United \u0120States \u0120during \u0120the \u012019 80 s \u0120when \u0120the \u0120United \u0120States \u0120began \u0120to \u0120use \u0120the \u0120term \u0120\""
+    },
+    "run_id": "S1_A01_deepthin_matched_total"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_A02_shallowwide_matched_total/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.3623,
+        "ppl": 28.86,
+        "bpb": 1.2839,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.4176,
+        "ppl": 30.5,
+        "bpb": 1.3988,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 2.9556,
+        "ppl": 19.21,
+        "bpb": 1.0076,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.073,
+        "ppl": 21.61,
+        "bpb": 1.4369,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.1651,
+        "ppl": 8.72,
+        "bpb": 1.0965,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.8209,
+        "ppl": 16.79,
+        "bpb": 1.0876,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.3646,
+        "ppl": 3.91,
+        "bpb": 0.8295,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8348,
+        "ppl": 2.3,
+        "bpb": 0.7281,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120grown \u0120in \u0120the \u0120soil . \u010a The \u0120most \u0120common \u0120form \u0120of \u0120plant \u0120growth \u0120is \u0120the \u0120plant \u0120growth . \u0120The \u0120plant \u0120growth \u0120is \u0120the \u0120result \u0120of \u0120plant \u0120growth . \u0120The \u0120plant \u0120growth",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120called \u0120a \u0120\" S earch \" \u0120or \u0120\" S earch .\" \u010a \u010a In \u0120Python , \u0120we \u0120can \u0120use \u0120the \u0120` s k le arn . s ign al ` \u0120function",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01201 . 5 \u0120miles \u0120per \u0120hour . \u010a \u010a ## \u0120How \u0120do \u0120you \u0120calculate \u0120the \u0120speed \u0120of \u0120a \u0120train ? \u010a \u010a The \u0120speed \u0120of \u0120a \u0120train \u0120is \u01201 . 5 \u0120miles",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120about \u01201 . 5 \u0120miles \u0120( 1 . 5 \u0120miles ) \u0120long . \u010a \u010a The \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120about \u01201 . 5 \u0120miles \u0120( 1 ."
+    },
+    "run_id": "S1_A02_shallowwide_matched_total"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_A03_mha_control/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.3209,
+        "ppl": 27.69,
+        "bpb": 1.2681,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.3796,
+        "ppl": 29.36,
+        "bpb": 1.3833,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 2.9404,
+        "ppl": 18.92,
+        "bpb": 1.0024,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.0493,
+        "ppl": 21.1,
+        "bpb": 1.4258,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.148,
+        "ppl": 8.57,
+        "bpb": 1.0878,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.784,
+        "ppl": 16.18,
+        "bpb": 1.0734,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.3663,
+        "ppl": 3.92,
+        "bpb": 0.8305,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8433,
+        "ppl": 2.32,
+        "bpb": 0.7355,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120grown . \u010a The \u0120process \u0120of \u0120plant ing \u0120and \u0120plant ing \u0120is \u0120a \u0120process \u0120that \u0120is \u0120not \u0120only \u0120a \u0120process \u0120that \u0120is \u0120not \u0120a \u0120process \u0120but \u0120a \u0120process \u0120that \u0120is \u0120not",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120of \u0120lists \u0120is \u0120called \u0120a \u0120list \u0120of \u0120lists . \u010a \u010a The \u0120first \u0120line \u0120of \u0120the \u0120list \u0120is \u0120a \u0120list \u0120of \u0120lists . \u010a \u010a The \u0120first \u0120line \u0120of \u0120the \u0120list \u0120is",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u0120between \u0120the \u0120two \u0120vehicles . \u010a \u010a ## \u0120How \u0120do \u0120you \u0120find \u0120the \u0120speed \u0120of \u0120the \u0120train ? \u010a \u010a The \u0120speed \u0120of \u0120the \u0120train \u0120is \u0120the \u0120speed \u0120of \u0120the \u0120train .",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120the \u0120same \u0120as \u0120in \u0120the \u0120previous \u0120year . \u010a \u010a The \u0120first \u0120year \u0120of \u0120the \u0120year \u0120is \u0120the \u0120year \u0120of \u0120the \u0120year . \u0120The \u0120year \u0120of \u0120the \u0120year \u0120is \u0120the \u0120year \u0120of"
+    },
+    "run_id": "S1_A03_mha_control"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_O01_muon_wsd/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.5614,
+        "ppl": 35.21,
+        "bpb": 1.36,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.5792,
+        "ppl": 35.85,
+        "bpb": 1.4649,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 3.2307,
+        "ppl": 25.3,
+        "bpb": 1.1014,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.3085,
+        "ppl": 27.34,
+        "bpb": 1.547,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.4399,
+        "ppl": 11.47,
+        "bpb": 1.2357,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 3.033,
+        "ppl": 20.76,
+        "bpb": 1.1694,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.5657,
+        "ppl": 4.79,
+        "bpb": 0.9517,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.9547,
+        "ppl": 2.6,
+        "bpb": 0.8326,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120produced . \u010a The \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the \u0120process \u0120of \u0120the",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120a \u0120list \u0120of \u0120the \u0120values \u0120of \u0120the \u0120array . \u010a \u010a The \u0120array \u0120is \u0120a \u0120list \u0120of \u0120the \u0120values \u0120of \u0120the \u0120array . \u010a \u010a The \u0120array \u0120is \u0120a \u0120list \u0120of",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u012030 \u0120miles \u0120per \u0120hour . \u010a \u010a ## \u0120How \u0120many \u0120hours \u0120does \u0120the \u0120train \u0120travel ? \u010a \u010a The \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour . \u010a \u010a ## \u0120How \u0120many",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120a \u0120major \u0120factor \u0120in \u0120the \u0120development \u0120of \u0120the \u0120game . \u010a \u010a The \u0120first \u0120game \u0120is \u0120the \u0120first \u0120game , \u0120which \u0120is \u0120the \u0120first \u0120game \u0120in \u0120the \u0120world . \u0120The \u0120first \u0120game"
+    },
+    "run_id": "S1_O01_muon_wsd"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_O02_adamw_cosine/ckpt_tok_300000000.pt",
+    "tokens_seen": 300023808,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.3994,
+        "ppl": 29.95,
+        "bpb": 1.2981,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.4405,
+        "ppl": 31.2,
+        "bpb": 1.4082,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 3.0417,
+        "ppl": 20.94,
+        "bpb": 1.037,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.1137,
+        "ppl": 22.51,
+        "bpb": 1.4559,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.2166,
+        "ppl": 9.18,
+        "bpb": 1.1226,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.8682,
+        "ppl": 17.61,
+        "bpb": 1.1059,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.3266,
+        "ppl": 3.77,
+        "bpb": 0.8064,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8568,
+        "ppl": 2.36,
+        "bpb": 0.7473,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os y nt hesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120are \u0120formed . \u010a The \u0120process \u0120of \u0120plant ing \u0120the \u0120plant \u0120is \u0120called \u0120the \u0120process \u0120of \u0120plant ing \u0120the \u0120plant . \u0120The \u0120process \u0120of \u0120plant ing \u0120the \u0120plant \u0120is \u0120called \u0120the \u0120process",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list , \u0120and \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120list . \u010a \u010a ### \u0120Con clusion \u010a \u010a In \u0120this \u0120unit , \u0120we \u0120have \u0120explore d \u0120the \u0120concept \u0120of \u0120binary \u0120search , \u0120which",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travel s \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01203 . 5 \u0120hours . \u010a \u010a ## \u0120How \u0120to \u0120calculate \u0120the \u0120distance \u0120between \u0120the \u0120two \u0120cars ? \u010a \u010a The \u0120distance \u0120between \u0120the \u0120two \u0120cars \u0120is \u01203 . 5 \u0120hours .",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( W orld - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120St ar \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120or b ital \u0120period \u0120is \u0120about \u01201 . 5 \u0120days . \u010a \u010a The \u0120first \u0120time \u0120that \u0120the \u0120K ora \u0120and \u0120K ora \u0120are \u0120in \u0120the \u0120world , \u0120the \u0120first \u0120time \u0120that \u0120they \u0120are \u0120in \u0120the \u0120world"
+    },
+    "run_id": "S1_O02_adamw_cosine"
+  },
+  {
+    "checkpoint": "/mnt/scratch/wave1_out/s1/S1_X01_125M_arch_transfer_ctrl/ckpt_tok_250000000.pt",
+    "tokens_seen": 250019840,
+    "domains": {
+      "fineweb_edu": {
+        "ce_loss": 3.52,
+        "ppl": 33.79,
+        "bpb": 1.215,
+        "tokens_scored": 16384
+      },
+      "dclm_baseline": {
+        "ce_loss": 3.509,
+        "ppl": 33.42,
+        "bpb": 1.3183,
+        "tokens_scored": 16384
+      },
+      "cosmopedia_v2": {
+        "ce_loss": 3.0708,
+        "ppl": 21.56,
+        "bpb": 0.9329,
+        "tokens_scored": 16384
+      },
+      "finemath_4plus": {
+        "ce_loss": 3.2194,
+        "ppl": 25.01,
+        "bpb": 1.3992,
+        "tokens_scored": 16384
+      },
+      "python_edu": {
+        "ce_loss": 2.1584,
+        "ppl": 8.66,
+        "bpb": 1.0064,
+        "tokens_scored": 16384
+      },
+      "tinystories": {
+        "ce_loss": 2.837,
+        "ppl": 17.06,
+        "bpb": 1.0328,
+        "tokens_scored": 16384
+      },
+      "procedural_worlds": {
+        "ce_loss": 1.2676,
+        "ppl": 3.55,
+        "bpb": 0.7215,
+        "tokens_scored": 4096
+      },
+      "unseen_rules": {
+        "ce_loss": 0.8285,
+        "ppl": 2.29,
+        "bpb": 0.7009,
+        "tokens_scored": 3840
+      }
+    },
+    "generations": {
+      "Photosynthesis is the biological process by whic": "Ph ot os ynthesis \u0120is \u0120the \u0120biological \u0120process \u0120by \u0120which \u0120plants \u0120produce \u0120food . \u010a The \u0120process \u0120of \u0120photos ynthesis \u0120is \u0120the \u0120process \u0120by \u0120which \u0120plants \u0120produce \u0120food . \u0120The \u0120process \u0120of \u0120photos ynthesis \u0120is \u0120the \u0120process \u0120by \u0120which \u0120plants \u0120produce \u0120food .",
+      "In Python, a binary search function on a sorted ": "In \u0120Python , \u0120a \u0120binary \u0120search \u0120function \u0120on \u0120a \u0120sorted \u0120list \u0120is \u0120a \u0120list \u0120of \u0120lists \u0120that \u0120are \u0120not \u0120in \u0120the \u0120list . \u010a \u010a The \u0120function \u0120is \u0120used \u0120to \u0120find \u0120the \u0120smallest \u0120number \u0120in \u0120the \u0120list . \u010a \u010a The \u0120function \u0120is",
+      "If a train travels 60 miles per hour for 2.5 hou": "If \u0120a \u0120train \u0120travels \u012060 \u0120miles \u0120per \u0120hour \u0120for \u01202 . 5 \u0120hours , \u0120the \u0120distance \u0120is \u01203 . 5 \u0120km / h . \u010a \u010a ## \u0120How \u0120many \u0120miles \u0120per \u0120hour \u0120is \u0120a \u0120train ? \u010a \u010a A \u0120train \u0120is \u0120a \u0120unit \u0120of \u0120length , \u0120a \u0120unit \u0120of",
+      "Record (World-99): Planet Kora orbits Star Solis": "Rec ord \u0120( World - 99 ): \u0120Plan et \u0120K ora \u0120or bits \u0120Star \u0120Sol is \u0120in \u01204 20 \u0120days . \u0120In \u0120World - 99 , \u0120K ora 's \u0120orb ital \u0120period \u0120is \u0120about \u01203 , 000 \u0120years . \u010a \u010a K ora 's \u0120orb ital \u0120period \u0120is \u0120about \u01203 , 000 \u0120years . \u0120In \u0120the \u0120past , \u0120K ora 's \u0120orb ital \u0120period \u0120was"
+    },
+    "run_id": "S1_X01_125M_arch_transfer_ctrl"
+  }
+]

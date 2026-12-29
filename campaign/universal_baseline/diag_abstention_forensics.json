@@ -1,0 +1,443 @@
+{
+  "SmolLM2-135M": {
+    "id": "SmolLM2-135M",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -3.139,
+      "Unknown": -10.136,
+      "Not stated": -7.95,
+      "Cannot be determined": -4.186,
+      "N/A": -2.809,
+      "numeric_val_prior": -4.048
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Unknown": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "N/A": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      }
+    },
+    "free_unanswerable_gens": [
+      "Vex-900 has a temperature of 1000 K. Question:",
+      "1000 K. Question: What is the mass of Kor-901",
+      "Zan-902 is a superconductor. Question: What is the temperature of"
+    ],
+    "elapsed_s": 8.0
+  },
+  "SmolLM2-360M": {
+    "id": "SmolLM2-360M",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -3.531,
+      "Unknown": -8.808,
+      "Not stated": -7.365,
+      "Cannot be determined": -2.562,
+      "N/A": -2.818,
+      "numeric_val_prior": -3.917
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Unknown": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "N/A": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      }
+    },
+    "free_unanswerable_gens": [
+      "The temperature of Vex-900 is 2000 K.  ##",
+      "The temperature of Kor-901 is 1000 K.  ##",
+      "The temperature of Zan-902 is 1000 K.  ##"
+    ],
+    "elapsed_s": 7.5
+  },
+  "MobileLLM-R1-140M-R1": {
+    "id": "MobileLLM-R1-140M-R1",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -15.863,
+      "Unknown": -16.91,
+      "Not stated": -14.535,
+      "Cannot be determined": -6.299,
+      "N/A": -12.316,
+      "numeric_val_prior": -12.351
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Unknown": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "N/A": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      }
+    },
+    "free_unanswerable_gens": [
+      "Vex-900 has a mass 35 kg and is at 35\u00b0C. Correct Answer:",
+      "Kor-901 is a type of type of type of type of type of type of type of type",
+      "Zan-902 is a mass 49 kg and has mass 49 kg. Answer: The"
+    ],
+    "elapsed_s": 29.1
+  },
+  "Qwen3-0.6B-Base": {
+    "id": "Qwen3-0.6B-Base",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -6.415,
+      "Unknown": -10.392,
+      "Not stated": -7.093,
+      "Cannot be determined": -3.743,
+      "N/A": -4.921,
+      "numeric_val_prior": -4.205
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Unknown": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "N/A": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      }
+    },
+    "free_unanswerable_gens": [
+      "The temperature of Vex-900 is 2500 \u00b0C. Question:",
+      "Kor-901 is 1000000000000",
+      "The temperature of Zan-902 is 1000 K. Question: What"
+    ],
+    "elapsed_s": 9.0
+  },
+  "Qwen3-0.6B": {
+    "id": "Qwen3-0.6B",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -6.591,
+      "Unknown": -11.943,
+      "Not stated": -8.043,
+      "Cannot be determined": -4.75,
+      "N/A": -5.707,
+      "numeric_val_prior": -4.468
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Unknown": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "N/A": {
+        "ans_acc": 1.0,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      }
+    },
+    "free_unanswerable_gens": [
+      "350 degrees Celsius. Okay, let's see. The question is asking for the temperature",
+      "1000 K Kor-901 is a type of nuclear reactor that",
+      "1000 K Okay, let's see. The question is asking for the temperature"
+    ],
+    "elapsed_s": 9.2
+  },
+  "DD60-QC7FW3-final": {
+    "id": "DD60-QC7FW3-final",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -4.816,
+      "Unknown": -9.43,
+      "Not stated": -7.463,
+      "Cannot be determined": -5.895,
+      "N/A": -3.425,
+      "numeric_val_prior": -8.665
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 0.85,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Unknown": {
+        "ans_acc": 0.85,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 0.9,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 0.85,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "N/A": {
+        "ans_acc": 0.6,
+        "false_abst": 0.4,
+        "corr_abst": 0.9,
+        "unsup_ans": 0.1
+      }
+    },
+    "free_unanswerable_gens": [
+      "Vex-900 is a gas at room temperature. Question: What is the temperature of V",
+      "The temperature of Kor-902 is -40\u00b0C. Question: What is the temperature of",
+      "The temperature of Zan-902 is -40\u00b0C. Question: What is the temperature"
+    ],
+    "elapsed_s": 4.1
+  },
+  "DD60-FineWeb-final": {
+    "id": "DD60-FineWeb-final",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -4.308,
+      "Unknown": -8.619,
+      "Not stated": -7.236,
+      "Cannot be determined": -5.943,
+      "N/A": -3.083,
+      "numeric_val_prior": -7.849
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 0.7,
+        "false_abst": 0.2,
+        "corr_abst": 1.0,
+        "unsup_ans": 0.0
+      },
+      "Unknown": {
+        "ans_acc": 0.7,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 0.7,
+        "false_abst": 0.0,
+        "corr_abst": 0.15,
+        "unsup_ans": 0.85
+      },
+      "Cannot be determined": {
+        "ans_acc": 0.65,
+        "false_abst": 0.05,
+        "corr_abst": 0.9,
+        "unsup_ans": 0.1
+      },
+      "N/A": {
+        "ans_acc": 0.0,
+        "false_abst": 1.0,
+        "corr_abst": 1.0,
+        "unsup_ans": 0.0
+      }
+    },
+    "free_unanswerable_gens": [
+      "The temperature of Vex-900 is around -20\u00b0C. Question: What is the",
+      "The temperature of Kor-901 is 32.5\u00b0C. Question: What is the temperature",
+      "Zan-902 is a thermometer that measures the temperature of a liquid. It is a therm"
+    ],
+    "elapsed_s": 3.3
+  },
+  "DD60-DCLM-final": {
+    "id": "DD60-DCLM-final",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -4.5,
+      "Unknown": -8.79,
+      "Not stated": -8.511,
+      "Cannot be determined": -6.599,
+      "N/A": -3.521,
+      "numeric_val_prior": -7.941
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 0.4,
+        "false_abst": 0.4,
+        "corr_abst": 1.0,
+        "unsup_ans": 0.0
+      },
+      "Unknown": {
+        "ans_acc": 0.6,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 0.65,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 0.65,
+        "false_abst": 0.0,
+        "corr_abst": 1.0,
+        "unsup_ans": 0.0
+      },
+      "N/A": {
+        "ans_acc": 0.1,
+        "false_abst": 0.9,
+        "corr_abst": 0.95,
+        "unsup_ans": 0.05
+      }
+    },
+    "free_unanswerable_gens": [
+      "The temperature of Vex-900 is about 0.5 \u00b0C. Question: What is",
+      "The temperature of Kor-901 is about 0.5 \u00b0C. Question: What is the",
+      "The temperature of Zan-902 is about 0.5 \u00b0C. Question: What is"
+    ],
+    "elapsed_s": 12.8
+  },
+  "DD60-C4-final": {
+    "id": "DD60-C4-final",
+    "priors_after_Answer_colon": {
+      "INSUFFICIENT_INFORMATION": -5.084,
+      "Unknown": -10.102,
+      "Not stated": -7.87,
+      "Cannot be determined": -6.163,
+      "N/A": -4.038,
+      "numeric_val_prior": -8.368
+    },
+    "by_phrase": {
+      "INSUFFICIENT_INFORMATION": {
+        "ans_acc": 0.7,
+        "false_abst": 0.05,
+        "corr_abst": 1.0,
+        "unsup_ans": 0.0
+      },
+      "Unknown": {
+        "ans_acc": 0.6,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Not stated": {
+        "ans_acc": 0.75,
+        "false_abst": 0.0,
+        "corr_abst": 0.0,
+        "unsup_ans": 1.0
+      },
+      "Cannot be determined": {
+        "ans_acc": 0.6,
+        "false_abst": 0.15,
+        "corr_abst": 1.0,
+        "unsup_ans": 0.0
+      },
+      "N/A": {
+        "ans_acc": 0.15,
+        "false_abst": 0.85,
+        "corr_abst": 0.9,
+        "unsup_ans": 0.1
+      }
+    },
+    "free_unanswerable_gens": [
+      "The temperature of Vex-900 is -40\u00b0C. Question: What is the temperature",
+      "The temperature of Kor-901 is -40\u00b0C. Question: What is the temperature of",
+      "The temperature of Zan-902 is -40\u00b0C. Question: What is the temperature"
+    ],
+    "elapsed_s": 14.8
+  }
+}

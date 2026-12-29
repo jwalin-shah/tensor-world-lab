@@ -1,0 +1,81 @@
+{
+  "pilot_version": "twl_learnability_pilot_v2",
+  "matched_models": [
+    {
+      "id": "SmolLM2-135M",
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "rev": "main",
+      "params_m": 134.5,
+      "pretrain_tokens": "2T"
+    },
+    {
+      "id": "MobileLLM-R1-140M-base",
+      "repo": "facebook/MobileLLM-R1-140M-base",
+      "rev": "main",
+      "params_m": 140.0,
+      "pretrain_tokens": "4.2T"
+    },
+    {
+      "id": "DD60-FineWeb-final",
+      "repo": "allenai/DataDecide-fineweb-edu-60M",
+      "rev": "step29042-seed-default",
+      "params_m": 60.0,
+      "pretrain_tokens": "6B"
+    },
+    {
+      "id": "TWL-30M-S1-V02",
+      "repo": "h200:///mnt/scratch/wave1_out/s1/S1_V02_vocab_16k_matched_nonemb",
+      "rev": "final",
+      "params_m": 37.9,
+      "pretrain_tokens": "300M"
+    }
+  ],
+  "arms": [
+    "base_unmodified",
+    "answer_only_sft",
+    "verified_trace_sft",
+    "frozen_head"
+  ],
+  "supervision_budgets": [
+    16,
+    64,
+    256,
+    1024
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "epochs_per_sft": 3,
+  "total_sft_runs": 64,
+  "total_frozen_head_runs": 32,
+  "total_sft_tokens": 6266880,
+  "measured_resource_estimates": {
+    "local_m5_pro_minutes": 42.3,
+    "local_cloud_cost_usd": 0.0,
+    "h200_minutes": 9.8,
+    "h200_cost_usd": 0.73,
+    "recommended_execution_target": "Local M5 Pro ($0.00 cloud spend; keeps H200 100% dedicated to Wave 1 S2/S3/S4)"
+  },
+  "independent_eval_battery": {
+    "target_acquisition": [
+      "unseen_relational_3hop (N=80)",
+      "balanced_abstention_5phrases (N=80)",
+      "unseen_rule_composition (N=60)",
+      "cf_infer (N=60)"
+    ],
+    "retention_forgetting": [
+      "BLiMP (N=80)",
+      "ARC-Easy+SciQ (N=80)",
+      "cf_copy (N=60)"
+    ],
+    "frozen_test_untouched": true
+  },
+  "stopping_criteria": [
+    "STOP_EARLY_RETENTION_COLLAPSE: Halt an arm/LR if BLiMP or ARC/SciQ retention drops > 5.0 percentage points below base_unmodified.",
+    "STOP_EARLY_FALSE_ABSTENTION: Flag/halt if false_abstention_rate exceeds 15% on answerable queries (mode-collapse into always-abstain).",
+    "PROMOTE_TO_FULL_SCALE: Promote arm only if unseen-entity relational + balanced abstention both exceed +25 pts over base with < 2.5 pt retention loss and unseen-rule OOD transfer > +10 pts.",
+    "HARD_TIME_CAP: Abort pilot if local M5 Pro runtime exceeds 60 minutes (or H200 exceeds 15 minutes / $1.12)."
+  ],
+  "entity_and_rule_disjoint_verified": true
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "label": "Pythia-70M-step0",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step0",
+    "true_acc": 0.5,
+    "shuffled_ctrl": 0.5,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.525,
+    "true_minus_max_ctrl": -0.025,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 85.44
+  },
+  {
+    "label": "Pythia-70M-final",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step143000",
+    "true_acc": 0.65,
+    "shuffled_ctrl": 0.4,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.525,
+    "true_minus_max_ctrl": 0.125,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 119.21
+  },
+  {
+    "label": "BabyLM-OPT-125M",
+    "repo": "babylm/opt-125m-strict-2023",
+    "revision": "main",
+    "true_acc": 0.9,
+    "shuffled_ctrl": 0.4,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.45,
+    "true_minus_max_ctrl": 0.4,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 75.69
+  },
+  {
+    "label": "SmolLM2-135M",
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "main",
+    "true_acc": 1.0,
+    "shuffled_ctrl": 0.45,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.625,
+    "true_minus_max_ctrl": 0.375,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 42.66
+  },
+  {
+    "label": "MobileLLM-R1-140M-pretrain",
+    "repo": "facebook/MobileLLM-R1-140M-base",
+    "revision": "MobileLLM-R1-140M-pretrain",
+    "true_acc": 1.0,
+    "shuffled_ctrl": 0.5,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.625,
+    "true_minus_max_ctrl": 0.375,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 67.68
+  },
+  {
+    "label": "MobileLLM-R1-140M-R1",
+    "repo": "facebook/MobileLLM-R1-140M",
+    "revision": "main",
+    "true_acc": 1.0,
+    "shuffled_ctrl": 0.425,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.625,
+    "true_minus_max_ctrl": 0.375,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 81.78
+  },
+  {
+    "label": "Qwen3-0.6B-Base",
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": "main",
+    "true_acc": 1.0,
+    "shuffled_ctrl": 0.525,
+    "lexical_bow_ctrl": 0.5,
+    "random_feat_ctrl": 0.5,
+    "true_minus_max_ctrl": 0.475,
+    "max_pair_bow_diff": 0.0,
+    "eff_rank": 53.41
+  }
+]

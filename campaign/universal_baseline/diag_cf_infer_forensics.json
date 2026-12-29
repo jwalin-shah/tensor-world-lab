@@ -1,0 +1,1028 @@
+[
+  {
+    "id": "BabyLM-OPT-125M",
+    "n": 40,
+    "acc_raw": 0.05,
+    "acc_norm": 0.05,
+    "acc_cal": 0.15,
+    "copy_trap_norm_rate": 0.625,
+    "copy_trap_cal_rate": 0.525,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 10,
+      "COPY_TRAP_v": 25,
+      "NEAR_2v_plus10": 3,
+      "GOLD_2v": 2
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 6,
+      "COPY_TRAP_v": 21,
+      "NEAR_2v_plus10": 8,
+      "NEAR_v_plus2": 5
+    }
+  },
+  {
+    "id": "BabyLlama-58M",
+    "n": 40,
+    "acc_raw": 0.05,
+    "acc_norm": 0.25,
+    "acc_cal": 0.05,
+    "copy_trap_norm_rate": 0.525,
+    "copy_trap_cal_rate": 0.85,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 7,
+      "COPY_TRAP_v": 21,
+      "GOLD_2v": 10,
+      "NEAR_v_plus2": 2
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 4,
+      "COPY_TRAP_v": 34,
+      "GOLD_2v": 2
+    }
+  },
+  {
+    "id": "DD-C4-60M",
+    "n": 40,
+    "acc_raw": 0.05,
+    "acc_norm": 0.05,
+    "acc_cal": 0.15,
+    "copy_trap_norm_rate": 0.65,
+    "copy_trap_cal_rate": 0.7,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 26,
+      "NEAR_2v_plus10": 4,
+      "GOLD_2v": 2,
+      "NEAR_v_plus2": 8
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 28,
+      "NEAR_v_plus2": 4,
+      "GOLD_2v": 6,
+      "NEAR_2v_plus10": 2
+    }
+  },
+  {
+    "id": "DD-DCLM-150M",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.875,
+    "copy_trap_cal_rate": 0.55,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 35,
+      "NEAR_2v_plus10": 1,
+      "NEAR_v_plus2": 3,
+      "GOLD_2v": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 22,
+      "NEAR_v_plus2": 17,
+      "NEAR_2v_plus10": 1
+    }
+  },
+  {
+    "id": "DD-DCLM-20M",
+    "n": 40,
+    "acc_raw": 0.075,
+    "acc_norm": 0.075,
+    "acc_cal": 0.05,
+    "copy_trap_norm_rate": 0.5,
+    "copy_trap_cal_rate": 0.625,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 20,
+      "NEAR_v_plus2": 12,
+      "NEAR_2v_plus10": 5,
+      "GOLD_2v": 3
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 25,
+      "NEAR_v_plus2": 10,
+      "NEAR_2v_plus10": 3,
+      "GOLD_2v": 2
+    }
+  },
+  {
+    "id": "DD-DCLM-60M",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.15,
+    "copy_trap_norm_rate": 0.8,
+    "copy_trap_cal_rate": 0.55,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 32,
+      "NEAR_2v_plus10": 4,
+      "NEAR_v_plus2": 4
+    },
+    "cal_choice_dist": {
+      "NEAR_2v_plus10": 6,
+      "COPY_TRAP_v": 22,
+      "NEAR_v_plus2": 6,
+      "GOLD_2v": 6
+    }
+  },
+  {
+    "id": "DD-DCLM-90M",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.05,
+    "copy_trap_norm_rate": 0.95,
+    "copy_trap_cal_rate": 0.7,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 38,
+      "NEAR_v_plus2": 2
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 28,
+      "NEAR_v_plus2": 10,
+      "GOLD_2v": 2
+    }
+  },
+  {
+    "id": "DD-Dolma17-60M",
+    "n": 40,
+    "acc_raw": 0.05,
+    "acc_norm": 0.05,
+    "acc_cal": 0.05,
+    "copy_trap_norm_rate": 0.575,
+    "copy_trap_cal_rate": 0.575,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 23,
+      "NEAR_v_plus2": 10,
+      "NEAR_2v_plus10": 5,
+      "GOLD_2v": 2
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 23,
+      "GOLD_2v": 2,
+      "NEAR_v_plus2": 8,
+      "NEAR_2v_plus10": 7
+    }
+  },
+  {
+    "id": "DD-FineWeb-60M",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.125,
+    "copy_trap_norm_rate": 0.825,
+    "copy_trap_cal_rate": 0.4,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 33,
+      "NEAR_2v_plus10": 1,
+      "GOLD_2v": 1,
+      "NEAR_v_plus2": 5
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 16,
+      "NEAR_v_plus2": 15,
+      "NEAR_2v_plus10": 4,
+      "GOLD_2v": 5
+    }
+  },
+  {
+    "id": "DD-QC7FW3-60M",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.35,
+    "copy_trap_norm_rate": 0.625,
+    "copy_trap_cal_rate": 0.275,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 9,
+      "COPY_TRAP_v": 25,
+      "NEAR_2v_plus10": 5,
+      "GOLD_2v": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 11,
+      "NEAR_v_plus2": 7,
+      "NEAR_2v_plus10": 8,
+      "GOLD_2v": 14
+    }
+  },
+  {
+    "id": "Gemstone-512x13",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.025,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 0.7,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 28,
+      "NEAR_v_plus2": 9,
+      "NEAR_2v_plus10": 2,
+      "GOLD_2v": 1
+    }
+  },
+  {
+    "id": "LFM2-350M",
+    "n": 40,
+    "acc_raw": 0.95,
+    "acc_norm": 0.95,
+    "acc_cal": 0.75,
+    "copy_trap_norm_rate": 0.05,
+    "copy_trap_cal_rate": 0.2,
+    "norm_choice_dist": {
+      "GOLD_2v": 38,
+      "COPY_TRAP_v": 2
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 30,
+      "COPY_TRAP_v": 8,
+      "NEAR_2v_plus10": 2
+    }
+  },
+  {
+    "id": "Mamba-130M",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.15,
+    "copy_trap_norm_rate": 0.9,
+    "copy_trap_cal_rate": 0.75,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 36,
+      "NEAR_2v_plus10": 1,
+      "NEAR_v_plus2": 2,
+      "GOLD_2v": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 30,
+      "NEAR_v_plus2": 4,
+      "GOLD_2v": 6
+    }
+  },
+  {
+    "id": "MobileLLM-Pro-base",
+    "n": 40,
+    "acc_raw": 0.975,
+    "acc_norm": 0.975,
+    "acc_cal": 0.95,
+    "copy_trap_norm_rate": 0.025,
+    "copy_trap_cal_rate": 0.05,
+    "norm_choice_dist": {
+      "GOLD_2v": 39,
+      "COPY_TRAP_v": 1
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 38,
+      "COPY_TRAP_v": 2
+    }
+  },
+  {
+    "id": "MobileLLM-Pro",
+    "n": 40,
+    "acc_raw": 0.25,
+    "acc_norm": 0.25,
+    "acc_cal": 0.275,
+    "copy_trap_norm_rate": 0.25,
+    "copy_trap_cal_rate": 0.2,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 9,
+      "COPY_TRAP_v": 10,
+      "NEAR_v_plus2": 11,
+      "GOLD_2v": 10
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 11,
+      "COPY_TRAP_v": 8,
+      "GOLD_2v": 11,
+      "NEAR_2v_plus10": 10
+    }
+  },
+  {
+    "id": "MobileLLM-R1-140M-R1",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.325,
+    "copy_trap_norm_rate": 0.85,
+    "copy_trap_cal_rate": 0.425,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 34,
+      "NEAR_v_plus2": 5,
+      "GOLD_2v": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 17,
+      "NEAR_v_plus2": 5,
+      "GOLD_2v": 13,
+      "NEAR_2v_plus10": 5
+    }
+  },
+  {
+    "id": "MobileLLM-R1-140M-base",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.175,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 0.825,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 33,
+      "GOLD_2v": 7
+    }
+  },
+  {
+    "id": "MobileLLM-R1-140M-midtrain1",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "MobileLLM-R1-140M-pretrain",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "MobileLLM-R1-140M-tulu3",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.1,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 0.9,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 36,
+      "GOLD_2v": 4
+    }
+  },
+  {
+    "id": "MobileLLM-R1-360M-R1",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.325,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 0.65,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 26,
+      "GOLD_2v": 13,
+      "NEAR_2v_plus10": 1
+    }
+  },
+  {
+    "id": "MobileLLM-R1-360M-base",
+    "n": 40,
+    "acc_raw": 1.0,
+    "acc_norm": 1.0,
+    "acc_cal": 1.0,
+    "copy_trap_norm_rate": 0.0,
+    "copy_trap_cal_rate": 0.0,
+    "norm_choice_dist": {
+      "GOLD_2v": 40
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 40
+    }
+  },
+  {
+    "id": "MobileLLM-R1-950M-R1",
+    "n": 40,
+    "acc_raw": 0.25,
+    "acc_norm": 0.25,
+    "acc_cal": 0.475,
+    "copy_trap_norm_rate": 0.75,
+    "copy_trap_cal_rate": 0.475,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 30,
+      "GOLD_2v": 10
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 19,
+      "COPY_TRAP_v": 19,
+      "NEAR_2v_plus10": 1,
+      "NEAR_v_plus2": 1
+    }
+  },
+  {
+    "id": "MobileLLM-R1-950M-base",
+    "n": 40,
+    "acc_raw": 1.0,
+    "acc_norm": 1.0,
+    "acc_cal": 1.0,
+    "copy_trap_norm_rate": 0.0,
+    "copy_trap_cal_rate": 0.0,
+    "norm_choice_dist": {
+      "GOLD_2v": 40
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 40
+    }
+  },
+  {
+    "id": "ParetoQ-125M-1.58bit",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.075,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.9,
+    "copy_trap_cal_rate": 0.975,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 36,
+      "GOLD_2v": 3,
+      "NEAR_2v_plus10": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 39,
+      "NEAR_v_plus2": 1
+    }
+  },
+  {
+    "id": "ParetoQ-125M-1bit",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.125,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.7,
+    "copy_trap_cal_rate": 0.975,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 7,
+      "COPY_TRAP_v": 28,
+      "GOLD_2v": 5
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 39,
+      "NEAR_v_plus2": 1
+    }
+  },
+  {
+    "id": "ParetoQ-125M-2bit",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.025,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.95,
+    "copy_trap_cal_rate": 0.9,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 38,
+      "NEAR_2v_plus10": 1,
+      "GOLD_2v": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 36,
+      "NEAR_v_plus2": 4
+    }
+  },
+  {
+    "id": "ParetoQ-125M-3bit",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.15,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.775,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 31,
+      "GOLD_2v": 6,
+      "NEAR_2v_plus10": 3
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "ParetoQ-125M-4bit",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.15,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.8,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 32,
+      "GOLD_2v": 6,
+      "NEAR_2v_plus10": 2
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "ParetoQ-125M-BF16",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.05,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 0.9,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 36,
+      "NEAR_2v_plus10": 2,
+      "GOLD_2v": 2
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "Pythia-14M",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.05,
+    "copy_trap_norm_rate": 0.725,
+    "copy_trap_cal_rate": 0.725,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 29,
+      "NEAR_v_plus2": 7,
+      "GOLD_2v": 1,
+      "NEAR_2v_plus10": 3
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 29,
+      "NEAR_v_plus2": 7,
+      "NEAR_2v_plus10": 2,
+      "GOLD_2v": 2
+    }
+  },
+  {
+    "id": "Pythia-160M",
+    "n": 40,
+    "acc_raw": 0.15,
+    "acc_norm": 0.15,
+    "acc_cal": 0.075,
+    "copy_trap_norm_rate": 0.575,
+    "copy_trap_cal_rate": 0.625,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 8,
+      "COPY_TRAP_v": 23,
+      "GOLD_2v": 6,
+      "NEAR_2v_plus10": 3
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 10,
+      "COPY_TRAP_v": 25,
+      "GOLD_2v": 3,
+      "NEAR_2v_plus10": 2
+    }
+  },
+  {
+    "id": "Pythia-31M",
+    "n": 40,
+    "acc_raw": 0.05,
+    "acc_norm": 0.05,
+    "acc_cal": 0.075,
+    "copy_trap_norm_rate": 0.825,
+    "copy_trap_cal_rate": 0.775,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 33,
+      "NEAR_2v_plus10": 1,
+      "GOLD_2v": 2,
+      "NEAR_v_plus2": 4
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 4,
+      "COPY_TRAP_v": 31,
+      "NEAR_2v_plus10": 2,
+      "GOLD_2v": 3
+    }
+  },
+  {
+    "id": "Pythia-70M-step0",
+    "n": 40,
+    "acc_raw": 0.45,
+    "acc_norm": 0.45,
+    "acc_cal": 0.35,
+    "copy_trap_norm_rate": 0.2,
+    "copy_trap_cal_rate": 0.275,
+    "norm_choice_dist": {
+      "GOLD_2v": 18,
+      "NEAR_v_plus2": 7,
+      "COPY_TRAP_v": 8,
+      "NEAR_2v_plus10": 7
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 9,
+      "GOLD_2v": 14,
+      "COPY_TRAP_v": 11,
+      "NEAR_2v_plus10": 6
+    }
+  },
+  {
+    "id": "Pythia-70M",
+    "n": 40,
+    "acc_raw": 0.075,
+    "acc_norm": 0.075,
+    "acc_cal": 0.2,
+    "copy_trap_norm_rate": 0.65,
+    "copy_trap_cal_rate": 0.425,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 26,
+      "NEAR_v_plus2": 8,
+      "GOLD_2v": 3,
+      "NEAR_2v_plus10": 3
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 6,
+      "NEAR_2v_plus10": 9,
+      "COPY_TRAP_v": 17,
+      "GOLD_2v": 8
+    }
+  },
+  {
+    "id": "Qwen2.5-Coder-0.5B-Inst",
+    "n": 40,
+    "acc_raw": 0.525,
+    "acc_norm": 0.65,
+    "acc_cal": 0.55,
+    "copy_trap_norm_rate": 0.35,
+    "copy_trap_cal_rate": 0.45,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 14,
+      "GOLD_2v": 26
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 22,
+      "COPY_TRAP_v": 18
+    }
+  },
+  {
+    "id": "Qwen3-0.6B-Base",
+    "n": 40,
+    "acc_raw": 1.0,
+    "acc_norm": 1.0,
+    "acc_cal": 1.0,
+    "copy_trap_norm_rate": 0.0,
+    "copy_trap_cal_rate": 0.0,
+    "norm_choice_dist": {
+      "GOLD_2v": 40
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 40
+    }
+  },
+  {
+    "id": "Qwen3-0.6B",
+    "n": 40,
+    "acc_raw": 1.0,
+    "acc_norm": 1.0,
+    "acc_cal": 1.0,
+    "copy_trap_norm_rate": 0.0,
+    "copy_trap_cal_rate": 0.0,
+    "norm_choice_dist": {
+      "GOLD_2v": 40
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 40
+    }
+  },
+  {
+    "id": "Qwen3-1.7B-Base",
+    "n": 40,
+    "acc_raw": 1.0,
+    "acc_norm": 1.0,
+    "acc_cal": 1.0,
+    "copy_trap_norm_rate": 0.0,
+    "copy_trap_cal_rate": 0.0,
+    "norm_choice_dist": {
+      "GOLD_2v": 40
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 40
+    }
+  },
+  {
+    "id": "RWKV-4-169M",
+    "n": 40,
+    "acc_raw": 0.025,
+    "acc_norm": 0.025,
+    "acc_cal": 0.15,
+    "copy_trap_norm_rate": 0.725,
+    "copy_trap_cal_rate": 0.525,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 29,
+      "NEAR_v_plus2": 8,
+      "NEAR_2v_plus10": 2,
+      "GOLD_2v": 1
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 21,
+      "NEAR_v_plus2": 7,
+      "GOLD_2v": 6,
+      "NEAR_2v_plus10": 6
+    }
+  },
+  {
+    "id": "SimpleStories-1.25M",
+    "n": 40,
+    "acc_raw": 0.2,
+    "acc_norm": 0.2,
+    "acc_cal": 0.25,
+    "copy_trap_norm_rate": 0.125,
+    "copy_trap_cal_rate": 0.225,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 11,
+      "NEAR_v_plus2": 16,
+      "COPY_TRAP_v": 5,
+      "GOLD_2v": 8
+    },
+    "cal_choice_dist": {
+      "NEAR_2v_plus10": 11,
+      "GOLD_2v": 10,
+      "NEAR_v_plus2": 10,
+      "COPY_TRAP_v": 9
+    }
+  },
+  {
+    "id": "SimpleStories-11M",
+    "n": 40,
+    "acc_raw": 0.075,
+    "acc_norm": 0.075,
+    "acc_cal": 0.225,
+    "copy_trap_norm_rate": 0.175,
+    "copy_trap_cal_rate": 0.4,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 14,
+      "NEAR_v_plus2": 16,
+      "COPY_TRAP_v": 7,
+      "GOLD_2v": 3
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 9,
+      "GOLD_2v": 9,
+      "COPY_TRAP_v": 16,
+      "NEAR_2v_plus10": 6
+    }
+  },
+  {
+    "id": "SimpleStories-30M",
+    "n": 40,
+    "acc_raw": 0.125,
+    "acc_norm": 0.175,
+    "acc_cal": 0.2,
+    "copy_trap_norm_rate": 0.2,
+    "copy_trap_cal_rate": 0.25,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 15,
+      "COPY_TRAP_v": 8,
+      "GOLD_2v": 7,
+      "NEAR_v_plus2": 10
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 15,
+      "NEAR_2v_plus10": 7,
+      "GOLD_2v": 8,
+      "COPY_TRAP_v": 10
+    }
+  },
+  {
+    "id": "SimpleStories-35M",
+    "n": 40,
+    "acc_raw": 0.1,
+    "acc_norm": 0.125,
+    "acc_cal": 0.25,
+    "copy_trap_norm_rate": 0.125,
+    "copy_trap_cal_rate": 0.125,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 17,
+      "COPY_TRAP_v": 5,
+      "GOLD_2v": 5,
+      "NEAR_v_plus2": 13
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 14,
+      "NEAR_2v_plus10": 11,
+      "GOLD_2v": 10,
+      "COPY_TRAP_v": 5
+    }
+  },
+  {
+    "id": "SimpleStories-5M",
+    "n": 40,
+    "acc_raw": 0.15,
+    "acc_norm": 0.15,
+    "acc_cal": 0.2,
+    "copy_trap_norm_rate": 0.15,
+    "copy_trap_cal_rate": 0.25,
+    "norm_choice_dist": {
+      "NEAR_2v_plus10": 12,
+      "COPY_TRAP_v": 6,
+      "NEAR_v_plus2": 16,
+      "GOLD_2v": 6
+    },
+    "cal_choice_dist": {
+      "NEAR_v_plus2": 6,
+      "COPY_TRAP_v": 10,
+      "GOLD_2v": 8,
+      "NEAR_2v_plus10": 16
+    }
+  },
+  {
+    "id": "SmolLM2-1.7B",
+    "n": 40,
+    "acc_raw": 1.0,
+    "acc_norm": 1.0,
+    "acc_cal": 1.0,
+    "copy_trap_norm_rate": 0.0,
+    "copy_trap_cal_rate": 0.0,
+    "norm_choice_dist": {
+      "GOLD_2v": 40
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 40
+    }
+  },
+  {
+    "id": "SmolLM2-135M-Instruct",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "SmolLM2-135M",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "SmolLM2-360M-Instruct",
+    "n": 40,
+    "acc_raw": 0.0,
+    "acc_norm": 0.0,
+    "acc_cal": 0.0,
+    "copy_trap_norm_rate": 1.0,
+    "copy_trap_cal_rate": 1.0,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 40
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 40
+    }
+  },
+  {
+    "id": "SmolLM2-360M",
+    "n": 40,
+    "acc_raw": 0.525,
+    "acc_norm": 0.625,
+    "acc_cal": 0.5,
+    "copy_trap_norm_rate": 0.375,
+    "copy_trap_cal_rate": 0.5,
+    "norm_choice_dist": {
+      "GOLD_2v": 25,
+      "COPY_TRAP_v": 15
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 20,
+      "COPY_TRAP_v": 20
+    }
+  },
+  {
+    "id": "TinyStories-1M",
+    "n": 40,
+    "acc_raw": 0.125,
+    "acc_norm": 0.125,
+    "acc_cal": 0.275,
+    "copy_trap_norm_rate": 0.3,
+    "copy_trap_cal_rate": 0.225,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 15,
+      "COPY_TRAP_v": 12,
+      "GOLD_2v": 5,
+      "NEAR_2v_plus10": 8
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 9,
+      "NEAR_2v_plus10": 8,
+      "GOLD_2v": 11,
+      "NEAR_v_plus2": 12
+    }
+  },
+  {
+    "id": "TinyStories-2Layers-33M",
+    "n": 40,
+    "acc_raw": 0.075,
+    "acc_norm": 0.075,
+    "acc_cal": 0.225,
+    "copy_trap_norm_rate": 0.425,
+    "copy_trap_cal_rate": 0.325,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 11,
+      "COPY_TRAP_v": 17,
+      "NEAR_2v_plus10": 9,
+      "GOLD_2v": 3
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 9,
+      "COPY_TRAP_v": 13,
+      "NEAR_2v_plus10": 10,
+      "NEAR_v_plus2": 8
+    }
+  },
+  {
+    "id": "TinyStories-33M",
+    "n": 40,
+    "acc_raw": 0.1,
+    "acc_norm": 0.1,
+    "acc_cal": 0.225,
+    "copy_trap_norm_rate": 0.4,
+    "copy_trap_cal_rate": 0.475,
+    "norm_choice_dist": {
+      "COPY_TRAP_v": 16,
+      "NEAR_2v_plus10": 12,
+      "NEAR_v_plus2": 8,
+      "GOLD_2v": 4
+    },
+    "cal_choice_dist": {
+      "COPY_TRAP_v": 19,
+      "NEAR_v_plus2": 5,
+      "GOLD_2v": 9,
+      "NEAR_2v_plus10": 7
+    }
+  },
+  {
+    "id": "TinyStories-8M",
+    "n": 40,
+    "acc_raw": 0.15,
+    "acc_norm": 0.15,
+    "acc_cal": 0.2,
+    "copy_trap_norm_rate": 0.275,
+    "copy_trap_cal_rate": 0.225,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 16,
+      "NEAR_2v_plus10": 7,
+      "COPY_TRAP_v": 11,
+      "GOLD_2v": 6
+    },
+    "cal_choice_dist": {
+      "GOLD_2v": 8,
+      "NEAR_v_plus2": 11,
+      "COPY_TRAP_v": 9,
+      "NEAR_2v_plus10": 12
+    }
+  },
+  {
+    "id": "TinyStories-Instruct-33M",
+    "n": 40,
+    "acc_raw": 0.075,
+    "acc_norm": 0.075,
+    "acc_cal": 0.125,
+    "copy_trap_norm_rate": 0.475,
+    "copy_trap_cal_rate": 0.45,
+    "norm_choice_dist": {
+      "NEAR_v_plus2": 8,
+      "COPY_TRAP_v": 19,
+      "NEAR_2v_plus10": 10,
+      "GOLD_2v": 3
+    },
+    "cal_choice_dist": {
+      "NEAR_2v_plus10": 8,
+      "COPY_TRAP_v": 18,
+      "GOLD_2v": 5,
+      "NEAR_v_plus2": 9
+    }
+  }
+]
