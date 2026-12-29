@@ -140,12 +140,12 @@
           "unique_tokens_per_run": 500000000,
           "epochs": 1.0,
           "mixtures": [
-            {"id": "M_edu_base_v1", "role": "PROPOSED_REFERENCE", "seeds": [42, 43]},
-            {"id": "M_datadecide_dclm_qc7_fw3_exact", "role": "EXTERNAL_SOTA_CONTROL", "seeds": [42, 43]},
-            {"id": "M_smollm2_135m_adapted", "role": "PUBLISHED_RECIPE_CONTROL", "seeds": [42, 43]},
-            {"id": "M_dclm_qc7_fw3_plus_math_code", "role": "HYPOTHESIS_CANDIDATE", "seeds": [42]},
-            {"id": "M_fineweb_edu_heavy_70_30", "role": "ABLATION", "seeds": [42]},
-            {"id": "M_tinystories_negative_ctrl", "role": "NEGATIVE_CONTROL", "seeds": [42]}
+            {"id": "M_edu_base_v1", "role": "PROPOSED_REFERENCE", "seeds": [42, 43], "weights": {"dclm_baseline": 0.40, "fineweb_edu": 0.35, "cosmopedia_v2": 0.10, "finemath_4plus": 0.075, "python_edu": 0.075}},
+            {"id": "M_datadecide_dclm_qc7_fw3_exact", "role": "EXTERNAL_SOTA_CONTROL", "seeds": [42, 43], "weights": {"dclm_qc7_fw3_exact": 1.00}},
+            {"id": "M_smollm2_135m_adapted", "role": "PUBLISHED_RECIPE_CONTROL", "seeds": [42, 43], "weights": {"fineweb_edu": 0.70, "cosmopedia_v2": 0.10, "finemath_4plus": 0.10, "python_edu": 0.10}},
+            {"id": "M_dclm_qc7_fw3_plus_math_code", "role": "HYPOTHESIS_CANDIDATE", "seeds": [42], "weights": {"dclm_qc7_fw3_exact": 0.70, "cosmopedia_v2": 0.10, "finemath_4plus": 0.10, "python_edu": 0.10}},
+            {"id": "M_fineweb_edu_heavy_70_30", "role": "ABLATION", "seeds": [42], "weights": {"fineweb_edu": 0.70, "dclm_baseline": 0.30}},
+            {"id": "M_tinystories_negative_ctrl", "role": "NEGATIVE_CONTROL", "seeds": [42], "weights": {"tinystories": 1.00}}
           ]
         },
         {

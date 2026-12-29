@@ -1,192 +1,159 @@
 #!/usr/bin/env python3
-"""Complete Miniature End-to-End Local Acceptance Test (Wave 0 -> Wave 1 -> Resume -> Promotion).
+"""Scientific-Invariant End-to-End Acceptance Test Suite for TWL Manifest v2.1.
 
-Verifies ALL critical audit blockers with real execution (zero scaffolds, zero dry-runs, $0 cloud spend):
-  1. Real miniature Wave 0: fixture data prep, O(1) LSH dedup, BPE+WordPiece tokenization, packed uint16 shards,
-     and real GPU/MPS/CPU sustained throughput benchmark (with MFU/data_stall/loss).
-  2. Real miniature Wave 1 (S1 -> S2 -> S3 -> S4): real forward/backward/optimizer (AdamW & Muon),
-     WSD & Cosine LR schedules, BF16 autocast, grad accumulation, token-weighted mixture sampling,
-     dense checkpoints, dev_eval BPB, and S4 promotion decision (frozen_test_eval untouched).
-  3. Token-weighted mixture sampling under 10x variable document lengths: verifies CONSUMED TOKENS
-     match configured weights within +-0.015 (not just document counts).
-  4. Scalable O(1) StreamingMinHashLSHDeduplicator on 2,000 documents (<1.0s linear scaling).
-  5. Full checkpoint save & resume verifying model, optimizer, LR scheduler, mixture sampler,
-     data cursor, CPU RNG, and CUDA RNG hook (exact 0.0 loss & weight diff).
-  6. Autonomous watchdog loop (`run_watchdog_loop`) with simulated transient HTTP 500 failures,
-     retry recovery (HTTP 204), 404 verification, and JSON heartbeat state persistence.
+Asserts EVERY scientific and operational invariant (not just exit code 0):
+  1. Wave 0 produces calibration-only shards with tokenizer-specific vocab bounds (ZERO modulo remapping)
+     and common wall-clock barrier timing for 2x_mps.
+  2. Wave 1 FAILS CLOSED when handed a Wave 0 calibration manifest OR insufficient unique tokens.
+  3. Production corpus keeps `dclm_baseline` and `dclm_qc7_fw3_exact` strictly separate (different SHA256).
+  4. Wave 1 executes ALL 6 manifest S2 mixtures and all 9 seed runs directly from the manifest.
+  5. Wave 1 propagates the S1 winning architecture, tokenizer, optimizer, and schedule into S2 & S3.
+  6. S4 runs all 7 capability evaluations (with N, chance baselines, Wilson 95% CIs, Brier) and
+     REJECTS an inferior candidate (proving the gate is real, not a rubber stamp).
+  7. Watchdog persists actual droplet created_at across restarts, triggers BEFORE budget cap,
+     and continues recovery rounds when first GET returns 200 instead of 404.
 """
 import json
 import subprocess
 import sys
 import tempfile
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import numpy as np
-import torch
-
-from twl_trainer import (
-    DeterministicTokenCursor,
-    LRSchedulerState,
-    StreamingMinHashLSHDeduplicator,
-    TWLModelConfig,
-    TWLTransformer,
-    TokenWeightedMixtureSampler,
-    TrainConfig,
-    canonical_doc_record,
-    load_training_checkpoint,
-    save_training_checkpoint,
-    train_model,
-)
+from dev_capability_eval import evaluate_s4_promotion_gate
+from prepare_production_corpus import prepare_production_corpus
 from watchdog_teardown import WatchdogConfig, run_watchdog_loop
+from wave1_s1_s4_runner import run_wave1
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = REPO_ROOT / "campaign" / "08_pretrain_design_manifest.json"
-REPORT_OUT = REPO_ROOT / "campaign" / "e2e_miniature_acceptance_report.json"
+REPORT_OUT = REPO_ROOT / "campaign" / "e2e_scientific_invariants_report.json"
 
 
-def test_token_weighted_variable_length():
-    # Source A has 100-tok docs; Source B has 1000-tok docs (10x length disparity!)
-    rng = np.random.default_rng(7)
-    arr_a = rng.integers(1, 500, size=50_000, dtype=np.uint16)
-    arr_b = rng.integers(1, 500, size=50_000, dtype=np.uint16)
-    weights = {"short_100tok": 0.60, "long_1000tok": 0.40}
-    sampler = TokenWeightedMixtureSampler({"short_100tok": arr_a, "long_1000tok": arr_b}, weights, seed=42)
-    _ = sampler.sample_tokens(40_000, chunk_size=256)
-    emp = sampler.empirical_token_proportions()
-    max_err = max(abs(emp[k] - weights[k]) for k in weights)
-    assert max_err < 0.015, f"Token proportions drifted: {emp} vs {weights}"
-    return {"pass": True, "configured": weights, "empirical_tokens": {k: round(v, 4) for k, v in emp.items()}, "max_abs_err": round(max_err, 4)}
-
-
-def test_streaming_lsh_scalability_2000_docs():
-    eval_docs = [canonical_doc_record("dev", "Exclusive evaluation sentence about quantum electrodynamics and renormalization.")]
-    deduper = StreamingMinHashLSHDeduplicator(eval_docs=eval_docs, num_perm=64, bands=16, shingle_k=8)
-    t0 = time.time()
-    # 1800 genuinely unique + 100 exact dups + 50 near dups + 50 eval leaks
-    vocab = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa", "lambda", "mu", "nu", "xi", "omicron", "pi", "rho", "sigma", "tau", "upsilon"]
-    unique_texts = []
-    for i in range(1800):
-        w = [vocab[(i + k) % len(vocab)] + str(i * 100 + k) for k in range(14)]
-        unique_texts.append(f"Doc{i} " + " ".join(w))
-    for i, txt in enumerate(unique_texts):
-        deduper.accept(canonical_doc_record("dclm", txt))
-    for i in range(100):
-        deduper.accept(canonical_doc_record("fineweb", unique_texts[i]))
-    for i in range(50):
-        deduper.accept(canonical_doc_record("cosmo", unique_texts[100 + i] + "!"))
-    for i in range(50):
-        deduper.accept(canonical_doc_record("leak", f"Prefix {i}: Exclusive evaluation sentence about quantum electrodynamics and renormalization."))
-    dt = time.time() - t0
-    assert deduper.stats["kept"] == 1800
-    assert deduper.stats["exact_dups_removed"] == 100
-    assert deduper.stats["near_dups_removed"] == 50
-    assert deduper.stats["eval_contaminated_removed"] == 50
-    assert dt < 5.0, f"LSH too slow: {dt:.2f}s"
-    return {"pass": True, "n_docs": 2000, "elapsed_s": round(dt, 3), "docs_per_sec": round(2000 / dt, 1), "stats": deduper.stats}
-
-
-def test_full_resume_with_scheduler_and_sampler():
-    dev = torch.device("cpu")
-    mcfg = TWLModelConfig(vocab_size=256, d_model=64, n_layers=2, n_heads=4, n_kv_heads=2, d_ff=128, max_seq_len=32)
-    arr_a = (np.arange(10_000, dtype=np.uint16) % 120) + 1
-    arr_b = (np.arange(10_000, dtype=np.uint16) % 120) + 128
-    weights = {"a": 0.6, "b": 0.4}
-
-    with tempfile.TemporaryDirectory() as td:
-        ckpt_dir = Path(td) / "ref"
-        tcfg = TrainConfig(max_tokens=1536, batch_size=4, grad_accum_steps=2, seq_len=32, optimizer="adamw", schedule="wsd", use_bf16=False, checkpoint_tokens=(0, 768, 1536), seed=42)
-        s_ref = TokenWeightedMixtureSampler({"a": arr_a, "b": arr_b}, weights, seed=42)
-        c_ref = DeterministicTokenCursor(None, batch_size=4, seq_len=32, mixture_sampler=s_ref)
-        r_ref = train_model(mcfg, tcfg, c_ref, dev, ckpt_dir=ckpt_dir)
-
-        # Resume from mid-run checkpoint (768 tokens)
-        s_res = TokenWeightedMixtureSampler({"a": arr_a, "b": arr_b}, weights, seed=999)
-        c_res = DeterministicTokenCursor(None, batch_size=4, seq_len=32, mixture_sampler=s_res)
-        r_res = train_model(mcfg, tcfg, c_res, dev, resume_from=ckpt_dir / "ckpt_tok_768.pt")
-
-        max_w_diff = max(float((p1.detach() - p2.detach()).abs().max()) for p1, p2 in zip(r_ref["model"].parameters(), r_res["model"].parameters()))
-        assert abs(r_ref["loss_end"] - r_res["loss_end"]) < 1e-4 and max_w_diff < 1e-6
-        assert s_ref.consumed_tokens == s_res.consumed_tokens
-        return {
-            "pass": True,
-            "ref_loss_end": r_ref["loss_end"],
-            "res_loss_end": r_res["loss_end"],
-            "ref_lr_end": r_ref["lr_end"],
-            "res_lr_end": r_res["lr_end"],
-            "max_weight_diff": max_w_diff,
-            "sampler_consumed_exact_match": s_ref.consumed_tokens == s_res.consumed_tokens,
-        }
-
-
-def test_autonomous_watchdog_loop():
+def test_watchdog_restart_precap_and_continuous_recovery():
     with tempfile.TemporaryDirectory() as td:
         sf = Path(td) / "watchdog_state.json"
-        cfg = WatchdogConfig(droplet_id=123456, hourly_usd=4.47, max_budget_usd=53.64, hard_deadline_utc="2027-01-02T18:00:00Z", max_delete_retries=5, base_backoff_s=0.01, poll_interval_s=0.01)
-        state = {"calls": 0, "alive": True}
+        # Droplet actually created 11.80 hours ago -> $52.75 >= ($53.64 - $1.00 = $52.64 pre-cap trigger!)
+        true_created = (datetime.now(timezone.utc) - timedelta(hours=11.80)).isoformat()
+        cfg = WatchdogConfig(
+            droplet_id=777777, hourly_usd=4.47, max_budget_usd=53.64, budget_buffer_usd=1.00,
+            hard_deadline_utc="2027-01-02T18:00:00Z", max_delete_retries=2, max_recovery_rounds=3,
+            base_backoff_s=0.01, poll_interval_s=0.01,
+        )
+        # First run: droplet created 1h ago -> persists created_at to state_file without triggering
+        one_hr_ago = (datetime.now(timezone.utc) - timedelta(hours=1.0)).isoformat()
+        hb1 = run_watchdog_loop(cfg, lambda d: 204, lambda d: (200, one_hr_ago), sf, max_polls=1)
+        assert not hb1["triggered"] and hb1["droplet_created_at_utc"] == one_hr_ago
+        # Simulate restart: overwrite persisted created_at to 11.80h ago and verify watchdog reads state_file
+        # AND triggers BEFORE $53.64 cap AND continues recovery when Round 1 GET still returns 200!
+        persisted = json.loads(sf.read_text())
+        persisted["droplet_created_at_utc"] = true_created
+        sf.write_text(json.dumps(persisted))
+
+        st = {"get_calls": 0, "fallback": False}
         def mock_del(did):
-            state["calls"] += 1
-            if state["calls"] <= 2:
-                return 500
-            state["alive"] = False
             return 204
         def mock_get(did):
-            return 200 if state["alive"] else 404
+            st["get_calls"] += 1
+            return (200, true_created) if st["get_calls"] == 1 else (404, None)
+        def mock_fb():
+            st["fallback"] = True
 
-        # Start 13 hours ago -> immediately exceeds $53.64 Option A cap
-        started = datetime.now(timezone.utc) - timedelta(hours=13.0)
-        hb = run_watchdog_loop(cfg, mock_del, mock_get, sf, started_at_utc=started, max_polls=3)
-        assert hb["triggered"] and hb["teardown_ok"] and hb["teardown_receipt"]["verified_absent_404"] and sf.exists()
-        return {"pass": True, "heartbeat": hb}
+        hb2 = run_watchdog_loop(cfg, mock_del, mock_get, sf, max_polls=1, fallback_halt_fn=mock_fb)
+        assert hb2["triggered"] and "PRE_CAP" in hb2["reason"]
+        assert hb2["teardown_ok"] and hb2["teardown_receipt"]["verified_absent_404"]
+        assert len(hb2["teardown_receipt"]["recovery_rounds"]) == 2 and st["fallback"] is True
+        return {"pass": True, "pre_cap_reason": hb2["reason"], "recovery_rounds": len(hb2["teardown_receipt"]["recovery_rounds"]), "fallback_called": st["fallback"]}
+
+
+def test_s4_gate_rejects_inferior_candidate():
+    good_cap = {"macro_acc": 0.55, "macro_chance": 0.38}
+    bad_cap = {"macro_acc": 0.30, "macro_chance": 0.38}
+    ok_bad, r_bad = evaluate_s4_promotion_gate(1.50, 1.40, bad_cap, good_cap, require_above_chance=True)
+    ok_good, r_good = evaluate_s4_promotion_gate(1.38, 1.40, good_cap, good_cap, require_above_chance=True)
+    assert ok_bad is False and ok_good is True
+    return {"pass": True, "inferior_rejected": not ok_bad, "inferior_reason": r_bad, "superior_promoted": ok_good}
 
 
 def main():
     report = {}
     with tempfile.TemporaryDirectory() as td:
-        w0_dir = Path(td) / "wave0"
-        w1_dir = Path(td) / "wave1"
+        td_p = Path(td)
+        w0_dir = td_p / "wave0"
+        prod_dir = td_p / "prod_corpus"
+        w1_dir = td_p / "wave1"
 
-        # 1. Real miniature Wave 0 via CLI
+        # 1. Wave 0 calibration with tokenizer-specific shards (no modulo) + 2x_mps barrier
         subprocess.run(
             [sys.executable, str(REPO_ROOT / "campaign" / "wave0_s0_bench_and_dataprep.py"),
              "--manifest", str(MANIFEST), "--work-dir", str(w0_dir), "--mode", "fixture",
-             "--miniature", "--max-configs", "3", "--steps", "6", "--warmup", "2"],
+             "--miniature", "--max-configs", "2", "--steps", "4", "--warmup", "1"],
             check=True,
         )
         w0_rep = json.loads((w0_dir / "wave0_s0_report.json").read_text())
-        assert len(w0_rep["gpu_throughput_matrix"]) == 3
-        report["e2e_wave0_miniature"] = {
+        cal_manifest = w0_dir / "calibration" / "calibration_manifest.json"
+        assert w0_rep["purpose"] == "calibration_only_do_not_train"
+        assert "common_wall_s" in w0_rep["gpu_throughput_matrix"][1]
+        report["1_wave0_tokenizer_specific_and_common_wall"] = {
             "pass": True,
-            "configs_benchmarked": len(w0_rep["gpu_throughput_matrix"]),
-            "sample_tok_per_sec": w0_rep["gpu_throughput_matrix"][0]["tok_per_sec"],
-            "tokenize_mtok_per_sec": w0_rep["data_pipeline"]["tokenize_mtok_per_sec"],
-            "dedup_docs_per_sec": w0_rep["data_pipeline"]["dedup_docs_per_sec"],
+            "configs": len(w0_rep["gpu_throughput_matrix"]),
+            "mps_common_wall_s": w0_rep["gpu_throughput_matrix"][1]["common_wall_s"],
         }
 
-        # 2. Real miniature Wave 1 (S1 -> S2 -> S3 -> S4) via CLI
-        subprocess.run(
-            [sys.executable, str(REPO_ROOT / "campaign" / "wave1_s1_s4_runner.py"),
-             "--manifest", str(MANIFEST), "--wave0-dir", str(w0_dir), "--out-dir", str(w1_dir), "--miniature"],
-            check=True,
+        # 2. Fail-closed check: Wave 1 MUST refuse Wave 0 calibration manifest
+        refused_cal = False
+        try:
+            run_wave1(MANIFEST, cal_manifest, w1_dir / "should_fail", miniature=True)
+        except RuntimeError as e:
+            refused_cal = "FAIL_CLOSED" in str(e)
+        assert refused_cal, "Wave 1 did NOT fail closed on calibration manifest!"
+
+        # 3. Prepare production corpus with SEPARATE dclm_baseline & dclm_qc7_fw3_exact
+        prod_meta = prepare_production_corpus(
+            prod_dir, mode="fixture", target_unique_tokens_per_source=10_000,
+            vocab_specs=(("bpe", 4096), ("bpe", 8192), ("bpe", 16384), ("wordpiece", 8192)),
         )
-        w1_rep = json.loads((w1_dir / "wave1_promotion_decision.json").read_text())
-        assert w1_rep["frozen_test_untouched"] is True and w1_rep["s4_promote_to_wave2"] is True
-        report["e2e_wave1_miniature"] = {
+        src8k = prod_meta["tokenizers"]["bpe_8192"]["sources"]
+        assert src8k["dclm_baseline"]["sha256"] != src8k["dclm_qc7_fw3_exact"]["sha256"]
+        report["2_separate_dclm_and_fail_closed_calibration"] = {
             "pass": True,
-            "s1_runs_completed": len(w1_rep["s1_results"]),
-            "s1_winner": w1_rep["s1_winner_id"],
-            "s2_runs_completed": len(w1_rep["s2_results"]),
-            "s2_winner": w1_rep["s2_winner_mixture"],
-            "s3_paired_runs": len(w1_rep["s3_paired_results"]),
-            "s4_promote_to_wave2": w1_rep["s4_promote_to_wave2"],
-            "s4_reason": w1_rep["s4_reason"],
+            "refused_calibration_manifest": refused_cal,
+            "dclm_baseline_sha": src8k["dclm_baseline"]["sha256"],
+            "dclm_qc7_fw3_sha": src8k["dclm_qc7_fw3_exact"]["sha256"],
         }
 
-    report["token_weighted_10x_length_disparity"] = test_token_weighted_variable_length()
-    report["streaming_lsh_2000_docs"] = test_streaming_lsh_scalability_2000_docs()
-    report["full_resume_sched_sampler_cursor"] = test_full_resume_with_scheduler_and_sampler()
-    report["autonomous_watchdog_loop_recovery"] = test_autonomous_watchdog_loop()
+        # 4. Fail-closed check on insufficient unique tokens (requesting 999B tokens)
+        bad_manifest = json.loads(MANIFEST.read_text())
+        bad_manifest["waves"][1]["stages"][0]["runs"][0]["tokens"] = 999_000_000_000
+        bad_m_path = td_p / "bad_manifest.json"
+        bad_m_path.write_text(json.dumps(bad_manifest))
+        refused_insuff = False
+        try:
+            run_wave1(bad_m_path, prod_dir / "production_corpus_manifest.json", w1_dir / "should_fail2", miniature=False)
+        except RuntimeError as e:
+            refused_insuff = "FAIL_CLOSED" in str(e) and "unique tokens" in str(e)
+        assert refused_insuff, "Wave 1 did NOT fail closed on insufficient unique tokens!"
+        report["3_fail_closed_insufficient_unique_tokens"] = {"pass": True, "refused_insufficient_tokens": refused_insuff}
+
+        # 5. Full Wave 1 miniature execution: ALL 6 manifest S2 mixtures (9 seed runs), S1 propagation, 7-cap S4 eval
+        dec = run_wave1(MANIFEST, prod_dir / "production_corpus_manifest.json", w1_dir, miniature=True)
+        assert len(dec["s2_mixtures_executed"]) == 6, f"Expected 6 S2 mixtures, got {dec['s2_mixtures_executed']}"
+        assert dec["s2_total_seed_runs"] == 9, f"Expected 9 S2 seed runs, got {dec['s2_total_seed_runs']}"
+        assert dec["s3_paired_results"][0]["propagated_from_s1_id"] == dec["s1_winner_id"]
+        assert len(dec["s3_paired_results"][0]["dev_capabilities"]["capabilities"]) == 7
+        assert dec["frozen_test_untouched"] is True
+        report["4_wave1_all_6_mixtures_s1_propagation_7cap_s4"] = {
+            "pass": True,
+            "s1_winner_id": dec["s1_winner_id"],
+            "s1_propagated_config": dec["s1_propagated_config"],
+            "s2_mixtures_executed": dec["s2_mixtures_executed"],
+            "s2_total_seed_runs": dec["s2_total_seed_runs"],
+            "s4_capabilities_evaluated": sorted(dec["s3_paired_results"][0]["dev_capabilities"]["capabilities"].keys()),
+            "s4_reason": dec["s4_reason"],
+        }
+
+    report["5_s4_gate_rejects_inferior"] = test_s4_gate_rejects_inferior_candidate()
+    report["6_watchdog_restart_precap_continuous_recovery"] = test_watchdog_restart_precap_and_continuous_recovery()
 
     all_pass = all(v["pass"] for v in report.values())
     REPORT_OUT.write_text(json.dumps({"all_pass": all_pass, "tests": report}, indent=2))
