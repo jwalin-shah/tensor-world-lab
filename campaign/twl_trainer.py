@@ -627,11 +627,14 @@ def train_model(
     np.random.seed(tcfg.seed)
     random.seed(tcfg.seed)
 
+    if device.type == "cuda" and tcfg.use_compile:
+        torch._dynamo.reset()
     model = TWLTransformer(mcfg).to(device)
     if tcfg.use_native_gqa:
         for blk in model.blocks:
             blk.attn.use_native_gqa = True
-    run_model = torch.compile(model) if (tcfg.use_compile and device.type == "cuda") else model
+    compiled_requested = bool(tcfg.use_compile and device.type == "cuda")
+    run_model = torch.compile(model) if compiled_requested else model
     opt = build_optimizer(model, tcfg)
     toks_per_step = tcfg.batch_size * tcfg.grad_accum_steps * tcfg.seq_len
     total_steps = max(1, math.ceil(tcfg.max_tokens / toks_per_step))
@@ -699,12 +702,17 @@ def train_model(
             eval_history.append({"step": step, "tokens_seen": tokens_seen, "wall_clock_s": round(time.time() - t_start, 2), **ev})
 
     elapsed = max(time.time() - t_start, 1e-6)
+    execution_mode = "compiled" if compiled_requested else "eager"
+    if device.type == "cuda" and compiled_requested:
+        # Cleanly reset Dynamo cache after run so subsequent architectures never hit recompile_limit
+        torch._dynamo.reset()
     return {
         "steps": step,
         "tokens_seen": tokens_seen,
         "elapsed_s": round(elapsed, 3),
         "tok_per_sec": round(tokens_seen / elapsed, 1),
         "data_stall_pct": round(100.0 * data_time / elapsed, 2),
+        "execution_mode": execution_mode,
         "loss_start": round(losses[0], 4) if losses else None,
         "loss_end": round(losses[-1], 4) if losses else None,
         "lr_start": round(lrs[0], 6) if lrs else None,

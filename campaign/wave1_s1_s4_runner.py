@@ -34,18 +34,22 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = REPO_ROOT / "campaign" / "08_pretrain_design_manifest.json"
 
 
-def assert_sufficient_unique_tokens(tok_entry: dict, weights: Dict[str, float], required_tokens: int, run_label: str):
-    """Fail closed if any source lacks enough unique tokens to run at <= 1.0 epoch."""
+def assert_sufficient_unique_tokens(tok_entry: dict, weights: Dict[str, float], required_tokens: int, run_label: str, explicit_max_epochs: float = 1.0) -> Dict[str, float]:
+    """Fail closed if any source exceeds explicit_max_epochs (default strict 1.0 epoch). Returns actual epochs per source."""
+    actual_epochs = {}
     for src, w in weights.items():
         if src not in tok_entry["sources"]:
             raise RuntimeError(f"FAIL_CLOSED [{run_label}]: missing required source '{src}' in production corpus")
         avail = int(tok_entry["sources"][src]["unique_tokens"])
         need = int(math.ceil(required_tokens * w))
-        if avail < need:
+        ep = need / max(1, avail)
+        actual_epochs[src] = round(ep, 4)
+        if ep > explicit_max_epochs + 1e-9:
             raise RuntimeError(
-                f"FAIL_CLOSED [{run_label}]: source '{src}' has {avail:,} unique tokens < required {need:,} "
-                f"(weight={w}, run_tokens={required_tokens:,}); refusing silent repetition"
+                f"FAIL_CLOSED [{run_label}]: source '{src}' requires {ep:.3f}x epochs ({need:,} / {avail:,} unique tokens) "
+                f"> allowed {explicit_max_epochs:.2f}x; refusing silent repetition"
             )
+    return actual_epochs
 
 
 def load_source_arrays(tok_entry: dict, weights: Dict[str, float]) -> Dict[str, np.ndarray]:
@@ -163,7 +167,8 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
         mix_id = m_spec["id"]
         weights = m_spec["weights"]
         max_toks = 1024 if miniature else s2_spec["tokens_per_run"]
-        assert_sufficient_unique_tokens(win_tok_entry, weights, max_toks, f"S2/{mix_id}")
+        max_ep = float(m_spec.get("explicit_max_epochs", 1.0))
+        actual_epochs = assert_sufficient_unique_tokens(win_tok_entry, weights, max_toks, f"S2/{mix_id}", explicit_max_epochs=max_ep)
         src_arrays = load_source_arrays(win_tok_entry, weights)
 
         seed_bpbs = []
@@ -213,6 +218,9 @@ def run_wave1(manifest_path: Path, corpus_manifest_path: Path, out_dir: Path, mi
                 "propagated_sched": w_spec["sched"],
                 "param_breakdown": res["param_breakdown"],
                 "configured_weights": weights,
+                "explicit_max_epochs_allowed": max_ep,
+                "actual_source_epochs": actual_epochs,
+                "execution_mode": res["execution_mode"],
                 "empirical_token_shares": {k: round(v, 4) for k, v in sampler.empirical_token_proportions().items()},
                 "dev_edu_bpb": round(dev_bpb, 4),
                 "dev_cap_summary": {"macro_gold_prob": cap_s2["macro_gold_prob"], "macro_margin": cap_s2["macro_margin"], "macro_brier": cap_s2["macro_brier"], "macro_acc": cap_s2["macro_acc"]},
