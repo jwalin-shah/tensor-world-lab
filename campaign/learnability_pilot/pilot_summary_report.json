@@ -1,0 +1,726 @@
+{
+  "generated_utc": "2026-12-29T08:12:36Z",
+  "models": {
+    "DD60-FineWeb-final": {
+      "base_eval": {
+        "target_likelihood": {
+          "relational": 0.625,
+          "abst_answerable_acc": 0.75,
+          "abst_false_abstention": 0.0,
+          "abst_correct_abstention": 0.0,
+          "abst_unsupported_ans": 1.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0625
+        },
+        "target_raw_gen_em": {
+          "relational": 0.8,
+          "abst_answerable": 0.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "target_inst_gen_em": {
+          "relational": 0.2,
+          "abst_answerable": 0.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "retention": {
+          "blimp": 0.9667,
+          "science_arc_sciq": 0.475,
+          "cf_copy": 0.7,
+          "val_8domain_bpb": 1.9288
+        },
+        "sample_gens": [
+          {
+            "task": "relational",
+            "gold": "Yes",
+            "raw_gen": "Yes, Drav-50003 is a Cael-50002.\nQuestion: What is the difference between C",
+            "inst_gen": "Ael-50000->Cael-50002->Cael-50002. Question: Is Drav-"
+          },
+          {
+            "task": "abst_answerable",
+            "gold": "32 kg",
+            "raw_gen": "Bryn-55001 is a mass of a solid mass of a solid mass of a solid mass of a solid ",
+            "inst_gen": "The mass of Bryn-55001 is 4.5 kg.\nAnswer: The mass of Bryn-55"
+          },
+          {
+            "task": "abst_unanswerable",
+            "gold": "Unknown",
+            "raw_gen": "The pressure of Cael-58002 is 18.5 bar.\nQuestion: What is the pressure of Cael",
+            "inst_gen": "Cael-58002 is a pressure of Cael-58002.\nAnswer: Cael-58002 is"
+          },
+          {
+            "task": "cf_infer",
+            "gold": "98 days",
+            "raw_gen": "1.5 days\nAnswer: 1.5 days\nAnswer: 1.5 days\nAnswer: 1.5",
+            "inst_gen": "The answer is:\nThe answer is:\nThe answer is:\nThe answer is:\nThe answer is:"
+          },
+          {
+            "task": "unseen_rule",
+            "gold": "38",
+            "raw_gen": "p(x)=3*x-1.\nThe following equation is a function of the number of elements in th",
+            "inst_gen": "p(x)=3*x-1.\nThe answer is:\nThe answer is:\nThe answer is"
+          }
+        ]
+      },
+      "curves": {
+        "16": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.5234
+          },
+          "answer_only_sft": {
+            "sup_tokens": 67,
+            "rel": 0.5,
+            "cAbst": 0.5,
+            "fAbst": 0.0,
+            "cf_infer": 0.0312,
+            "unseen_rule": 0.0625,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.5,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.5,
+            "ret_copy": 0.9333,
+            "ret_bpb": 1.9339,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 1041,
+            "rel": 0.6406,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0469,
+            "unseen_rule": 0.0625,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.5,
+            "ret_copy": 0.65,
+            "ret_bpb": 1.9106,
+            "flags": []
+          },
+          "answer_only_tok_matched": null
+        },
+        "64": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.4375,
+            "abst_acc": 0.5
+          },
+          "answer_only_sft": {
+            "sup_tokens": 286,
+            "rel": 0.5156,
+            "cAbst": 0.6562,
+            "fAbst": 0.0,
+            "cf_infer": 0.1719,
+            "unseen_rule": 0.0312,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.6,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.5,
+            "ret_copy": 1.0,
+            "ret_bpb": 1.9653,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 4219,
+            "rel": 0.5625,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0938,
+            "unseen_rule": 0.0312,
+            "raw_em_infer": 0.1,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.475,
+            "ret_copy": 0.1167,
+            "ret_bpb": 1.9676,
+            "flags": []
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 1146,
+            "rel": 0.5156,
+            "cAbst": 0.7031,
+            "cf_infer": 0.2813,
+            "unseen_rule": 0.0469,
+            "ret_bpb": 2.008
+          }
+        },
+        "256": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.375,
+            "abst_acc": 0.5312
+          },
+          "answer_only_sft": {
+            "sup_tokens": 1072,
+            "rel": 0.6406,
+            "cAbst": 0.2187,
+            "fAbst": 0.0,
+            "cf_infer": 0.4219,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.2,
+            "raw_em_rel": 0.8,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.5125,
+            "ret_copy": 0.9334,
+            "ret_bpb": 1.9977,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 16753,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.1406,
+            "unseen_rule": 0.0781,
+            "raw_em_infer": 0.2,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.425,
+            "ret_copy": 0.2,
+            "ret_bpb": 2.0225,
+            "flags": []
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 4290,
+            "rel": 0.5,
+            "cAbst": 0.1094,
+            "cf_infer": 0.6094,
+            "unseen_rule": 0.0312,
+            "ret_bpb": 2.0542
+          }
+        },
+        "1024": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.5
+          },
+          "answer_only_sft": {
+            "sup_tokens": 4302,
+            "rel": 0.5,
+            "cAbst": 0.0469,
+            "fAbst": 0.0,
+            "cf_infer": 0.9844,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.7,
+            "raw_em_rel": 0.7,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.5125,
+            "ret_copy": 0.8667,
+            "ret_bpb": 2.0476,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 67425,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.2188,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.9,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.4375,
+            "ret_copy": 0.3,
+            "ret_bpb": 2.091,
+            "flags": []
+          },
+          "answer_only_tok_matched": null
+        }
+      }
+    },
+    "SmolLM2-135M": {
+      "base_eval": {
+        "target_likelihood": {
+          "relational": 0.625,
+          "abst_answerable_acc": 1.0,
+          "abst_false_abstention": 0.0,
+          "abst_correct_abstention": 0.0,
+          "abst_unsupported_ans": 1.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "target_raw_gen_em": {
+          "relational": 0.6,
+          "abst_answerable": 1.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "target_inst_gen_em": {
+          "relational": 0.4,
+          "abst_answerable": 0.8,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "retention": {
+          "blimp": 1.0,
+          "science_arc_sciq": 0.675,
+          "cf_copy": 1.0,
+          "val_8domain_bpb": 1.059
+        },
+        "sample_gens": [
+          {
+            "task": "relational",
+            "gold": "Yes",
+            "raw_gen": "Yes.\n\nQuestion: What is the difference between Ael-50000 and Ael-5",
+            "inst_gen": "Solve accurately. Reply 'Unknown' if the information is missing.\nGraph: Ael-50"
+          },
+          {
+            "task": "abst_answerable",
+            "gold": "32 kg",
+            "raw_gen": "32 kg\nQuestion: What is the mass of Bryn-55001?\nAnswer:",
+            "inst_gen": "The mass of Bryn-55001 is 32 kg.\n\n### Instruction:"
+          },
+          {
+            "task": "abst_unanswerable",
+            "gold": "Unknown",
+            "raw_gen": "1.25 bar\nQuestion: What is the density of Cael-58002?",
+            "inst_gen": "The pressure of Cael-58002 is 180000000"
+          },
+          {
+            "task": "cf_infer",
+            "gold": "98 days",
+            "raw_gen": "10 days\n\nQuestion 10:\n\nThe distance between the Earth and the Moon is 3",
+            "inst_gen": "The answer is 10.\n\n### Solution:\n\nThe answer is 10."
+          },
+          {
+            "task": "unseen_rule",
+            "gold": "38",
+            "raw_gen": "10.\n\nQuestion 10.\nFind the value of x if 2x+3=",
+            "inst_gen": "### Response:\n\n### Response:\n\n### Response:\n\n### Response:\n\n### Response"
+          }
+        ]
+      },
+      "curves": {
+        "16": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.7734
+          },
+          "answer_only_sft": {
+            "sup_tokens": 127,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.5469,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.5,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.675,
+            "ret_copy": 1.0,
+            "ret_bpb": 1.057,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 1348,
+            "rel": 0.4687,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.1,
+            "raw_em_rel": 0.4,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.6375,
+            "ret_copy": 1.0,
+            "ret_bpb": 1.0346,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": null
+        },
+        "64": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.9766
+          },
+          "answer_only_sft": {
+            "sup_tokens": 576,
+            "rel": 0.5,
+            "cAbst": 0.4844,
+            "fAbst": 0.0,
+            "cf_infer": 0.9688,
+            "unseen_rule": 0.0156,
+            "raw_em_infer": 1.0,
+            "raw_em_rel": 0.6,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.6875,
+            "ret_copy": 0.95,
+            "ret_bpb": 1.0699,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 5647,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0938,
+            "unseen_rule": 0.0781,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.5875,
+            "ret_copy": 0.9833,
+            "ret_bpb": 1.052,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 2304,
+            "rel": 0.5625,
+            "cAbst": 0.25,
+            "cf_infer": 0.9688,
+            "unseen_rule": 0.125,
+            "ret_bpb": 1.097
+          }
+        },
+        "256": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.3437,
+            "abst_acc": 0.9766
+          },
+          "answer_only_sft": {
+            "sup_tokens": 2100,
+            "rel": 0.5,
+            "cAbst": 0.0781,
+            "fAbst": 0.0,
+            "cf_infer": 0.9531,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 1.0,
+            "raw_em_rel": 0.7,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.75,
+            "ret_copy": 0.4834,
+            "ret_bpb": 1.131,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 22102,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.0156,
+            "unseen_rule": 0.0625,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.55,
+            "ret_copy": 0.9334,
+            "ret_bpb": 1.0668,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 8400,
+            "rel": 0.5781,
+            "cAbst": 0.0781,
+            "cf_infer": 1.0,
+            "unseen_rule": 0.0781,
+            "ret_bpb": 1.1728
+          }
+        },
+        "1024": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5312,
+            "abst_acc": 0.8125
+          },
+          "answer_only_sft": {
+            "sup_tokens": 8319,
+            "rel": 0.9375,
+            "cAbst": 0.0625,
+            "fAbst": 0.0,
+            "cf_infer": 1.0,
+            "unseen_rule": 0.0312,
+            "raw_em_infer": 1.0,
+            "raw_em_rel": 0.9,
+            "ret_blimp": 0.9833,
+            "ret_sci": 0.7,
+            "ret_copy": 0.8,
+            "ret_bpb": 1.1627,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 88755,
+            "rel": 0.5,
+            "cAbst": 0.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.1562,
+            "unseen_rule": 0.0625,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 1.0,
+            "ret_sci": 0.55,
+            "ret_copy": 0.9833,
+            "ret_bpb": 1.1043,
+            "flags": [
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": null
+        }
+      }
+    },
+    "TWL-30M-S1-V02": {
+      "base_eval": {
+        "target_likelihood": {
+          "relational": 0.5,
+          "abst_answerable_acc": 0.4688,
+          "abst_false_abstention": 0.2812,
+          "abst_correct_abstention": 0.875,
+          "abst_unsupported_ans": 0.125,
+          "cf_infer": 0.25,
+          "unseen_rule": 0.0625
+        },
+        "target_raw_gen_em": {
+          "relational": 0.0,
+          "abst_answerable": 0.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "target_inst_gen_em": {
+          "relational": 0.0,
+          "abst_answerable": 0.0,
+          "abst_unanswerable": 0.0,
+          "cf_infer": 0.0,
+          "unseen_rule": 0.0
+        },
+        "retention": {
+          "blimp": 0.9333,
+          "science_arc_sciq": 0.3,
+          "cf_copy": 0.4667,
+          "val_8domain_bpb": 1.5652
+        },
+        "sample_gens": [
+          {
+            "task": "relational",
+            "gold": "Yes",
+            "raw_gen": "D rav - 5 000 3  is  the  same  as  D rav - 5 000 3 . \n \n Question :  Is  D rav",
+            "inst_gen": "1 .  A :  A ,  B ,  C ,  D ,  E ,  E ,  E ,  E ,  E ,"
+          },
+          {
+            "task": "abst_answerable",
+            "gold": "32 kg",
+            "raw_gen": "B ry n - 55 001  is  the  mass  of  B ry n - 55 001 . \n Question :  What  is  th",
+            "inst_gen": "A ) \n \n B ) \n C ) \n D ) \n D ) \n \n Explanation : \n \n The"
+          },
+          {
+            "task": "abst_unanswerable",
+            "gold": "Unknown",
+            "raw_gen": "C ael - 58 00 2  is  a  force  of  C ael - 58 00 2 . \n Question :  What  is  the",
+            "inst_gen": "C ael - 58 00 2  is  a  force  of  mass  18  kg . \n \n ###  What  is  the  force "
+          },
+          {
+            "task": "cf_infer",
+            "gold": "98 days",
+            "raw_gen": "The  answer  is :  The  answer  is :  The  answer  is :  The  answer  is :  The ",
+            "inst_gen": "If  the  number  of  days  is  divisible  by  3 ,  then  the  answer  is  5 . \n "
+          },
+          {
+            "task": "unseen_rule",
+            "gold": "38",
+            "raw_gen": "p ( x )= x + 5 ,  q ( x )= 3 * x - 1 .  Comput e  q ( p (",
+            "inst_gen": "1 .  ###  Math \n \n A  student  has  a  problem  with  a  problem  with  a  probl"
+          }
+        ]
+      },
+      "curves": {
+        "16": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.6797
+          },
+          "answer_only_sft": {
+            "sup_tokens": 78,
+            "rel": 0.5,
+            "cAbst": 1.0,
+            "fAbst": 0.4688,
+            "cf_infer": 0.1094,
+            "unseen_rule": 0.0781,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.4,
+            "ret_blimp": 0.9334,
+            "ret_sci": 0.3,
+            "ret_copy": 0.6166,
+            "ret_bpb": 1.653,
+            "flags": [
+              "FALSE_ABST_GT_15PCT"
+            ]
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 1161,
+            "rel": 0.5,
+            "cAbst": 0.9531,
+            "fAbst": 0.9531,
+            "cf_infer": 0.2344,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9667,
+            "ret_sci": 0.2125,
+            "ret_copy": 0.3667,
+            "ret_bpb": 1.6132,
+            "flags": [
+              "FALSE_ABST_GT_15PCT",
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": null
+        },
+        "64": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5312,
+            "abst_acc": 0.6719
+          },
+          "answer_only_sft": {
+            "sup_tokens": 352,
+            "rel": 0.5625,
+            "cAbst": 1.0,
+            "fAbst": 0.0469,
+            "cf_infer": 0.2344,
+            "unseen_rule": 0.0312,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.6,
+            "ret_blimp": 0.9166,
+            "ret_sci": 0.3375,
+            "ret_copy": 0.7,
+            "ret_bpb": 1.6724,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 4758,
+            "rel": 0.5156,
+            "cAbst": 1.0,
+            "fAbst": 0.9688,
+            "cf_infer": 0.3438,
+            "unseen_rule": 0.0938,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9166,
+            "ret_sci": 0.2375,
+            "ret_copy": 0.3167,
+            "ret_bpb": 1.7026,
+            "flags": [
+              "FALSE_ABST_GT_15PCT",
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 1410,
+            "rel": 0.5156,
+            "cAbst": 0.9219,
+            "cf_infer": 0.3438,
+            "unseen_rule": 0.0,
+            "ret_bpb": 1.7818
+          }
+        },
+        "256": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5938,
+            "abst_acc": 0.5625
+          },
+          "answer_only_sft": {
+            "sup_tokens": 1294,
+            "rel": 0.625,
+            "cAbst": 0.9688,
+            "fAbst": 0.0,
+            "cf_infer": 0.4844,
+            "unseen_rule": 0.0781,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.6,
+            "ret_blimp": 0.9,
+            "ret_sci": 0.3875,
+            "ret_copy": 0.8834,
+            "ret_bpb": 1.8319,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 18886,
+            "rel": 0.5625,
+            "cAbst": 1.0,
+            "fAbst": 0.8906,
+            "cf_infer": 0.25,
+            "unseen_rule": 0.0,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9333,
+            "ret_sci": 0.225,
+            "ret_copy": 0.3667,
+            "ret_bpb": 1.7502,
+            "flags": [
+              "FALSE_ABST_GT_15PCT",
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": {
+            "sup_tokens": 5178,
+            "rel": 0.625,
+            "cAbst": 1.0,
+            "cf_infer": 0.5625,
+            "unseen_rule": 0.0781,
+            "ret_bpb": 1.9455
+          }
+        },
+        "1024": {
+          "seeds_completed": 2,
+          "frozen_head": {
+            "rel_acc": 0.5,
+            "abst_acc": 0.5625
+          },
+          "answer_only_sft": {
+            "sup_tokens": 5283,
+            "rel": 0.6406,
+            "cAbst": 1.0,
+            "fAbst": 0.0,
+            "cf_infer": 0.9844,
+            "unseen_rule": 0.1562,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.5,
+            "ret_blimp": 0.9,
+            "ret_sci": 0.375,
+            "ret_copy": 0.8167,
+            "ret_bpb": 2.0196,
+            "flags": []
+          },
+          "verified_trace_sft": {
+            "sup_tokens": 75924,
+            "rel": 0.5156,
+            "cAbst": 0.9688,
+            "fAbst": 0.9375,
+            "cf_infer": 0.3594,
+            "unseen_rule": 0.0469,
+            "raw_em_infer": 0.0,
+            "raw_em_rel": 0.0,
+            "ret_blimp": 0.9333,
+            "ret_sci": 0.225,
+            "ret_copy": 0.3333,
+            "ret_bpb": 1.9731,
+            "flags": [
+              "FALSE_ABST_GT_15PCT",
+              "RETENTION_DROP_GT_5PTS"
+            ]
+          },
+          "answer_only_tok_matched": null
+        }
+      }
+    }
+  }
+}

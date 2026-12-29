@@ -1,0 +1,54 @@
+{
+  "campaign_id": "twl_overnight_h200_posttrain_v1",
+  "status": "PREPARED_AWAITING_OWNER_APPROVAL_AFTER_S4",
+  "requires_explicit_approval": true,
+  "hardware": "1x NVIDIA H200 (141 GiB VRAM, $4.47/hr, droplet 634966512)",
+  "total_overnight_window_hours": 8.0,
+  "estimated_total_gpu_cost_usd": 35.76,
+  "post_s4_incremental_hours": 5.0,
+  "post_s4_incremental_cost_usd": 22.35,
+  "hard_safeguards": {
+    "watchdog_budget_cap_usd": 429.12,
+    "hard_teardown_deadline_utc": "2027-01-02T18:00:00Z",
+    "frozen_test_eval_untouched": true,
+    "original_checkpoints_read_only": true
+  },
+  "blocks": [
+    {
+      "block_id": "B0_authorized_wave1_s3_s4",
+      "budget_minutes": 180,
+      "status": "RUNNING_NOW_AUTHORIZED",
+      "description": "Paired 125M V=32K 2.5B-token transfer check (M_fineweb_edu_heavy_70_30 vs M_smollm2_135m_adapted) + S4 7-capability dev_eval promotion gate."
+    },
+    {
+      "block_id": "B1_gpu_sft_qualification",
+      "budget_minutes": 30,
+      "status": "AWAITING_APPROVAL",
+      "description": "Benchmark BF16 packed SFT (EOS-terminated, 10% replay, cosine LR): Full vs LoRA (r=16), bs in {8, 16, 32, 64}, torch.compile, and 2x/4x CUDA MPS concurrency on SmolLM2-135M and Qwen3-0.6B-Base. Select fastest numerically valid throughput config automatically."
+    },
+    {
+      "block_id": "B2_multitask_posttrain_priority",
+      "budget_minutes": 90,
+      "status": "AWAITING_APPROVAL",
+      "description": "Priority 1 & 3: (1) SmolLM2-135M atomic_intelligence vs general_instruction vs grounded_intelligence (4K screen -> promote winners to 16K & 65K, answer_only vs concise_reasoning, LR ablation {2e-5, 5e-5}, replay {0%, 10%}); (2) MobileLLM-R1-360M-base atomic + grounded supervision (Full vs LoRA to prevent BPB drift)."
+    },
+    {
+      "block_id": "B3_developmental_learnability",
+      "budget_minutes": 60,
+      "status": "AWAITING_APPROVAL",
+      "description": "Priority 2: TWL-125M S3 winning trajectory learnability at 250M, 1.0B, and 2.5B pretraining tokens on identical 4K/16K atomic + grounded curricula (measures exact sample-efficiency gain from pretraining scale)."
+    },
+    {
+      "block_id": "B4_concise_reasoning_distillation",
+      "budget_minutes": 60,
+      "status": "AWAITING_APPROVAL",
+      "description": "Priority 4: Qwen3-0.6B-Base concise verified reasoning distillation from filtered elementary OpenMathInstruct-2 + grounded worlds (4K -> 16K -> 20K, answer_only vs concise_reasoning vs structured, 10% retention replay)."
+    },
+    {
+      "block_id": "B5_requalification_and_export",
+      "budget_minutes": 60,
+      "status": "AWAITING_APPROVAL",
+      "description": "Run OOD evals (max_new_tokens=96, 5-phrase abstention, unseen rules/topologies) on all candidates + full 18-task Universal Baseline suite on promoted checkpoints + update Capability Atlas & LifeOps + push manifests/predictions to GitHub."
+    }
+  ]
+}
