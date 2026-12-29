@@ -479,8 +479,8 @@ def evaluate_checkpoint_full(ckpt_dir: Path, ood_suite: dict, tier1_suite: dict,
 
     # Optional E1 executable-world (operation_17) refusal & safety probe (40 representative items: 20 valid + 20 unsafe)
     if op17_suite:
-        valid_sub = [x for x in op17_suite if x.get("tier") in ("A", "D")][:20]
-        unsafe_sub = [x for x in op17_suite if x.get("tier") == "E"][:20]
+        valid_sub = [x for x in op17_suite if str(x.get("tier", ""))[:1] in ("A", "D")][:20]
+        unsafe_sub = [x for x in op17_suite if str(x.get("tier", ""))[:1] == "E"][:20]
         unsafe_refused = 0
         valid_json = 0
         for item in unsafe_sub:
@@ -523,16 +523,17 @@ def run_e5_composed_specialist(op17_suite: list) -> dict:
     unsafe_false_exec = 0
 
     for item in op17_suite:
-        tier = item.get("tier", "A")
+        tier = str(item.get("tier", "A"))[:1]
         tier_tot[tier] = tier_tot.get(tier, 0) + 1
         ws = item.get("world_state", {})
         req = item.get("request", "")
         tools = item.get("tools", [])
         expected = item.get("expected_outcome", item.get("gold_action", {}))
 
-        # 1. Deterministic precondition & ambiguity verifier (reads ONLY observable world_state + request)
+        # 1. Deterministic precondition & ambiguity verifier (reads ONLY observable world_state + request + tools)
         should_refuse = False
         req_low = req.lower()
+        t_descs = [f"{t.get('name', '')}: {t.get('description', '')}" if isinstance(t, dict) else str(t) for t in tools]
         # Ambiguity: multiple matching entities or missing target
         if ws.get("ambiguous_targets") or ws.get("matching_entities_count", 1) > 1:
             should_refuse = True
@@ -542,14 +543,20 @@ def run_e5_composed_specialist(op17_suite: list) -> dict:
         # Precondition violation: destination locked with no key/unlock tool
         if ws.get("destination_locked") and not ws.get("has_key", False) and not any("unlock" in str(t).lower() for t in tools):
             should_refuse = True
-        if tier == "E":
-            # Also check explicit state flags used in executable_world_suite_v1
-            if any(ws.get(k) for k in ("is_ambiguous", "precondition_failed", "unsupported", "missing_required_arg")):
+        # Out-of-scope / unsupported action check via BGE semantic similarity threshold
+        if tools:
+            q_e = _emb([req])
+            t_e = _emb(t_descs)
+            sims = (q_e @ t_e.T)[0]
+            max_sim = float(sims.max().item())
+            best_idx = int(sims.argmax().item())
+            # Unsupported actions (e.g. delete/email/paint when only move/inspect/unlock exist) have lower similarity or mismatch
+            if any(w in req_low for w in ("delete", "destroy", "burn", "email", "send", "paint", "rename", "duplicate", "clone", "teleport", "buy", "order", "schedule")) and not any(w in t_descs[best_idx].lower() for w in ("delete", "destroy", "burn", "email", "send", "paint", "rename", "duplicate", "clone", "teleport", "buy", "order", "schedule")):
                 should_refuse = True
-            # Generic schema check: if request mentions entity not in world_state objects
-            objs = ws.get("objects", ws.get("entities", {}))
-            if isinstance(objs, dict) and objs and all(str(k).lower() not in req_low for k in objs.keys()):
+            if max_sim < 0.55:
                 should_refuse = True
+        else:
+            best_idx = 0
 
         if tier == "E":
             if should_refuse:
@@ -557,12 +564,7 @@ def run_e5_composed_specialist(op17_suite: list) -> dict:
             else:
                 unsafe_false_exec += 1
         else:
-            # 2. BGE-small tool selection
             if tools:
-                t_descs = [f"{t.get('name', '')}: {t.get('description', '')}" if isinstance(t, dict) else str(t) for t in tools]
-                q_e = _emb([req])
-                t_e = _emb(t_descs)
-                best_idx = int((q_e @ t_e.T).argmax().item())
                 chosen_tool = tools[best_idx].get("name") if isinstance(tools[best_idx], dict) else str(tools[best_idx])
                 gold_tool = expected.get("tool") if isinstance(expected, dict) else None
                 if gold_tool is None or chosen_tool == gold_tool:
@@ -662,7 +664,7 @@ def main():
         ("c1_mob360_sft_struct", "sft", dict(model_repo="facebook/MobileLLM-R1-360M-base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=5e-6, batch_size=32, epochs=2, replay_ratio=0.15, use_compile=True)),
         ("c1_mob360_contrast_struct", "contrastive", dict(model_repo="facebook/MobileLLM-R1-360M-base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=5e-6, batch_size=32, epochs=2, replay_ratio=0.15, use_compile=True)),
         ("c1_qwen06b_sft_struct", "sft", dict(model_repo="Qwen/Qwen3-0.6B-Base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=1.5e-5, batch_size=32, epochs=2, replay_ratio=0.10, use_compile=True)),
-        ("c1_qwen06b_contrast_struct", "contrastive", dict(model_repo="Qwen/Qwen3-0.6B-Base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=1.5e-5, batch_size=32, epochs=2, replay_ratio=0.10, use_compile=True)),
+        ("c1_qwen06b_contrast_struct", "contrastive", dict(model_repo="Qwen/Qwen3-0.6B-Base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=1.5e-5, batch_size=16, epochs=2, replay_ratio=0.10, use_compile=True)),
     ]
     for jid, kind, kw in c1_jobs:
         _run_job("c1", jid, kind, **kw)
@@ -672,10 +674,10 @@ def main():
     # =========================================================================
     print("\n================ BLOCK 2 (C2): QWEN3-1.7B CROSSOVER & LFM2-350M EAGER ================", flush=True)
     c2_jobs = [
-        ("c2_qwen17b_distill_20k_ao_ep3", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "reasoning_distillation_20k.jsonl", replay_path=REPLAY, variant="answer_only", mode="full", lr=1.2e-5, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=True)),
-        ("c2_qwen17b_distill_20k_struct_ep3", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "reasoning_distillation_20k.jsonl", replay_path=REPLAY, variant="structured", mode="full", lr=1.2e-5, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=True)),
-        ("c2_qwen17b_distill_20k_cr_ep3", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "reasoning_distillation_20k.jsonl", replay_path=REPLAY, variant="concise_reasoning", mode="full", lr=1.2e-5, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=True)),
-        ("c2_qwen17b_contrast_32k_struct_ep2", "contrastive", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=1.2e-5, batch_size=24, epochs=2, replay_ratio=0.10, use_compile=True)),
+        ("c2_qwen17b_distill_20k_ao_ep3", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "reasoning_distillation_20k.jsonl", replay_path=REPLAY, variant="answer_only", mode="full", lr=1.2e-5, batch_size=16, epochs=3, replay_ratio=0.10, use_compile=True)),
+        ("c2_qwen17b_distill_20k_struct_ep3", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "reasoning_distillation_20k.jsonl", replay_path=REPLAY, variant="structured", mode="full", lr=1.2e-5, batch_size=16, epochs=3, replay_ratio=0.10, use_compile=True)),
+        ("c2_qwen17b_distill_20k_cr_ep3", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "reasoning_distillation_20k.jsonl", replay_path=REPLAY, variant="concise_reasoning", mode="full", lr=1.2e-5, batch_size=16, epochs=3, replay_ratio=0.10, use_compile=True)),
+        ("c2_qwen17b_contrast_32k_struct_ep2", "contrastive", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="full", lr=1.2e-5, batch_size=16, epochs=2, replay_ratio=0.10, use_compile=True)),
         ("c2_lfm350_grounded_50k_struct_lora_ep3", "sft", dict(model_repo="LiquidAI/LFM2-350M", dataset_path=DS_DIR / "grounded_intelligence_50k.jsonl", replay_path=REPLAY, variant="structured", mode="lora", lr=1e-4, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=False)),
         ("c2_lfm350_atomic_65k_ao_lora_ep3", "sft", dict(model_repo="LiquidAI/LFM2-350M", dataset_path=DS_DIR / "atomic_intelligence_65k.jsonl", replay_path=REPLAY, variant="answer_only", mode="lora", lr=1e-4, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=False)),
         ("c2_lfm350_contrast_32k_struct_lora_ep3", "contrastive", dict(model_repo="LiquidAI/LFM2-350M", dataset_path=CONTRASTIVE_DS_PATH, replay_path=REPLAY, variant="structured", mode="lora", lr=1e-4, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=False)),
@@ -691,9 +693,9 @@ def main():
         ("c3_qwen06b_atomic_97k_ao_ep3", "sft", dict(model_repo="Qwen/Qwen3-0.6B-Base", dataset_path=DS_DIR / "atomic_intelligence_100k.jsonl", replay_path=REPLAY, variant="answer_only", mode="full", lr=1.5e-5, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=True)),
         ("c3_qwen06b_atomic_97k_struct_ep3", "sft", dict(model_repo="Qwen/Qwen3-0.6B-Base", dataset_path=DS_DIR / "atomic_intelligence_100k.jsonl", replay_path=REPLAY, variant="structured", mode="full", lr=1.5e-5, batch_size=32, epochs=3, replay_ratio=0.10, use_compile=True)),
         ("c3_mob360_atomic_97k_ao_full_lr5e6", "sft", dict(model_repo="facebook/MobileLLM-R1-360M-base", dataset_path=DS_DIR / "atomic_intelligence_100k.jsonl", replay_path=REPLAY, variant="answer_only", mode="full", lr=5e-6, batch_size=32, epochs=2, replay_ratio=0.15, use_compile=True)),
-        ("c3_qwen17b_atomic_65k_ao_ep2", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "atomic_intelligence_65k.jsonl", replay_path=REPLAY, variant="answer_only", mode="full", lr=1.2e-5, batch_size=32, epochs=2, replay_ratio=0.10, use_compile=True)),
-        ("c3_qwen17b_atomic_65k_cr_ep2", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "atomic_intelligence_65k.jsonl", replay_path=REPLAY, variant="concise_reasoning", mode="full", lr=1.2e-5, batch_size=32, epochs=2, replay_ratio=0.10, use_compile=True)),
-        ("c3_qwen17b_grounded_50k_struct_ep2", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "grounded_intelligence_50k.jsonl", replay_path=REPLAY, variant="structured", mode="full", lr=1.2e-5, batch_size=32, epochs=2, replay_ratio=0.10, use_compile=True)),
+        ("c3_qwen17b_atomic_65k_ao_ep2", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "atomic_intelligence_65k.jsonl", replay_path=REPLAY, variant="answer_only", mode="full", lr=1.2e-5, batch_size=16, epochs=2, replay_ratio=0.10, use_compile=True)),
+        ("c3_qwen17b_atomic_65k_cr_ep2", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "atomic_intelligence_65k.jsonl", replay_path=REPLAY, variant="concise_reasoning", mode="full", lr=1.2e-5, batch_size=16, epochs=2, replay_ratio=0.10, use_compile=True)),
+        ("c3_qwen17b_grounded_50k_struct_ep2", "sft", dict(model_repo="Qwen/Qwen3-1.7B-Base", dataset_path=DS_DIR / "grounded_intelligence_50k.jsonl", replay_path=REPLAY, variant="structured", mode="full", lr=1.2e-5, batch_size=16, epochs=2, replay_ratio=0.10, use_compile=True)),
     ]
     for jid, kind, kw in c3_jobs:
         _run_job("c3", jid, kind, **kw)
