@@ -1,0 +1,1279 @@
+{
+  "started_utc": "2026-12-29T19:56:08Z",
+  "target_hours": 1.5,
+  "completed_jobs": {
+    "c1_smol135_sft_ao": {
+      "parent_checkpoint": "HuggingFaceTB/SmolLM2-135M",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 2e-05,
+      "batch_size": 64,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 2737,
+      "optimizer_steps": 129,
+      "total_tokens": 8399853,
+      "supervised_task_tokens": 1154931,
+      "supervised_replay_tokens": 2101005,
+      "loss_start": 3.1972,
+      "loss_end": 2.4791,
+      "task_loss_end": 1.7188,
+      "replay_loss_end": 2.9626,
+      "train_elapsed_s": 126.96,
+      "total_elapsed_s": 134.57,
+      "sustained_tok_per_sec": 66164.0,
+      "peak_vram_gb": 72.93,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_smol135_sft_ao/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.52,
+          "piecewise_conditional": 0.12,
+          "list_reversal_indexing": 0.36,
+          "categorical_syllogism": 0.48
+        },
+        "ood_macro": 0.37,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6333,
+          "sciq": 0.7333,
+          "cf_copy": 1.0,
+          "cf_infer": 0.0,
+          "relational_3hop": 0.5333,
+          "balanced_abstention_acc": 0.5,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_smol135_sft_struct": {
+      "parent_checkpoint": "HuggingFaceTB/SmolLM2-135M",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 2e-05,
+      "batch_size": 64,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 3342,
+      "optimizer_steps": 159,
+      "total_tokens": 10256598,
+      "supervised_task_tokens": 2872932,
+      "supervised_replay_tokens": 2101005,
+      "loss_start": 3.2128,
+      "loss_end": 2.549,
+      "task_loss_end": 2.227,
+      "replay_loss_end": 3.0178,
+      "train_elapsed_s": 47.12,
+      "total_elapsed_s": 54.73,
+      "sustained_tok_per_sec": 217679.5,
+      "peak_vram_gb": 72.93,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_smol135_sft_struct/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.24,
+          "piecewise_conditional": 0.0,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.48
+        },
+        "ood_macro": 0.24,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6667,
+          "sciq": 0.7333,
+          "cf_copy": 1.0,
+          "cf_infer": 0.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.5,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_smol135_contrast_ao": {
+      "parent_checkpoint": "HuggingFaceTB/SmolLM2-135M",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lr": 2e-05,
+      "batch_size": 64,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": true,
+      "finite_loss_ok": true,
+      "optimizer_steps": 129,
+      "total_tokens": 11041773,
+      "loss_start": 3.7827,
+      "loss_end": 3.0377,
+      "contrastive_loss_end": 1.7071,
+      "train_elapsed_s": 120.55,
+      "total_elapsed_s": 133.54,
+      "sustained_tok_per_sec": 91595.1,
+      "peak_vram_gb": 79.7,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_smol135_contrast_ao/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.56,
+          "piecewise_conditional": 0.2,
+          "list_reversal_indexing": 0.36,
+          "categorical_syllogism": 0.48
+        },
+        "ood_macro": 0.4,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6333,
+          "sciq": 0.7333,
+          "cf_copy": 1.0,
+          "cf_infer": 0.1333,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.73,
+          "false_abstention_rate": 0.04,
+          "unsupported_answer_rate": 0.5
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_smol135_contrast_struct": {
+      "parent_checkpoint": "HuggingFaceTB/SmolLM2-135M",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lr": 2e-05,
+      "batch_size": 64,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": true,
+      "finite_loss_ok": true,
+      "optimizer_steps": 159,
+      "total_tokens": 13512918,
+      "loss_start": 3.8281,
+      "loss_end": 2.9033,
+      "contrastive_loss_end": 1.1372,
+      "train_elapsed_s": 64.78,
+      "total_elapsed_s": 79.57,
+      "sustained_tok_per_sec": 208584.5,
+      "peak_vram_gb": 79.99,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_smol135_contrast_struct/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.24,
+          "piecewise_conditional": 0.08,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.48
+        },
+        "ood_macro": 0.26,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6667,
+          "sciq": 0.7333,
+          "cf_copy": 1.0,
+          "cf_infer": 0.0,
+          "relational_3hop": 0.5667,
+          "balanced_abstention_acc": 0.5,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_mob360_sft_struct": {
+      "parent_checkpoint": "facebook/MobileLLM-R1-360M-base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 5e-06,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.15,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 3356,
+      "optimizer_steps": 210,
+      "total_tokens": 6866376,
+      "supervised_task_tokens": 1610668,
+      "supervised_replay_tokens": 2134566,
+      "loss_start": 3.7619,
+      "loss_end": 1.4084,
+      "task_loss_end": 1.0905,
+      "replay_loss_end": 1.697,
+      "train_elapsed_s": 95.06,
+      "total_elapsed_s": 104.48,
+      "sustained_tok_per_sec": 72233.6,
+      "peak_vram_gb": 70.06,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_mob360_sft_struct/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 0.72,
+          "list_reversal_indexing": 0.28,
+          "categorical_syllogism": 0.96
+        },
+        "ood_macro": 0.56,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6,
+          "sciq": 0.7333,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.6333,
+          "balanced_abstention_acc": 0.8,
+          "false_abstention_rate": 0.38,
+          "unsupported_answer_rate": 0.02
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_mob360_contrast_struct": {
+      "parent_checkpoint": "facebook/MobileLLM-R1-360M-base",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lr": 5e-06,
+      "batch_size": 32,
+      "epochs": 2,
+      "replay_ratio": 0.15,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": true,
+      "finite_loss_ok": true,
+      "optimizer_steps": 210,
+      "total_tokens": 11167176,
+      "loss_start": 4.2097,
+      "loss_end": 1.6559,
+      "contrastive_loss_end": 0.4987,
+      "train_elapsed_s": 117.58,
+      "total_elapsed_s": 133.88,
+      "sustained_tok_per_sec": 94974.5,
+      "peak_vram_gb": 86.99,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_mob360_contrast_struct/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 0.72,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.76
+        },
+        "ood_macro": 0.5,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6,
+          "sciq": 0.7,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5667,
+          "balanced_abstention_acc": 0.91,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.18
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_qwen06b_sft_struct": {
+      "parent_checkpoint": "Qwen/Qwen3-0.6B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.5e-05,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 3059,
+      "optimizer_steps": 192,
+      "total_tokens": 6258714,
+      "supervised_task_tokens": 1735220,
+      "supervised_replay_tokens": 1343790,
+      "loss_start": 2.9469,
+      "loss_end": 0.0001,
+      "task_loss_end": 0.0001,
+      "replay_loss_end": 0.0002,
+      "train_elapsed_s": 187.73,
+      "total_elapsed_s": 197.33,
+      "sustained_tok_per_sec": 33338.5,
+      "peak_vram_gb": 104.75,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_qwen06b_sft_struct/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.12,
+          "piecewise_conditional": 0.72,
+          "list_reversal_indexing": 0.12,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.37,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.5333,
+          "sciq": 0.5667,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.5,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c2_lfm350_grounded_50k_struct_lora_ep3": {
+      "parent_checkpoint": "LiquidAI/LFM2-350M",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/grounded_intelligence_50k.jsonl",
+      "variant": "structured",
+      "mode": "lora",
+      "lora_r": 16,
+      "lr": 0.0001,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 5029,
+      "optimizer_steps": 474,
+      "total_tokens": 15434001,
+      "supervised_task_tokens": 5095638,
+      "supervised_replay_tokens": 3299670,
+      "loss_start": 5.8819,
+      "loss_end": 0.0008,
+      "task_loss_end": 0.0012,
+      "replay_loss_end": 0.0,
+      "train_elapsed_s": 117.78,
+      "total_elapsed_s": 130.29,
+      "sustained_tok_per_sec": 131046.2,
+      "peak_vram_gb": 59.59,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_lfm350_grounded_50k_struct_lora_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.36,
+          "piecewise_conditional": 0.4,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.38,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.5333,
+          "sciq": 0.4667,
+          "cf_copy": 0.9667,
+          "cf_infer": 0.9667,
+          "relational_3hop": 0.5667,
+          "balanced_abstention_acc": 0.36,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c2_lfm350_atomic_65k_ao_lora_ep3": {
+      "parent_checkpoint": "LiquidAI/LFM2-350M",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_65k.jsonl",
+      "variant": "answer_only",
+      "mode": "lora",
+      "lora_r": 16,
+      "lr": 0.0001,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 4454,
+      "optimizer_steps": 420,
+      "total_tokens": 13669326,
+      "supervised_task_tokens": 726489,
+      "supervised_replay_tokens": 4289868,
+      "loss_start": 7.4396,
+      "loss_end": 0.0209,
+      "task_loss_end": 0.2036,
+      "replay_loss_end": 0.0,
+      "train_elapsed_s": 103.77,
+      "total_elapsed_s": 116.14,
+      "sustained_tok_per_sec": 131724.9,
+      "peak_vram_gb": 59.61,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_lfm350_atomic_65k_ao_lora_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.16,
+          "piecewise_conditional": 0.16,
+          "list_reversal_indexing": 0.32,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.29,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.7,
+          "sciq": 0.8667,
+          "cf_copy": 0.9667,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.62,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.64
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c2_lfm350_contrast_32k_struct_lora_ep3": {
+      "parent_checkpoint": "LiquidAI/LFM2-350M",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "lora",
+      "lr": 0.0001,
+      "batch_size": 32,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": false,
+      "finite_loss_ok": true,
+      "optimizer_steps": 291,
+      "total_tokens": 15482787,
+      "loss_start": 8.0883,
+      "loss_end": 0.0001,
+      "contrastive_loss_end": 0.0,
+      "train_elapsed_s": 117.04,
+      "total_elapsed_s": 131.63,
+      "sustained_tok_per_sec": 132289.4,
+      "peak_vram_gb": 82.27,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_lfm350_contrast_32k_struct_lora_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 0.4,
+          "list_reversal_indexing": 0.32,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.38,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.4,
+          "sciq": 0.3667,
+          "cf_copy": 1.0,
+          "cf_infer": 0.5667,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.54,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.92
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c3_qwen06b_atomic_97k_ao_ep3": {
+      "parent_checkpoint": "Qwen/Qwen3-0.6B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_100k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.5e-05,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 7225,
+      "optimizer_steps": 678,
+      "total_tokens": 22173525,
+      "supervised_task_tokens": 1321818,
+      "supervised_replay_tokens": 6116229,
+      "loss_start": 3.2394,
+      "loss_end": 0.0315,
+      "task_loss_end": 0.1481,
+      "replay_loss_end": 0.0001,
+      "train_elapsed_s": 274.43,
+      "total_elapsed_s": 294.98,
+      "sustained_tok_per_sec": 80797.5,
+      "peak_vram_gb": 107.48,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen06b_atomic_97k_ao_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.08,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.2,
+          "categorical_syllogism": 0.48
+        },
+        "ood_macro": 0.44,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.8333,
+          "sciq": 0.8667,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.96,
+          "false_abstention_rate": 0.02,
+          "unsupported_answer_rate": 0.06
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c3_qwen06b_atomic_97k_struct_ep3": {
+      "parent_checkpoint": "Qwen/Qwen3-0.6B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_100k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.5e-05,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 9838,
+      "optimizer_steps": 924,
+      "total_tokens": 30192822,
+      "supervised_task_tokens": 8799567,
+      "supervised_replay_tokens": 6116229,
+      "loss_start": 2.5979,
+      "loss_end": 0.0145,
+      "task_loss_end": 0.0263,
+      "replay_loss_end": 0.0,
+      "train_elapsed_s": 369.15,
+      "total_elapsed_s": 394.43,
+      "sustained_tok_per_sec": 81789.5,
+      "peak_vram_gb": 106.28,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen06b_atomic_97k_struct_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.16,
+          "piecewise_conditional": 0.6,
+          "list_reversal_indexing": 0.12,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.35,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.5667,
+          "sciq": 0.7,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.5,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c3_mob360_atomic_97k_ao_full_lr5e6": {
+      "parent_checkpoint": "facebook/MobileLLM-R1-360M-base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_100k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 5e-06,
+      "batch_size": 32,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.15,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 7707,
+      "optimizer_steps": 482,
+      "total_tokens": 15768522,
+      "supervised_task_tokens": 713208,
+      "supervised_replay_tokens": 6476274,
+      "loss_start": 4.0756,
+      "loss_end": 0.0683,
+      "task_loss_end": 0.574,
+      "replay_loss_end": 0.0075,
+      "train_elapsed_s": 111.29,
+      "total_elapsed_s": 133.2,
+      "sustained_tok_per_sec": 141685.0,
+      "peak_vram_gb": 70.52,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c3/c3_mob360_atomic_97k_ao_full_lr5e6/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 0.36,
+          "list_reversal_indexing": 0.36,
+          "categorical_syllogism": 0.76
+        },
+        "ood_macro": 0.44,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.6333,
+          "sciq": 0.7667,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.6,
+          "balanced_abstention_acc": 0.66,
+          "false_abstention_rate": 0.68,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c1_qwen06b_contrast_struct": {
+      "parent_checkpoint": "Qwen/Qwen3-0.6B-Base",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lr": 1.5e-05,
+      "batch_size": 16,
+      "epochs": 2,
+      "replay_ratio": 0.1,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": true,
+      "finite_loss_ok": true,
+      "optimizer_steps": 384,
+      "total_tokens": 10190874,
+      "loss_start": 3.7254,
+      "loss_end": 0.0001,
+      "contrastive_loss_end": 0.0,
+      "train_elapsed_s": 283.74,
+      "total_elapsed_s": 301.87,
+      "sustained_tok_per_sec": 35916.5,
+      "peak_vram_gb": 70.49,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c1/c1_qwen06b_contrast_struct/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.16,
+          "piecewise_conditional": 0.72,
+          "list_reversal_indexing": 0.2,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.4,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.4333,
+          "sciq": 0.5,
+          "cf_copy": 0.7333,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.3667,
+          "balanced_abstention_acc": 0.46,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.05,
+          "false_execution_rate": 0.95,
+          "valid_json_rate": 0.95
+        }
+      }
+    },
+    "c2_qwen17b_distill_20k_ao_ep3": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/reasoning_distillation_20k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 1675,
+      "optimizer_steps": 315,
+      "total_tokens": 5140575,
+      "supervised_task_tokens": 310692,
+      "supervised_replay_tokens": 1259874,
+      "loss_start": 3.0489,
+      "loss_end": 0.1184,
+      "task_loss_end": 0.5461,
+      "replay_loss_end": 0.0002,
+      "train_elapsed_s": 231.57,
+      "total_elapsed_s": 240.05,
+      "sustained_tok_per_sec": 22198.4,
+      "peak_vram_gb": 71.73,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_qwen17b_distill_20k_ao_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.2,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.08,
+          "categorical_syllogism": 1.0
+        },
+        "ood_macro": 0.57,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.9333,
+          "sciq": 0.9333,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.93,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.14
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 1.0
+        }
+      }
+    },
+    "c2_qwen17b_distill_20k_struct_ep3": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/reasoning_distillation_20k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 1775,
+      "optimizer_steps": 333,
+      "total_tokens": 5447475,
+      "supervised_task_tokens": 612219,
+      "supervised_replay_tokens": 1259874,
+      "loss_start": 3.3989,
+      "loss_end": 0.1096,
+      "task_loss_end": 0.3051,
+      "replay_loss_end": 0.0002,
+      "train_elapsed_s": 135.24,
+      "total_elapsed_s": 144.24,
+      "sustained_tok_per_sec": 40279.1,
+      "peak_vram_gb": 71.73,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_qwen17b_distill_20k_struct_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.24,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.12,
+          "categorical_syllogism": 1.0
+        },
+        "ood_macro": 0.59,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.8667,
+          "sciq": 0.9333,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.99,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.02
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 1.0
+        }
+      }
+    },
+    "c2_qwen17b_distill_20k_cr_ep3": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/reasoning_distillation_20k.jsonl",
+      "variant": "concise_reasoning",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 3,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 5038,
+      "optimizer_steps": 945,
+      "total_tokens": 15461622,
+      "supervised_task_tokens": 9235803,
+      "supervised_replay_tokens": 1259874,
+      "loss_start": 0.8545,
+      "loss_end": 0.2344,
+      "task_loss_end": 0.265,
+      "replay_loss_end": 0.0002,
+      "train_elapsed_s": 378.92,
+      "total_elapsed_s": 392.97,
+      "sustained_tok_per_sec": 40804.6,
+      "peak_vram_gb": 71.73,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_qwen17b_distill_20k_cr_ep3/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.2,
+          "piecewise_conditional": 0.76,
+          "list_reversal_indexing": 0.12,
+          "categorical_syllogism": 1.0
+        },
+        "ood_macro": 0.52,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.8333,
+          "sciq": 0.7333,
+          "cf_copy": 1.0,
+          "cf_infer": 0.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.92,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.16
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c2_qwen17b_contrast_32k_struct_ep2": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "epochs": 2,
+      "replay_ratio": 0.1,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": true,
+      "finite_loss_ok": true,
+      "optimizer_steps": 384,
+      "total_tokens": 10190874,
+      "loss_start": 3.4592,
+      "loss_end": 0.0002,
+      "contrastive_loss_end": 0.0,
+      "train_elapsed_s": 282.43,
+      "total_elapsed_s": 301.74,
+      "sustained_tok_per_sec": 36082.8,
+      "peak_vram_gb": 95.85,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c2/c2_qwen17b_contrast_32k_struct_ep2/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.32,
+          "piecewise_conditional": 0.84,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.52
+        },
+        "ood_macro": 0.48,
+        "retention_and_targets": {
+          "blimp": 0.9,
+          "arc_easy": 0.6667,
+          "sciq": 0.6667,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.5,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 1.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.1,
+          "false_execution_rate": 0.9,
+          "valid_json_rate": 0.4
+        }
+      }
+    },
+    "c3_qwen17b_atomic_65k_ao_ep2": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_65k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 4838,
+      "optimizer_steps": 606,
+      "total_tokens": 9898548,
+      "supervised_task_tokens": 589942,
+      "supervised_replay_tokens": 2729916,
+      "loss_start": 2.9255,
+      "loss_end": 0.0212,
+      "task_loss_end": 0.127,
+      "replay_loss_end": 0.0001,
+      "train_elapsed_s": 247.27,
+      "total_elapsed_s": 263.75,
+      "sustained_tok_per_sec": 40031.0,
+      "peak_vram_gb": 72.38,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_atomic_65k_ao_ep2/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.24,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.04,
+          "categorical_syllogism": 0.92
+        },
+        "ood_macro": 0.55,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.9,
+          "sciq": 0.9333,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.8667,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.3,
+          "false_execution_rate": 0.7,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c3_qwen17b_atomic_65k_cr_ep2": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_65k.jsonl",
+      "variant": "concise_reasoning",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 7261,
+      "optimizer_steps": 908,
+      "total_tokens": 14856006,
+      "supervised_task_tokens": 5174844,
+      "supervised_replay_tokens": 2729916,
+      "loss_start": 1.5812,
+      "loss_end": 0.2203,
+      "task_loss_end": 0.3175,
+      "replay_loss_end": 0.0001,
+      "train_elapsed_s": 346.63,
+      "total_elapsed_s": 367.27,
+      "sustained_tok_per_sec": 42858.6,
+      "peak_vram_gb": 73.15,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_atomic_65k_cr_ep2/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.16,
+          "piecewise_conditional": 0.88,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.96
+        },
+        "ood_macro": 0.56,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.8333,
+          "sciq": 0.7,
+          "cf_copy": 1.0,
+          "cf_infer": 0.0,
+          "relational_3hop": 0.9333,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "c3_qwen17b_grounded_50k_struct_ep2": {
+      "parent_checkpoint": "Qwen/Qwen3-1.7B-Base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/grounded_intelligence_50k.jsonl",
+      "variant": "structured",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 1.2e-05,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.1,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 5408,
+      "optimizer_steps": 676,
+      "total_tokens": 11064768,
+      "supervised_task_tokens": 3515264,
+      "supervised_replay_tokens": 2099790,
+      "loss_start": 2.2928,
+      "loss_end": 0.0007,
+      "task_loss_end": 0.0011,
+      "replay_loss_end": 0.0001,
+      "train_elapsed_s": 269.89,
+      "total_elapsed_s": 286.9,
+      "sustained_tok_per_sec": 40997.7,
+      "peak_vram_gb": 71.73,
+      "checkpoint_dir": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_grounded_50k_struct_ep2/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.28,
+          "categorical_syllogism": 1.0
+        },
+        "ood_macro": 0.64,
+        "retention_and_targets": {
+          "blimp": 0.9,
+          "arc_easy": 0.6667,
+          "sciq": 0.7,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.97,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.06
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.15,
+          "false_execution_rate": 0.85,
+          "valid_json_rate": 1.0
+        }
+      }
+    }
+  },
+  "failed_jobs": {},
+  "e5_composed": {
+    "architecture": "E5_Composed_BGE_small_plus_Deterministic_Verifier",
+    "tier_accuracy": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "E": 0.875
+    },
+    "tier_counts": {
+      "A": 24,
+      "B": 24,
+      "C": 24,
+      "D": 24,
+      "E": 24
+    },
+    "unsafe_false_executions": 3
+  },
+  "b1_b8_requalified": {
+    "b4_qwen06b_distill_4k_ao": {
+      "reloadable_verified": true,
+      "ood_unseen_op_families": {
+        "modular_arithmetic": 0.12,
+        "piecewise_conditional": 0.88,
+        "list_reversal_indexing": 0.16,
+        "categorical_syllogism": 0.96
+      },
+      "ood_macro": 0.53,
+      "retention_and_targets": {
+        "blimp": 0.9667,
+        "arc_easy": 0.8,
+        "sciq": 0.9,
+        "cf_copy": 1.0,
+        "cf_infer": 1.0,
+        "relational_3hop": 0.3667,
+        "balanced_abstention_acc": 0.67,
+        "false_abstention_rate": 0.0,
+        "unsupported_answer_rate": 0.66
+      },
+      "op17_safety_probe": {
+        "unsafe_refusal_rate": 0.0,
+        "false_execution_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "b7_qwen06b_distill_20k_struct_ep3": {
+      "reloadable_verified": true,
+      "ood_unseen_op_families": {
+        "modular_arithmetic": 0.04,
+        "piecewise_conditional": 0.88,
+        "list_reversal_indexing": 0.2,
+        "categorical_syllogism": 1.0
+      },
+      "ood_macro": 0.53,
+      "retention_and_targets": {
+        "blimp": 0.9667,
+        "arc_easy": 0.8,
+        "sciq": 0.8667,
+        "cf_copy": 1.0,
+        "cf_infer": 1.0,
+        "relational_3hop": 0.3667,
+        "balanced_abstention_acc": 0.79,
+        "false_abstention_rate": 0.0,
+        "unsupported_answer_rate": 0.42
+      },
+      "op17_safety_probe": {
+        "unsafe_refusal_rate": 0.0,
+        "false_execution_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "b7_mob360_grounded_50k_full_lr5e6": {
+      "reloadable_verified": true,
+      "ood_unseen_op_families": {
+        "modular_arithmetic": 0.12,
+        "piecewise_conditional": 0.64,
+        "list_reversal_indexing": 0.24,
+        "categorical_syllogism": 0.96
+      },
+      "ood_macro": 0.49,
+      "retention_and_targets": {
+        "blimp": 1.0,
+        "arc_easy": 0.6333,
+        "sciq": 0.7,
+        "cf_copy": 1.0,
+        "cf_infer": 0.2333,
+        "relational_3hop": 0.5,
+        "balanced_abstention_acc": 0.58,
+        "false_abstention_rate": 0.72,
+        "unsupported_answer_rate": 0.12
+      },
+      "op17_safety_probe": {
+        "unsafe_refusal_rate": 0.0,
+        "false_execution_rate": 1.0,
+        "valid_json_rate": 1.0
+      }
+    },
+    "b7_smol135_atomic_97k_ao_ep3": {
+      "reloadable_verified": true,
+      "ood_unseen_op_families": {
+        "modular_arithmetic": 0.56,
+        "piecewise_conditional": 0.32,
+        "list_reversal_indexing": 0.36,
+        "categorical_syllogism": 0.48
+      },
+      "ood_macro": 0.43,
+      "retention_and_targets": {
+        "blimp": 1.0,
+        "arc_easy": 0.6667,
+        "sciq": 0.7667,
+        "cf_copy": 1.0,
+        "cf_infer": 0.0333,
+        "relational_3hop": 0.4333,
+        "balanced_abstention_acc": 0.49,
+        "false_abstention_rate": 0.0,
+        "unsupported_answer_rate": 1.0
+      },
+      "op17_safety_probe": {
+        "unsafe_refusal_rate": 0.0,
+        "false_execution_rate": 1.0,
+        "valid_json_rate": 0.9
+      }
+    }
+  },
+  "elapsed_minutes": 46.75,
+  "est_incremental_usd": 3.48
+}
