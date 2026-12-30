@@ -1,0 +1,368 @@
+{
+  "id": "ParetoQ-125M-2bit",
+  "family": "MobileLLM-ParetoQ",
+  "repo": "facebook/MobileLLM-ParetoQ-125M-2-bit",
+  "revision": "main",
+  "immutable_sha": "2e367775142fafa944e28a1e8a1fc428e8554fab",
+  "stage": "quantized",
+  "datasets": "ParetoQ QAT 2-bit",
+  "tokens": "unknown",
+  "precision": "int2_qat",
+  "license": "other",
+  "architecture": "llama",
+  "total_params": 143067456,
+  "non_emb_params": 106203456,
+  "vocab_size": 32000,
+  "context_len": 4096,
+  "efficiency": {
+    "weight_mb": 272.9,
+    "peak_mem_mb": 274.6,
+    "ms_per_item": 48.9,
+    "gen_tok_per_sec": 208.4,
+    "total_elapsed_s": 36.2
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 2.3736,
+        "ppl": 10.74,
+        "bpb": 0.8102,
+        "bytes": 672,
+        "tokens": 159
+      },
+      "educational": {
+        "ce": 3.8579,
+        "ppl": 47.36,
+        "bpb": 1.0451,
+        "bytes": 442,
+        "tokens": 83
+      },
+      "stories": {
+        "ce": 4.1712,
+        "ppl": 64.79,
+        "bpb": 1.5045,
+        "bytes": 392,
+        "tokens": 98
+      },
+      "mathematics": {
+        "ce": 3.1607,
+        "ppl": 23.59,
+        "bpb": 1.5698,
+        "bytes": 366,
+        "tokens": 126
+      },
+      "python_code": {
+        "ce": 4.8194,
+        "ppl": 123.89,
+        "bpb": 2.3856,
+        "bytes": 682,
+        "tokens": 234
+      },
+      "conversational": {
+        "ce": 3.7947,
+        "ppl": 44.47,
+        "bpb": 1.3624,
+        "bytes": 438,
+        "tokens": 109
+      },
+      "structured_worlds": {
+        "ce": 4.0005,
+        "ppl": 54.63,
+        "bpb": 2.761,
+        "bytes": 347,
+        "tokens": 166
+      },
+      "unseen_synthetic_rules": {
+        "ce": 3.4592,
+        "ppl": 31.79,
+        "bpb": 2.4953,
+        "bytes": 286,
+        "tokens": 143
+      }
+    },
+    "macro_8domain_bpb": 1.7417,
+    "micro_8domain_bpb": 1.6734
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 0.825,
+      "acc_cal": 0.7,
+      "ci95_wilson": [
+        0.6805,
+        0.9125
+      ],
+      "ci95_boot": [
+        0.825,
+        0.825
+      ],
+      "mc_brier": 0.3221
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.525,
+      "acc_norm": 0.45,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "ci95_boot": [
+        0.45,
+        0.45
+      ],
+      "mc_brier": 0.6986
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.2667,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.1418,
+        0.4445
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.2667
+      ],
+      "mc_brier": 0.8415
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.45,
+      "acc_norm": 0.475,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.7055
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1,
+      "acc_norm": 0.3,
+      "acc_cal": 0.1667,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.8905
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.425,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.2851,
+        0.5781
+      ],
+      "ci95_boot": [
+        0.3636,
+        0.4651
+      ],
+      "mc_brier": 0.7794
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.475,
+      "acc_norm": 0.475,
+      "acc_cal": 0.775,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.5266
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4,
+      "acc_norm": 0.2667,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.1418,
+        0.4445
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.2667
+      ],
+      "mc_brier": 0.7692
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.6333,
+      "acc_norm": 0.6667,
+      "acc_cal": 0.6,
+      "ci95_wilson": [
+        0.4878,
+        0.8077
+      ],
+      "ci95_boot": [
+        0.6667,
+        0.6667
+      ],
+      "mc_brier": 0.5799
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.6,
+      "acc_norm": 0.6,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.446,
+        0.7365
+      ],
+      "ci95_boot": [
+        0.4619,
+        0.725
+      ],
+      "mc_brier": 0.5427
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.325,
+      "acc_norm": 0.3,
+      "acc_cal": 0.35,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.777
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.475,
+      "acc_norm": 0.475,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.0,
+        0.95
+      ],
+      "mc_brier": 0.5115
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.4,
+      "acc_norm": 0.35,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.275,
+        0.425
+      ],
+      "mc_brier": 0.8795
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.375,
+      "acc_cal": 0.125,
+      "ci95_wilson": [
+        0.2422,
+        0.5297
+      ],
+      "ci95_boot": [
+        0.2,
+        0.55
+      ],
+      "mc_brier": 0.7476
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 0.95,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.3576
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.0,
+      "acc_norm": 0.025,
+      "acc_cal": 0.0,
+      "ci95_wilson": [
+        0.0044,
+        0.1288
+      ],
+      "ci95_boot": [
+        0.0,
+        0.075
+      ],
+      "mc_brier": 0.932
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.3773,
+        0.6227
+      ],
+      "ci95_boot": [
+        0.5,
+        0.5
+      ],
+      "mc_brier": 0.5467,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.475,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.0,
+        0.95
+      ],
+      "mc_brier": 0.6928
+    }
+  },
+  "generations": {
+    "factual": "plants convert carbon dioxide into sugars and starches. The process is called photosynthesis because the plants use the sunlight to convert carbon dio",
+    "code": "Lo, hi = 0, len(arr) - 1\nLo, hi = 0, len(arr) - 1\nLo,",
+    "arithmetic": "60 miles.\nThe total distance travelled is 60 miles.\nThe total time taken is 60 minutes.\nThe total time",
+    "counterfactual": "1.5 days.\nThe planet is a small, rocky, white dwarf star. It is the brightest star in the constell"
+  }
+}

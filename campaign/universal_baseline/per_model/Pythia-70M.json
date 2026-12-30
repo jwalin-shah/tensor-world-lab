@@ -1,0 +1,368 @@
+{
+  "id": "Pythia-70M",
+  "family": "Pythia",
+  "repo": "EleutherAI/pythia-70m-deduped",
+  "revision": "step143000",
+  "immutable_sha": "9a7c847e93250c8f24d4b7e7134dbf369e8fc9cb",
+  "stage": "base",
+  "datasets": "The Pile (deduped)",
+  "tokens": 300000000000,
+  "precision": "bf16",
+  "license": "unknown",
+  "architecture": "gpt_neox",
+  "total_params": 70426624,
+  "non_emb_params": 18915328,
+  "vocab_size": 50304,
+  "context_len": 2048,
+  "efficiency": {
+    "weight_mb": 134.3,
+    "peak_mem_mb": 136.1,
+    "ms_per_item": 17.2,
+    "gen_tok_per_sec": 627.5,
+    "total_elapsed_s": 13.1
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 5.7806,
+        "ppl": 323.95,
+        "bpb": 1.4272,
+        "bytes": 672,
+        "tokens": 115
+      },
+      "educational": {
+        "ce": 6.914,
+        "ppl": 1006.23,
+        "bpb": 1.6023,
+        "bytes": 442,
+        "tokens": 71
+      },
+      "stories": {
+        "ce": 6.8675,
+        "ppl": 960.58,
+        "bpb": 2.0473,
+        "bytes": 392,
+        "tokens": 81
+      },
+      "mathematics": {
+        "ce": 5.0642,
+        "ppl": 158.25,
+        "bpb": 2.096,
+        "bytes": 366,
+        "tokens": 105
+      },
+      "python_code": {
+        "ce": 4.6162,
+        "ppl": 101.1,
+        "bpb": 2.2069,
+        "bytes": 682,
+        "tokens": 226
+      },
+      "conversational": {
+        "ce": 6.7247,
+        "ppl": 832.69,
+        "bpb": 2.1264,
+        "bytes": 438,
+        "tokens": 96
+      },
+      "structured_worlds": {
+        "ce": 5.9698,
+        "ppl": 391.43,
+        "bpb": 3.7479,
+        "bytes": 347,
+        "tokens": 151
+      },
+      "unseen_synthetic_rules": {
+        "ce": 6.0773,
+        "ppl": 435.85,
+        "bpb": 3.7401,
+        "bytes": 286,
+        "tokens": 122
+      }
+    },
+    "macro_8domain_bpb": 2.3743,
+    "micro_8domain_bpb": 2.2189
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.725,
+      "acc_norm": 0.75,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.5981,
+        0.8581
+      ],
+      "ci95_boot": [
+        0.75,
+        0.75
+      ],
+      "mc_brier": 0.3467
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.275,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.275,
+        0.275
+      ],
+      "mc_brier": 0.9347
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.5,
+      "acc_norm": 0.2333,
+      "acc_cal": 0.2667,
+      "ci95_wilson": [
+        0.1179,
+        0.4093
+      ],
+      "ci95_boot": [
+        0.2333,
+        0.2333
+      ],
+      "mc_brier": 0.9579
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.375,
+      "acc_norm": 0.475,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.8699
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1,
+      "acc_norm": 0.1667,
+      "acc_cal": 0.2667,
+      "ci95_wilson": [
+        0.0734,
+        0.3356
+      ],
+      "ci95_boot": [
+        0.1667,
+        0.1667
+      ],
+      "mc_brier": 0.9732
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.15,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.0706,
+        0.2907
+      ],
+      "ci95_boot": [
+        0.0667,
+        0.2308
+      ],
+      "mc_brier": 1.0138
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.45,
+      "acc_norm": 0.45,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "ci95_boot": [
+        0.45,
+        0.45
+      ],
+      "mc_brier": 0.5
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3,
+      "acc_norm": 0.2,
+      "acc_cal": 0.3333,
+      "ci95_wilson": [
+        0.095,
+        0.3731
+      ],
+      "ci95_boot": [
+        0.2,
+        0.2
+      ],
+      "mc_brier": 0.9153
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.6667,
+      "acc_norm": 0.6,
+      "acc_cal": 0.6667,
+      "ci95_wilson": [
+        0.4232,
+        0.7541
+      ],
+      "ci95_boot": [
+        0.6,
+        0.6
+      ],
+      "mc_brier": 0.6891
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.2635,
+        0.554
+      ],
+      "ci95_boot": [
+        0.3,
+        0.5
+      ],
+      "mc_brier": 0.6956
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.1,
+        0.35
+      ],
+      "mc_brier": 0.8726
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.575,
+      "acc_norm": 0.575,
+      "acc_cal": 0.575,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.5,
+        0.675
+      ],
+      "mc_brier": 0.5
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.25,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.15,
+        0.375
+      ],
+      "mc_brier": 0.7551
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.275,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.225,
+        0.3
+      ],
+      "mc_brier": 0.75
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.725,
+      "acc_norm": 0.725,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.5716,
+        0.8389
+      ],
+      "ci95_boot": [
+        0.575,
+        0.9
+      ],
+      "mc_brier": 0.5604
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.075,
+      "acc_norm": 0.075,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.0258,
+        0.1986
+      ],
+      "ci95_boot": [
+        0.0,
+        0.125
+      ],
+      "mc_brier": 1.1645
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.4,
+      "acc_norm": 0.5333,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.4089,
+        0.6537
+      ],
+      "ci95_boot": [
+        0.5,
+        0.5667
+      ],
+      "mc_brier": 0.694,
+      "answerable_acc": 0.0667,
+      "false_abstention_rate": 0.9,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.5,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.175,
+        0.7381
+      ],
+      "mc_brier": 0.6953
+    }
+  },
+  "generations": {
+    "factual": ",,,,,,, the,), the),\"\"\"\"!\n\"!!\n\n!\n\"!\n\n!",
+    "code": "#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+    "arithmetic": " 1, the 1,, and,,,, and,),, the,, and,), the\"!!\n\n!!!",
+    "counterfactual": " about\n\n0!0!!!!!!!!!!!!!!!!!!!!!!!!!!"
+  }
+}

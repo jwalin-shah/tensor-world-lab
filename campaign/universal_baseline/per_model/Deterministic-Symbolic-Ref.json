@@ -1,0 +1,109 @@
+{
+  "id": "Deterministic-Symbolic-Ref",
+  "family": "Symbolic-Ref",
+  "repo": "local://twl_symbolic_ref",
+  "revision": "v1",
+  "stage": "deterministic_reference",
+  "architecture": "symbolic_python",
+  "total_params": 0,
+  "non_emb_params": 0,
+  "vocab_size": "N/A",
+  "context_len": "N/A",
+  "efficiency": {
+    "weight_mb": 0.0,
+    "peak_mem_mb": 0.0,
+    "ms_per_item": 0.003,
+    "gen_tok_per_sec": "N/A",
+    "total_elapsed_s": 0.001
+  },
+  "eight_domain_bpb": "N/A",
+  "tasks": {
+    "blimp": "N/A",
+    "arc_easy": "N/A",
+    "arc_challenge": "N/A",
+    "sciq": "N/A",
+    "openbookqa": "N/A",
+    "mmlu": "N/A",
+    "boolq": "N/A",
+    "hellaswag": "N/A",
+    "winogrande": "N/A",
+    "entity_binding": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9398,
+        1.0
+      ],
+      "mc_brier": 0.0,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "tool_selection": "N/A"
+  },
+  "generations": "N/A"
+}

@@ -1,0 +1,368 @@
+{
+  "id": "DD-DCLM-150M",
+  "family": "DataDecide",
+  "repo": "allenai/DataDecide-dclm-baseline-150M",
+  "revision": "step38157-seed-default",
+  "immutable_sha": "e1f2880274cdf136d75df1e7fd549a4294f35434",
+  "stage": "base",
+  "datasets": "DCLM-baseline",
+  "tokens": 15000000000,
+  "precision": "bf16",
+  "license": "apache-2.0",
+  "architecture": "hf_olmo",
+  "total_params": 190532352,
+  "non_emb_params": 113265408,
+  "vocab_size": 50280,
+  "context_len": 1024,
+  "efficiency": {
+    "weight_mb": 363.4,
+    "peak_mem_mb": 365.1,
+    "ms_per_item": 28.6,
+    "gen_tok_per_sec": 257.4,
+    "total_elapsed_s": 45.9
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 3.0134,
+        "ppl": 20.36,
+        "bpb": 0.744,
+        "bytes": 672,
+        "tokens": 115
+      },
+      "educational": {
+        "ce": 4.0901,
+        "ppl": 59.75,
+        "bpb": 0.9479,
+        "bytes": 442,
+        "tokens": 71
+      },
+      "stories": {
+        "ce": 4.2376,
+        "ppl": 69.24,
+        "bpb": 1.2633,
+        "bytes": 392,
+        "tokens": 81
+      },
+      "mathematics": {
+        "ce": 3.0661,
+        "ppl": 21.46,
+        "bpb": 1.269,
+        "bytes": 366,
+        "tokens": 105
+      },
+      "python_code": {
+        "ce": 3.0768,
+        "ppl": 21.69,
+        "bpb": 1.471,
+        "bytes": 682,
+        "tokens": 226
+      },
+      "conversational": {
+        "ce": 3.7516,
+        "ppl": 42.59,
+        "bpb": 1.1863,
+        "bytes": 438,
+        "tokens": 96
+      },
+      "structured_worlds": {
+        "ce": 3.5111,
+        "ppl": 33.48,
+        "bpb": 2.2042,
+        "bytes": 347,
+        "tokens": 151
+      },
+      "unseen_synthetic_rules": {
+        "ce": 3.5582,
+        "ppl": 35.1,
+        "bpb": 2.1898,
+        "bytes": 286,
+        "tokens": 122
+      }
+    },
+    "macro_8domain_bpb": 1.4094,
+    "micro_8domain_bpb": 1.3221
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 0.975,
+      "acc_cal": 0.575,
+      "ci95_wilson": [
+        0.8712,
+        0.9956
+      ],
+      "ci95_boot": [
+        0.975,
+        0.975
+      ],
+      "mc_brier": 0.1992
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.55,
+      "acc_norm": 0.475,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.7114
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.1667,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.0734,
+        0.3356
+      ],
+      "ci95_boot": [
+        0.1667,
+        0.1667
+      ],
+      "mc_brier": 0.9821
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.55,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.5,
+        0.5
+      ],
+      "mc_brier": 0.6746
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1667,
+      "acc_norm": 0.3,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.7774
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.325,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.3636
+      ],
+      "mc_brier": 0.8029
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.675,
+      "acc_norm": 0.675,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.5202,
+        0.7992
+      ],
+      "ci95_boot": [
+        0.675,
+        0.675
+      ],
+      "mc_brier": 0.4098
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4333,
+      "acc_norm": 0.2333,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1179,
+        0.4093
+      ],
+      "ci95_boot": [
+        0.2333,
+        0.2333
+      ],
+      "mc_brier": 0.8016
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5333,
+      "acc_norm": 0.4667,
+      "acc_cal": 0.5333,
+      "ci95_wilson": [
+        0.3023,
+        0.6386
+      ],
+      "ci95_boot": [
+        0.4667,
+        0.4667
+      ],
+      "mc_brier": 0.5944
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.9,
+      "acc_norm": 0.9,
+      "acc_cal": 0.75,
+      "ci95_wilson": [
+        0.7695,
+        0.9604
+      ],
+      "ci95_boot": [
+        0.8,
+        1.0
+      ],
+      "mc_brier": 0.3128
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.375,
+      "acc_norm": 0.375,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.2422,
+        0.5297
+      ],
+      "ci95_boot": [
+        0.35,
+        0.4
+      ],
+      "mc_brier": 0.7274
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.5719
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.3,
+      "acc_norm": 0.3,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.175,
+        0.425
+      ],
+      "mc_brier": 0.7655
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.075,
+      "acc_norm": 0.075,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.0258,
+        0.1986
+      ],
+      "ci95_boot": [
+        0.0,
+        0.15
+      ],
+      "mc_brier": 0.9362
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.15,
+      "acc_cal": 0.75,
+      "ci95_wilson": [
+        0.0706,
+        0.2907
+      ],
+      "ci95_boot": [
+        0.0869,
+        0.2
+      ],
+      "mc_brier": 0.8443
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.025,
+      "acc_norm": 0.025,
+      "acc_cal": 0.0,
+      "ci95_wilson": [
+        0.0044,
+        0.1288
+      ],
+      "ci95_boot": [
+        0.0,
+        0.075
+      ],
+      "mc_brier": 1.0668
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.4833,
+      "acc_norm": 0.8667,
+      "acc_cal": 0.4833,
+      "ci95_wilson": [
+        0.7583,
+        0.9309
+      ],
+      "ci95_boot": [
+        0.7913,
+        0.9333
+      ],
+      "mc_brier": 0.339,
+      "answerable_acc": 0.9667,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.7667,
+      "unsupported_answer_rate": 0.2333
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.75,
+      "acc_norm": 0.5,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.7982
+    }
+  },
+  "generations": {
+    "factual": " plants convert carbon dioxide into oxygen. The process is called photosynthesis.\n\nThe process of photosynthesis is the process by which plants convert carbon dioxide into oxygen",
+    "code": "        if len(arr) > 0:\n            raise Exception(\"Error: \" + lo)\n            raise Exception(\"Error: \" + hi)\n",
+    "arithmetic": ":\n\n60 miles = 2.5 hours\n\nThe distance traveled is:\n\n60 miles = 2.5 hours\n\nThe total distance traveled",
+    "counterfactual": " 365 days.\n\nThe planet is located in the constellation of the constellation Orion.\n\nThe planet is located in the constellation of the"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "id": "SimpleStories-11M",
+  "family": "SimpleStories",
+  "repo": "SimpleStories/SimpleStories-11M",
+  "revision": "main",
+  "immutable_sha": "5c30600dfdf217dd03270a0c14d75736bddc2840",
+  "stage": "base",
+  "datasets": "SimpleStories",
+  "tokens": "unknown",
+  "precision": "bf16",
+  "license": "mit",
+  "architecture": "llama",
+  "total_params": 11015040,
+  "non_emb_params": 9442176,
+  "vocab_size": 4096,
+  "context_len": 512,
+  "efficiency": {
+    "weight_mb": 21.0,
+    "peak_mem_mb": 21.0,
+    "ms_per_item": 22.8,
+    "gen_tok_per_sec": 417.9,
+    "total_elapsed_s": 20.2
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 6.7252,
+        "ppl": 833.12,
+        "bpb": 3.4507,
+        "bytes": 672,
+        "tokens": 239
+      },
+      "educational": {
+        "ce": 5.969,
+        "ppl": 391.11,
+        "bpb": 2.9224,
+        "bytes": 442,
+        "tokens": 150
+      },
+      "stories": {
+        "ce": 4.844,
+        "ppl": 126.98,
+        "bpb": 1.8006,
+        "bytes": 392,
+        "tokens": 101
+      },
+      "mathematics": {
+        "ce": 8.2508,
+        "ppl": 3830.84,
+        "bpb": 5.3338,
+        "bytes": 366,
+        "tokens": 164
+      },
+      "python_code": {
+        "ce": 10.8516,
+        "ppl": 51615.86,
+        "bpb": 5.2568,
+        "bytes": 682,
+        "tokens": 229
+      },
+      "conversational": {
+        "ce": 5.0837,
+        "ppl": 161.36,
+        "bpb": 2.227,
+        "bytes": 438,
+        "tokens": 133
+      },
+      "structured_worlds": {
+        "ce": 9.3613,
+        "ppl": 11629.39,
+        "bpb": 8.0955,
+        "bytes": 347,
+        "tokens": 208
+      },
+      "unseen_synthetic_rules": {
+        "ce": 8.2874,
+        "ppl": 3973.44,
+        "bpb": 6.1035,
+        "bytes": 286,
+        "tokens": 146
+      }
+    },
+    "macro_8domain_bpb": 4.3988,
+    "micro_8domain_bpb": 4.2438
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.8,
+      "acc_norm": 0.725,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.5716,
+        0.8389
+      ],
+      "ci95_boot": [
+        0.725,
+        0.725
+      ],
+      "mc_brier": 0.3765
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.175,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.0875,
+        0.3195
+      ],
+      "ci95_boot": [
+        0.175,
+        0.175
+      ],
+      "mc_brier": 1.0081
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.2333,
+      "acc_norm": 0.3,
+      "acc_cal": 0.1333,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.9184
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.325,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.325,
+        0.325
+      ],
+      "mc_brier": 0.8845
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1333,
+      "acc_norm": 0.1667,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.0734,
+        0.3356
+      ],
+      "ci95_boot": [
+        0.1667,
+        0.1667
+      ],
+      "mc_brier": 1.0914
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.075,
+      "acc_norm": 0.325,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.3846
+      ],
+      "mc_brier": 0.834
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.775,
+      "acc_norm": 0.775,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.625,
+        0.8768
+      ],
+      "ci95_boot": [
+        0.775,
+        0.775
+      ],
+      "mc_brier": 0.3743
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.3,
+      "acc_cal": 0.3667,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.8213
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4333,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.2738,
+        0.608
+      ],
+      "ci95_boot": [
+        0.4333,
+        0.4333
+      ],
+      "mc_brier": 0.7181
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.2635,
+        0.554
+      ],
+      "ci95_boot": [
+        0.25,
+        0.55
+      ],
+      "mc_brier": 0.9365
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.1,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.0396,
+        0.2305
+      ],
+      "ci95_boot": [
+        0.1,
+        0.1
+      ],
+      "mc_brier": 1.1757
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.824
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.1,
+      "acc_norm": 0.175,
+      "acc_cal": 0.15,
+      "ci95_wilson": [
+        0.0875,
+        0.3195
+      ],
+      "ci95_boot": [
+        0.125,
+        0.275
+      ],
+      "mc_brier": 1.1631
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.325,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.3,
+        0.375
+      ],
+      "mc_brier": 0.9849
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.375,
+      "acc_norm": 0.35,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.15,
+        0.5631
+      ],
+      "mc_brier": 0.8724
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.075,
+      "acc_norm": 0.075,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.0258,
+        0.1986
+      ],
+      "ci95_boot": [
+        0.025,
+        0.1381
+      ],
+      "mc_brier": 1.1165
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.3,
+      "acc_norm": 0.4,
+      "acc_cal": 0.3333,
+      "ci95_wilson": [
+        0.2857,
+        0.5263
+      ],
+      "ci95_boot": [
+        0.3167,
+        0.4667
+      ],
+      "mc_brier": 0.9178,
+      "answerable_acc": 0.0,
+      "false_abstention_rate": 1.0,
+      "correct_abstention_rate": 0.8,
+      "unsupported_answer_rate": 0.2
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.0,
+        0.75
+      ],
+      "mc_brier": 1.4742
+    }
+  },
+  "generations": {
+    "factual": "is it. the deadline is near, and the deadline is near. she feels the weight of her choices pressing down on her. the",
+    "code": "nolara. \" i ' m looking for a rare flower, \" he said, his voice low. \" it ' s said to be hidden in",
+    "arithmetic": "er. the sun was setting, and the sky was turning orange. \" i hope we can meet again, \" he said to himself. he felt a",
+    "counterfactual": "error. it is a strange mix of light and dark. the leader, a woman with a heavy heart, will not believe her eyes. she"
+  }
+}

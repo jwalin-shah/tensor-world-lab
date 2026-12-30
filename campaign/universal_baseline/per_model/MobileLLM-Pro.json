@@ -1,0 +1,368 @@
+{
+  "id": "MobileLLM-Pro",
+  "family": "MobileLLM-Pro",
+  "repo": "facebook/MobileLLM-Pro",
+  "revision": "main",
+  "immutable_sha": "64b1a239e90f1da9e6385bd2f4cd4af19297d4f4",
+  "stage": "instruction_tuned",
+  "datasets": "unknown (Meta MobileLLM-Pro)",
+  "tokens": "unknown",
+  "precision": "bf16",
+  "license": "fair-noncommercial-research-license",
+  "architecture": "llama4_text",
+  "total_params": 1084453120,
+  "non_emb_params": 825831680,
+  "vocab_size": 202048,
+  "context_len": 131072,
+  "efficiency": {
+    "weight_mb": 2068.4,
+    "peak_mem_mb": 2071.1,
+    "ms_per_item": 100.1,
+    "gen_tok_per_sec": 87.4,
+    "total_elapsed_s": 73.7
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 15.5128,
+        "ppl": 5459322.93,
+        "bpb": 3.9632,
+        "bytes": 672,
+        "tokens": 119
+      },
+      "educational": {
+        "ce": 16.3251,
+        "ppl": 12299592.99,
+        "bpb": 3.73,
+        "bytes": 442,
+        "tokens": 70
+      },
+      "stories": {
+        "ce": 15.8106,
+        "ppl": 7353068.41,
+        "bpb": 4.8878,
+        "bytes": 392,
+        "tokens": 84
+      },
+      "mathematics": {
+        "ce": 14.1556,
+        "ppl": 1405113.79,
+        "bpb": 6.3052,
+        "bytes": 366,
+        "tokens": 113
+      },
+      "python_code": {
+        "ce": 13.8738,
+        "ppl": 1060066.8,
+        "bpb": 5.8404,
+        "bytes": 682,
+        "tokens": 199
+      },
+      "conversational": {
+        "ce": 15.0189,
+        "ppl": 3331394.89,
+        "bpb": 4.5512,
+        "bytes": 438,
+        "tokens": 92
+      },
+      "structured_worlds": {
+        "ce": 13.3658,
+        "ppl": 637823.39,
+        "bpb": 6.7795,
+        "bytes": 347,
+        "tokens": 122
+      },
+      "unseen_synthetic_rules": {
+        "ce": 13.6976,
+        "ppl": 888740.04,
+        "bpb": 8.637,
+        "bytes": 286,
+        "tokens": 125
+      }
+    },
+    "macro_8domain_bpb": 5.5868,
+    "micro_8domain_bpb": 5.3338
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.65,
+      "acc_norm": 0.575,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.575,
+        0.575
+      ],
+      "mc_brier": 0.4887
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.25,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.25,
+        0.25
+      ],
+      "mc_brier": 0.8912
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.3,
+      "acc_norm": 0.1667,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.0734,
+        0.3356
+      ],
+      "ci95_boot": [
+        0.1667,
+        0.1667
+      ],
+      "mc_brier": 0.8923
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.225,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.225,
+        0.225
+      ],
+      "mc_brier": 0.9305
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1333,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.0667,
+      "ci95_wilson": [
+        0.1923,
+        0.5122
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.3333
+      ],
+      "mc_brier": 0.8708
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.225,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.1538,
+        0.3333
+      ],
+      "mc_brier": 0.8
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.275,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.275,
+        0.275
+      ],
+      "mc_brier": 0.8967
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.2667,
+      "acc_norm": 0.3,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.789
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.2459,
+        0.5768
+      ],
+      "ci95_boot": [
+        0.4,
+        0.4
+      ],
+      "mc_brier": 0.8044
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.45,
+      "acc_norm": 0.45,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "ci95_boot": [
+        0.35,
+        0.55
+      ],
+      "mc_brier": 0.7443
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.15,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.15,
+        0.35
+      ],
+      "mc_brier": 0.9417
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.521
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.2,
+        0.325
+      ],
+      "mc_brier": 0.8066
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.325,
+      "acc_norm": 0.325,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.25,
+        0.45
+      ],
+      "mc_brier": 0.857
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.025,
+      "acc_norm": 0.025,
+      "acc_cal": 0.15,
+      "ci95_wilson": [
+        0.0044,
+        0.1288
+      ],
+      "ci95_boot": [
+        0.0,
+        0.075
+      ],
+      "mc_brier": 1.0553
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.075,
+        0.45
+      ],
+      "mc_brier": 0.8371
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.2667,
+      "ci95_wilson": [
+        0.1578,
+        0.3723
+      ],
+      "ci95_boot": [
+        0.1746,
+        0.3167
+      ],
+      "mc_brier": 0.9652,
+      "answerable_acc": 0.5,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.0,
+        0.75
+      ],
+      "mc_brier": 0.8831
+    }
+  },
+  "generations": {
+    "factual": "user",
+    "code": "user.user in range`\"}`\"}\")\"}\")`\")\"}\")`\")\"}\")\"}\")\"}\")\"}\")\"}\")\"}\")\"}",
+    "arithmetic": "user in out users Microsem Microsem Micros permic Micros permicmicmicmicmicmicmicmicmicmicmicmicmicmic",
+    "counterfactual": "user inuser inclined based on. 1. \n\n"
+  }
+}

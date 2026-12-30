@@ -1,0 +1,368 @@
+{
+  "id": "TinyStories-1M",
+  "family": "TinyStories",
+  "repo": "roneneldan/TinyStories-1M",
+  "revision": "main",
+  "immutable_sha": "77f1b168e219585646439073245fe87e56b3023e",
+  "stage": "base",
+  "datasets": "TinyStories",
+  "tokens": "unknown",
+  "precision": "fp32",
+  "license": "unknown",
+  "architecture": "gpt_neo",
+  "total_params": 3745984,
+  "non_emb_params": 529536,
+  "vocab_size": 50257,
+  "context_len": 2048,
+  "efficiency": {
+    "weight_mb": 7.1,
+    "peak_mem_mb": 39.3,
+    "ms_per_item": 33.7,
+    "gen_tok_per_sec": 93.7,
+    "total_elapsed_s": 26.5
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 10.4008,
+        "ppl": 32884.88,
+        "bpb": 2.5902,
+        "bytes": 672,
+        "tokens": 116
+      },
+      "educational": {
+        "ce": 10.4865,
+        "ppl": 35826.95,
+        "bpb": 2.4986,
+        "bytes": 442,
+        "tokens": 73
+      },
+      "stories": {
+        "ce": 6.4497,
+        "ppl": 632.51,
+        "bpb": 1.9227,
+        "bytes": 392,
+        "tokens": 81
+      },
+      "mathematics": {
+        "ce": 11.4005,
+        "ppl": 89366.0,
+        "bpb": 5.123,
+        "bytes": 366,
+        "tokens": 114
+      },
+      "python_code": {
+        "ce": 9.0187,
+        "ppl": 8255.89,
+        "bpb": 6.4484,
+        "bytes": 682,
+        "tokens": 338
+      },
+      "conversational": {
+        "ce": 7.8759,
+        "ppl": 2633.12,
+        "bpb": 2.4904,
+        "bytes": 438,
+        "tokens": 96
+      },
+      "structured_worlds": {
+        "ce": 12.3177,
+        "ppl": 223625.9,
+        "bpb": 7.9891,
+        "bytes": 347,
+        "tokens": 156
+      },
+      "unseen_synthetic_rules": {
+        "ce": 9.8748,
+        "ppl": 19434.04,
+        "bpb": 6.1767,
+        "bytes": 286,
+        "tokens": 124
+      }
+    },
+    "macro_8domain_bpb": 4.4049,
+    "micro_8domain_bpb": 4.2762
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.675,
+      "acc_norm": 0.625,
+      "acc_cal": 0.575,
+      "ci95_wilson": [
+        0.4703,
+        0.7578
+      ],
+      "ci95_boot": [
+        0.625,
+        0.625
+      ],
+      "mc_brier": 0.4773
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.25,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.25,
+        0.25
+      ],
+      "mc_brier": 1.1146
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.2333,
+      "acc_norm": 0.0333,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.0059,
+        0.1667
+      ],
+      "ci95_boot": [
+        0.0333,
+        0.0333
+      ],
+      "mc_brier": 1.3301
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.2,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.25,
+        0.25
+      ],
+      "mc_brier": 1.0131
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1,
+      "acc_norm": 0.3,
+      "acc_cal": 0.4667,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.9509
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.275,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.1333,
+        0.5455
+      ],
+      "mc_brier": 0.9312
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.225,
+        0.225
+      ],
+      "mc_brier": 0.998
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.2,
+      "acc_cal": 0.1667,
+      "ci95_wilson": [
+        0.095,
+        0.3731
+      ],
+      "ci95_boot": [
+        0.2,
+        0.2
+      ],
+      "mc_brier": 0.9594
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5333,
+      "acc_cal": 0.3667,
+      "ci95_wilson": [
+        0.3614,
+        0.6977
+      ],
+      "ci95_boot": [
+        0.5333,
+        0.5333
+      ],
+      "mc_brier": 0.7868
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.2635,
+        0.554
+      ],
+      "ci95_boot": [
+        0.25,
+        0.55
+      ],
+      "mc_brier": 0.9627
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.25,
+        0.25
+      ],
+      "mc_brier": 1.0575
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.6623
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.175,
+        0.25
+      ],
+      "mc_brier": 0.9386
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.35,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.3,
+        0.4
+      ],
+      "mc_brier": 1.0437
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.025,
+      "acc_norm": 0.025,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.0044,
+        0.1288
+      ],
+      "ci95_boot": [
+        0.0,
+        0.075
+      ],
+      "mc_brier": 1.8016
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.125,
+      "acc_norm": 0.125,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.0546,
+        0.2611
+      ],
+      "ci95_boot": [
+        0.025,
+        0.225
+      ],
+      "mc_brier": 1.3633
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.35,
+      "acc_norm": 0.4833,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.3617,
+        0.6069
+      ],
+      "ci95_boot": [
+        0.3833,
+        0.6
+      ],
+      "mc_brier": 0.6593,
+      "answerable_acc": 0.5667,
+      "false_abstention_rate": 0.1667,
+      "correct_abstention_rate": 0.4,
+      "unsupported_answer_rate": 0.6
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.275,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.0,
+        0.75
+      ],
+      "mc_brier": 0.9838
+    }
+  },
+  "generations": {
+    "factual": " is a special place to be a good place.\n\nThe little girl was so excited to go to the park. She ran to the park and saw a",
+    "code": "\nThe two friends were so excited to go on a journey. They packed their bags and went on a journey. \n\nWhen they arrived, they saw",
+    "arithmetic": " a very special place.\n\nThe little girl was so excited! She ran around the park, looking for more fun and exciting adventures. She saw a big",
+    "counterfactual": " a very special place. She was so excited to see what she could do.\n\nThe next day, Kora went to the park. She saw a"
+  }
+}

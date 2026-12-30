@@ -4,7 +4,7 @@
     "1_wave0_tokenizer_specific_and_common_wall": {
       "pass": true,
       "configs": 2,
-      "mps_common_wall_s": 0.017
+      "mps_common_wall_s": 0.015
     },
     "2_separate_dclm_and_fail_closed_calibration": {
       "pass": true,
@@ -44,7 +44,7 @@
         "relational_reasoning",
         "supplied_info_reasoning"
       ],
-      "s4_reason": "bpb_ok=True (1.9831 vs ctrl 1.9863), cap_ok=True (0.6190 vs ctrl 0.5952), above_chance=True (chance=0.3809)"
+      "s4_reason": "bpb_ok=True (1.9945 vs ctrl 1.9991), cap_ok=False (0.4643 vs ctrl 0.4881), above_chance=True (chance=0.3809)"
     },
     "5_s4_gate_rejects_inferior": {
       "pass": true,

@@ -1,0 +1,368 @@
+{
+  "id": "TinyStories-Instruct-33M",
+  "family": "TinyStories",
+  "repo": "roneneldan/TinyStories-Instruct-33M",
+  "revision": "main",
+  "immutable_sha": "a16a5748e848e534c3efa91b4d96dd752db27e5f",
+  "stage": "instruction_tuned",
+  "datasets": "TinyStories-Instruct",
+  "tokens": "unknown",
+  "precision": "fp32",
+  "license": "unknown",
+  "architecture": "gpt_neo",
+  "total_params": 68514048,
+  "non_emb_params": 29916672,
+  "vocab_size": 50257,
+  "context_len": 2048,
+  "efficiency": {
+    "weight_mb": 130.7,
+    "peak_mem_mb": 147.1,
+    "ms_per_item": 40.5,
+    "gen_tok_per_sec": 72.1,
+    "total_elapsed_s": 53.9
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 10.4139,
+        "ppl": 33320.57,
+        "bpb": 2.5935,
+        "bytes": 672,
+        "tokens": 116
+      },
+      "educational": {
+        "ce": 9.6495,
+        "ppl": 15514.68,
+        "bpb": 2.2992,
+        "bytes": 442,
+        "tokens": 73
+      },
+      "stories": {
+        "ce": 5.5394,
+        "ppl": 254.53,
+        "bpb": 1.6513,
+        "bytes": 392,
+        "tokens": 81
+      },
+      "mathematics": {
+        "ce": 10.9173,
+        "ppl": 55123.01,
+        "bpb": 4.9059,
+        "bytes": 366,
+        "tokens": 114
+      },
+      "python_code": {
+        "ce": 7.8405,
+        "ppl": 2541.47,
+        "bpb": 5.606,
+        "bytes": 682,
+        "tokens": 338
+      },
+      "conversational": {
+        "ce": 6.9617,
+        "ppl": 1055.38,
+        "bpb": 2.2013,
+        "bytes": 438,
+        "tokens": 96
+      },
+      "structured_worlds": {
+        "ce": 10.3459,
+        "ppl": 31129.86,
+        "bpb": 6.7103,
+        "bytes": 347,
+        "tokens": 156
+      },
+      "unseen_synthetic_rules": {
+        "ce": 9.5861,
+        "ppl": 14560.43,
+        "bpb": 5.9961,
+        "bytes": 286,
+        "tokens": 124
+      }
+    },
+    "macro_8domain_bpb": 3.9954,
+    "micro_8domain_bpb": 3.8711
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.825,
+      "acc_norm": 0.8,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.6524,
+        0.895
+      ],
+      "ci95_boot": [
+        0.8,
+        0.8
+      ],
+      "mc_brier": 0.3058
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.325,
+      "acc_norm": 0.275,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.275,
+        0.275
+      ],
+      "mc_brier": 1.0021
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.3333,
+      "acc_norm": 0.1333,
+      "acc_cal": 0.2667,
+      "ci95_wilson": [
+        0.0531,
+        0.2968
+      ],
+      "ci95_boot": [
+        0.1333,
+        0.1333
+      ],
+      "mc_brier": 1.1741
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.3,
+      "acc_norm": 0.45,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "ci95_boot": [
+        0.45,
+        0.45
+      ],
+      "mc_brier": 0.8515
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.0667,
+      "acc_norm": 0.2667,
+      "acc_cal": 0.3333,
+      "ci95_wilson": [
+        0.1418,
+        0.4445
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.2667
+      ],
+      "mc_brier": 1.0288
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.25,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.2308,
+        0.2727
+      ],
+      "mc_brier": 0.9575
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.225,
+        0.225
+      ],
+      "mc_brier": 1.4991
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4,
+      "acc_norm": 0.3667,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.2187,
+        0.5449
+      ],
+      "ci95_boot": [
+        0.3667,
+        0.3667
+      ],
+      "mc_brier": 0.8045
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5667,
+      "acc_norm": 0.6,
+      "acc_cal": 0.6333,
+      "ci95_wilson": [
+        0.4232,
+        0.7541
+      ],
+      "ci95_boot": [
+        0.6,
+        0.6
+      ],
+      "mc_brier": 0.6214
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.375,
+        0.625
+      ],
+      "mc_brier": 0.9263
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.35,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.2,
+        0.5
+      ],
+      "mc_brier": 1.1065
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.55,
+      "acc_norm": 0.55,
+      "acc_cal": 0.55,
+      "ci95_wilson": [
+        0.3983,
+        0.6929
+      ],
+      "ci95_boot": [
+        0.1,
+        1.0
+      ],
+      "mc_brier": 0.7158
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.275,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.25,
+        0.325
+      ],
+      "mc_brier": 1.0052
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.1,
+      "acc_norm": 0.1,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.0396,
+        0.2305
+      ],
+      "ci95_boot": [
+        0.025,
+        0.15
+      ],
+      "mc_brier": 1.1464
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.2,
+      "acc_norm": 0.2,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.105,
+        0.3476
+      ],
+      "ci95_boot": [
+        0.1,
+        0.2881
+      ],
+      "mc_brier": 1.4388
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.075,
+      "acc_norm": 0.075,
+      "acc_cal": 0.125,
+      "ci95_wilson": [
+        0.0258,
+        0.1986
+      ],
+      "ci95_boot": [
+        0.025,
+        0.125
+      ],
+      "mc_brier": 1.3667
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.3833,
+      "acc_norm": 0.4167,
+      "acc_cal": 0.4167,
+      "ci95_wilson": [
+        0.3006,
+        0.5427
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.5
+      ],
+      "mc_brier": 1.011,
+      "answerable_acc": 0.7333,
+      "false_abstention_rate": 0.0333,
+      "correct_abstention_rate": 0.1,
+      "unsupported_answer_rate": 0.9
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.0,
+        0.75
+      ],
+      "mc_brier": 1.2517
+    }
+  },
+  "generations": {
+    "factual": " the tree provides shade and shelter.\nStory: \n\nOnce upon a time, there was a big tree. It was very tall and strong. Every",
+    "code": "1: \n1...\n1...GO AWAY Entry!\n\nLily was so scared that she ran away as fast as she could. She",
+    "arithmetic": " 60 miles.\n\nThe train was getting closer and closer. Suddenly, the train stopped. The passengers were confused. They had never seen a train so close",
+    "counterfactual": " Zara's planet. Zara's planet is Zara's planet. Zara is Zara's planet. Zara is Zara's planet. Z"
+  }
+}

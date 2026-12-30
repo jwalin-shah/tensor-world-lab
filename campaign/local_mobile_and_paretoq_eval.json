@@ -1,0 +1,522 @@
+[
+  {
+    "model": "HuggingFaceTB/SmolLM2-135M",
+    "role": "base",
+    "status": "ok",
+    "params_m": 134.5,
+    "mps_mem_gb": 0.251,
+    "decode_tok_s": 37.3,
+    "overall_acc": 0.2143,
+    "brier": 0.5748,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.0,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 5.5
+  },
+  {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "role": "instruct",
+    "status": "ok",
+    "params_m": 134.5,
+    "mps_mem_gb": 0.251,
+    "decode_tok_s": 199.6,
+    "overall_acc": 0.3571,
+    "brier": 0.5443,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.333,
+      "state_tracking": 0.5,
+      "code": 0.5,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 1.0
+  },
+  {
+    "model": "HuggingFaceTB/SmolLM2-360M",
+    "role": "base",
+    "status": "ok",
+    "params_m": 361.8,
+    "mps_mem_gb": 0.681,
+    "decode_tok_s": 198.1,
+    "overall_acc": 0.2857,
+    "brier": 0.5332,
+    "domain_acc": {
+      "arithmetic": 0.667,
+      "deduction": 0.0,
+      "state_tracking": 0.0,
+      "code": 0.5,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 1.5
+  },
+  {
+    "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "role": "instruct",
+    "status": "ok",
+    "params_m": 361.8,
+    "mps_mem_gb": 0.681,
+    "decode_tok_s": 199.5,
+    "overall_acc": 0.4286,
+    "brier": 0.5278,
+    "domain_acc": {
+      "arithmetic": 0.667,
+      "deduction": 0.0,
+      "state_tracking": 0.5,
+      "code": 0.5,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.4286,
+    "eval_sec": 1.2
+  },
+  {
+    "model": "facebook/MobileLLM-R1-140M-base",
+    "role": "base",
+    "status": "ok",
+    "params_m": 140.2,
+    "mps_mem_gb": 0.264,
+    "decode_tok_s": 260.7,
+    "overall_acc": 0.2143,
+    "brier": 0.5347,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.0,
+      "state_tracking": 0.0,
+      "code": 0.5,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 1.2
+  },
+  {
+    "model": "facebook/MobileLLM-R1-140M",
+    "role": "reasoning",
+    "status": "ok",
+    "params_m": 140.2,
+    "mps_mem_gb": 0.264,
+    "decode_tok_s": 317.6,
+    "overall_acc": 0.2143,
+    "brier": 0.5612,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 0.0,
+      "code": 0.0,
+      "tool_use": 0.5,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 0.9
+  },
+  {
+    "model": "facebook/MobileLLM-R1-360M-base",
+    "role": "base",
+    "status": "ok",
+    "params_m": 359.4,
+    "mps_mem_gb": 0.671,
+    "decode_tok_s": 260.8,
+    "overall_acc": 0.4286,
+    "brier": 0.4831,
+    "domain_acc": {
+      "arithmetic": 0.667,
+      "deduction": 0.333,
+      "state_tracking": 0.5,
+      "code": 0.5,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 1.3
+  },
+  {
+    "model": "facebook/MobileLLM-R1-360M",
+    "role": "reasoning",
+    "status": "ok",
+    "params_m": 359.4,
+    "mps_mem_gb": 0.671,
+    "decode_tok_s": 263.7,
+    "overall_acc": 0.3571,
+    "brier": 0.5035,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.667,
+      "state_tracking": 1.0,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.4286,
+    "eval_sec": 1.2
+  },
+  {
+    "model": "facebook/MobileLLM-R1-950M-base",
+    "role": "base",
+    "status": "ok",
+    "params_m": 949.7,
+    "mps_mem_gb": 1.769,
+    "decode_tok_s": 118.5,
+    "overall_acc": 0.5,
+    "brier": 0.4095,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.667,
+      "state_tracking": 0.0,
+      "code": 1.0,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 3.4
+  },
+  {
+    "model": "facebook/MobileLLM-R1-950M",
+    "role": "reasoning",
+    "status": "ok",
+    "params_m": 949.7,
+    "mps_mem_gb": 1.769,
+    "decode_tok_s": 118.7,
+    "overall_acc": 0.4286,
+    "brier": 0.5313,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.667,
+      "state_tracking": 0.0,
+      "code": 0.5,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 2.7
+  },
+  {
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "role": "base",
+    "status": "ok",
+    "params_m": 596.0,
+    "mps_mem_gb": 1.117,
+    "decode_tok_s": 130.4,
+    "overall_acc": 0.5,
+    "brier": 0.3789,
+    "domain_acc": {
+      "arithmetic": 0.667,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.5,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.4286,
+    "eval_sec": 2.0
+  },
+  {
+    "model": "Qwen/Qwen3-0.6B",
+    "role": "reasoning",
+    "status": "ok",
+    "params_m": 596.0,
+    "mps_mem_gb": 1.117,
+    "decode_tok_s": 144.5,
+    "overall_acc": 0.4286,
+    "brier": 0.4062,
+    "domain_acc": {
+      "arithmetic": 0.667,
+      "deduction": 1.0,
+      "state_tracking": 0.0,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 2.1
+  },
+  {
+    "model": "LiquidAI/LFM2-350M",
+    "role": "alt_arch",
+    "status": "ok",
+    "params_m": 354.5,
+    "mps_mem_gb": 0.66,
+    "decode_tok_s": 220.3,
+    "overall_acc": 0.5714,
+    "brier": 0.424,
+    "domain_acc": {
+      "arithmetic": 1.0,
+      "deduction": 0.667,
+      "state_tracking": 0.0,
+      "code": 0.5,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 1.2
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-125M-BF16",
+    "role": "paretoq_125m_bf16",
+    "status": "ok",
+    "params_m": 143.1,
+    "mps_mem_gb": 0.268,
+    "decode_tok_s": 198.9,
+    "overall_acc": 0.2857,
+    "brier": 0.5566,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 1.1
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-125M-4-bit",
+    "role": "paretoq_125m_4bit",
+    "status": "ok",
+    "params_m": 124.6,
+    "mps_mem_gb": 0.233,
+    "decode_tok_s": 211.3,
+    "overall_acc": 0.2143,
+    "brier": 0.5496,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 1.0
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-125M-3-bit",
+    "role": "paretoq_125m_3bit",
+    "status": "ok",
+    "params_m": 143.1,
+    "mps_mem_gb": 0.268,
+    "decode_tok_s": 207.7,
+    "overall_acc": 0.2143,
+    "brier": 0.5514,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 1.0
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-125M-2-bit",
+    "role": "paretoq_125m_2bit",
+    "status": "ok",
+    "params_m": 143.1,
+    "mps_mem_gb": 0.268,
+    "decode_tok_s": 223.8,
+    "overall_acc": 0.2143,
+    "brier": 0.5559,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 1.0
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-125M-1.58-bit",
+    "role": "paretoq_125m_1.58bit",
+    "status": "ok",
+    "params_m": 143.1,
+    "mps_mem_gb": 0.268,
+    "decode_tok_s": 222.9,
+    "overall_acc": 0.2857,
+    "brier": 0.5457,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 1.0,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 0.9
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-125M-1-bit",
+    "role": "paretoq_125m_1bit",
+    "status": "ok",
+    "params_m": 143.1,
+    "mps_mem_gb": 0.268,
+    "decode_tok_s": 204.0,
+    "overall_acc": 0.3571,
+    "brier": 0.5164,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.667,
+      "state_tracking": 1.0,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 1.0
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-600M-BF16",
+    "role": "paretoq_600m_bf16",
+    "status": "ok",
+    "params_m": 640.1,
+    "mps_mem_gb": 1.198,
+    "decode_tok_s": 105.3,
+    "overall_acc": 0.2143,
+    "brier": 0.554,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.0,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 2.0
+  },
+  {
+    "model": "facebook/MobileLLM-ParetoQ-600M-1.58-bit",
+    "role": "paretoq_600m_1.58bit",
+    "status": "ok",
+    "params_m": 640.1,
+    "mps_mem_gb": 1.198,
+    "decode_tok_s": 135.0,
+    "overall_acc": 0.3571,
+    "brier": 0.5398,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.333,
+      "state_tracking": 1.0,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.0,
+    "eval_sec": 1.8
+  },
+  {
+    "model": "facebook/MobileLLM-Pro-base",
+    "role": "base",
+    "status": "ok",
+    "params_m": 1084.5,
+    "mps_mem_gb": 2.023,
+    "decode_tok_s": 39.3,
+    "overall_acc": 0.2143,
+    "brier": 0.5066,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.0,
+      "state_tracking": 0.0,
+      "code": 0.0,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.4286,
+    "eval_sec": 3.6
+  },
+  {
+    "model": "facebook/MobileLLM-Pro",
+    "role": "instruct",
+    "status": "ok",
+    "params_m": 1084.5,
+    "mps_mem_gb": 2.023,
+    "decode_tok_s": 95.5,
+    "overall_acc": 0.2857,
+    "brier": 0.6026,
+    "domain_acc": {
+      "arithmetic": 0.333,
+      "deduction": 0.667,
+      "state_tracking": 0.0,
+      "code": 0.0,
+      "tool_use": 0.5,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 2.7
+  },
+  {
+    "model": "Qwen/Qwen3-1.7B-Base",
+    "role": "base",
+    "status": "ok",
+    "params_m": 1720.6,
+    "mps_mem_gb": 3.219,
+    "decode_tok_s": 48.7,
+    "overall_acc": 0.5714,
+    "brier": 0.3288,
+    "domain_acc": {
+      "arithmetic": 0.667,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.5,
+      "tool_use": 0.5,
+      "abstention": 0.5
+    },
+    "jev_4opt_agreement": 0.2857,
+    "eval_sec": 4.0
+  },
+  {
+    "model": "state-spaces/mamba-130m-hf",
+    "role": "ssm_mamba",
+    "status": "ok",
+    "params_m": 129.1,
+    "mps_mem_gb": 0.242,
+    "decode_tok_s": 35.5,
+    "overall_acc": 0.2143,
+    "brier": 0.6176,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 0.5,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 8.0
+  },
+  {
+    "model": "RWKV/rwkv-4-169m-pile",
+    "role": "rnn_rwkv",
+    "status": "ok",
+    "params_m": 169.3,
+    "mps_mem_gb": 0.316,
+    "decode_tok_s": 117.6,
+    "overall_acc": 0.1429,
+    "brier": 0.6277,
+    "domain_acc": {
+      "arithmetic": 0.0,
+      "deduction": 0.667,
+      "state_tracking": 0.0,
+      "code": 0.0,
+      "tool_use": 0.0,
+      "abstention": 0.0
+    },
+    "jev_4opt_agreement": 0.1429,
+    "eval_sec": 4.5
+  }
+]

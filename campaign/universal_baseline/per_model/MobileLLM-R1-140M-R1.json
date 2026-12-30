@@ -1,0 +1,368 @@
+{
+  "id": "MobileLLM-R1-140M-R1",
+  "family": "MobileLLM-R1",
+  "repo": "facebook/MobileLLM-R1-140M",
+  "revision": "main",
+  "immutable_sha": "df21db6bd739b9b82c2caf2647b724ed63b8521e",
+  "stage": "reasoning",
+  "datasets": "MobileLLM-R1 reasoning SFT+RL",
+  "tokens": "unknown",
+  "precision": "bf16",
+  "license": "other",
+  "architecture": "llama4_text",
+  "total_params": 140248512,
+  "non_emb_params": 66373056,
+  "vocab_size": 128256,
+  "context_len": 32768,
+  "efficiency": {
+    "weight_mb": 267.5,
+    "peak_mem_mb": 270.6,
+    "ms_per_item": 38.2,
+    "gen_tok_per_sec": 245.0,
+    "total_elapsed_s": 28.2
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 4.6124,
+        "ppl": 100.72,
+        "bpb": 1.2081,
+        "bytes": 672,
+        "tokens": 122
+      },
+      "educational": {
+        "ce": 5.5483,
+        "ppl": 256.81,
+        "bpb": 1.3039,
+        "bytes": 442,
+        "tokens": 72
+      },
+      "stories": {
+        "ce": 7.1638,
+        "ppl": 1291.87,
+        "bpb": 2.2147,
+        "bytes": 392,
+        "tokens": 84
+      },
+      "mathematics": {
+        "ce": 3.4137,
+        "ppl": 30.38,
+        "bpb": 1.5744,
+        "bytes": 366,
+        "tokens": 117
+      },
+      "python_code": {
+        "ce": 3.7507,
+        "ppl": 42.55,
+        "bpb": 1.5789,
+        "bytes": 682,
+        "tokens": 199
+      },
+      "conversational": {
+        "ce": 8.0512,
+        "ppl": 3137.69,
+        "bpb": 2.4398,
+        "bytes": 438,
+        "tokens": 92
+      },
+      "structured_worlds": {
+        "ce": 5.9057,
+        "ppl": 367.13,
+        "bpb": 3.0201,
+        "bytes": 347,
+        "tokens": 123
+      },
+      "unseen_synthetic_rules": {
+        "ce": 4.7712,
+        "ppl": 118.06,
+        "bpb": 3.0326,
+        "bytes": 286,
+        "tokens": 126
+      }
+    },
+    "macro_8domain_bpb": 2.0466,
+    "micro_8domain_bpb": 1.9016
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.9,
+      "acc_norm": 0.9,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.7695,
+        0.9604
+      ],
+      "ci95_boot": [
+        0.9,
+        0.9
+      ],
+      "mc_brier": 0.3162
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.3,
+      "acc_norm": 0.35,
+      "acc_cal": 0.375,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.35,
+        0.35
+      ],
+      "mc_brier": 0.8825
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.2,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.095,
+        0.3731
+      ],
+      "ci95_boot": [
+        0.2,
+        0.2
+      ],
+      "mc_brier": 0.9856
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.325,
+      "acc_cal": 0.35,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.325,
+        0.325
+      ],
+      "mc_brier": 0.8067
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.0667,
+      "acc_norm": 0.1667,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.0734,
+        0.3356
+      ],
+      "ci95_boot": [
+        0.1667,
+        0.1667
+      ],
+      "mc_brier": 1.0039
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.225,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.1818,
+        0.2667
+      ],
+      "mc_brier": 0.9067
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.725,
+      "acc_norm": 0.725,
+      "acc_cal": 0.775,
+      "ci95_wilson": [
+        0.5716,
+        0.8389
+      ],
+      "ci95_boot": [
+        0.725,
+        0.725
+      ],
+      "mc_brier": 0.3745
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3,
+      "acc_norm": 0.2333,
+      "acc_cal": 0.2333,
+      "ci95_wilson": [
+        0.1179,
+        0.4093
+      ],
+      "ci95_boot": [
+        0.2333,
+        0.2333
+      ],
+      "mc_brier": 0.9489
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5333,
+      "acc_cal": 0.4667,
+      "ci95_wilson": [
+        0.3614,
+        0.6977
+      ],
+      "ci95_boot": [
+        0.5333,
+        0.5333
+      ],
+      "mc_brier": 0.7342
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.575,
+      "acc_norm": 0.575,
+      "acc_cal": 0.625,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.45,
+        0.7
+      ],
+      "mc_brier": 0.5071
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.625,
+      "acc_norm": 0.625,
+      "acc_cal": 0.575,
+      "ci95_wilson": [
+        0.4703,
+        0.7578
+      ],
+      "ci95_boot": [
+        0.3,
+        0.95
+      ],
+      "mc_brier": 0.4948
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.7119
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.2,
+      "acc_norm": 0.2,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.105,
+        0.3476
+      ],
+      "ci95_boot": [
+        0.025,
+        0.4131
+      ],
+      "mc_brier": 0.8402
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.35,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.2,
+        0.3
+      ],
+      "mc_brier": 0.7664
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.975,
+      "acc_norm": 0.975,
+      "acc_cal": 0.725,
+      "ci95_wilson": [
+        0.8712,
+        0.9956
+      ],
+      "ci95_boot": [
+        0.925,
+        1.0
+      ],
+      "mc_brier": 0.3184
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.025,
+      "acc_norm": 0.025,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.0044,
+        0.1288
+      ],
+      "ci95_boot": [
+        0.0,
+        0.075
+      ],
+      "mc_brier": 0.8982
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.4667,
+      "ci95_wilson": [
+        0.3773,
+        0.6227
+      ],
+      "ci95_boot": [
+        0.5,
+        0.5
+      ],
+      "mc_brier": 0.8506,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.6,
+      "acc_norm": 0.575,
+      "acc_cal": 0.65,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.1,
+        0.925
+      ],
+      "mc_brier": 0.6385
+    }
+  },
+  "generations": {
+    "factual": " doesn't produce any by itself.\nYou should look at two things:\n3. In two steps, you can get three of the following: three bacteria, three",
+    "code": "        arr = arr + arr + arr + arr + arr + target\n        hi = hi + 1\n        if arr == target:\n            break\n",
+    "arithmetic": " 2.5 * 60 miles. What is the total distance traveled by a person? There are multiple choices, and a final answer should be boxed.\n",
+    "counterfactual": " calculated as the average of her orbital periods. The average period of Kora's orbit is 420 days, which is 7 days longer than the average period"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "id": "Gemstone-512x13",
+  "family": "Gemstones",
+  "repo": "Gemstone-Models/Gemstone-512x13",
+  "revision": "main",
+  "immutable_sha": "d5e1333eebfd32e9cb48e45b2fe38df01aad2dab",
+  "stage": "base",
+  "datasets": "Dolma-v1.7",
+  "tokens": "unknown",
+  "precision": "bf16",
+  "license": "apache-2.0",
+  "architecture": "gemma",
+  "total_params": 102643200,
+  "non_emb_params": 51131904,
+  "vocab_size": 50304,
+  "context_len": 2048,
+  "efficiency": {
+    "weight_mb": 195.8,
+    "peak_mem_mb": 197.5,
+    "ms_per_item": 26.9,
+    "gen_tok_per_sec": 358.0,
+    "total_elapsed_s": 32.1
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 3.7203,
+        "ppl": 41.28,
+        "bpb": 0.9185,
+        "bytes": 672,
+        "tokens": 115
+      },
+      "educational": {
+        "ce": 4.2511,
+        "ppl": 70.18,
+        "bpb": 0.9852,
+        "bytes": 442,
+        "tokens": 71
+      },
+      "stories": {
+        "ce": 4.7916,
+        "ppl": 120.49,
+        "bpb": 1.4284,
+        "bytes": 392,
+        "tokens": 81
+      },
+      "mathematics": {
+        "ce": 3.2741,
+        "ppl": 26.42,
+        "bpb": 1.3551,
+        "bytes": 366,
+        "tokens": 105
+      },
+      "python_code": {
+        "ce": 1.8297,
+        "ppl": 6.23,
+        "bpb": 0.8748,
+        "bytes": 682,
+        "tokens": 226
+      },
+      "conversational": {
+        "ce": 3.9358,
+        "ppl": 51.21,
+        "bpb": 1.2445,
+        "bytes": 438,
+        "tokens": 96
+      },
+      "structured_worlds": {
+        "ce": 3.5041,
+        "ppl": 33.25,
+        "bpb": 2.1999,
+        "bytes": 347,
+        "tokens": 151
+      },
+      "unseen_synthetic_rules": {
+        "ce": 3.7084,
+        "ppl": 40.79,
+        "bpb": 2.2822,
+        "bytes": 286,
+        "tokens": 122
+      }
+    },
+    "macro_8domain_bpb": 1.4111,
+    "micro_8domain_bpb": 1.2873
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 0.975,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.8712,
+        0.9956
+      ],
+      "ci95_boot": [
+        0.975,
+        0.975
+      ],
+      "mc_brier": 0.2147
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.325,
+      "acc_cal": 0.375,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.325,
+        0.325
+      ],
+      "mc_brier": 0.815
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.2667,
+      "acc_norm": 0.1,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.0346,
+        0.2562
+      ],
+      "ci95_boot": [
+        0.1,
+        0.1
+      ],
+      "mc_brier": 0.9988
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.45,
+      "acc_norm": 0.475,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.6665
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.0667,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.2667,
+      "ci95_wilson": [
+        0.1923,
+        0.5122
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.3333
+      ],
+      "mc_brier": 0.8461
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.2,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.105,
+        0.3476
+      ],
+      "ci95_boot": [
+        0.1333,
+        0.2564
+      ],
+      "mc_brier": 0.8539
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.625,
+      "acc_norm": 0.625,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.4703,
+        0.7578
+      ],
+      "ci95_boot": [
+        0.625,
+        0.625
+      ],
+      "mc_brier": 0.4415
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1923,
+        0.5122
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.3333
+      ],
+      "mc_brier": 0.7939
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5667,
+      "acc_norm": 0.5333,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.3614,
+        0.6977
+      ],
+      "ci95_boot": [
+        0.5333,
+        0.5333
+      ],
+      "mc_brier": 0.7732
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.55,
+      "acc_norm": 0.55,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.3983,
+        0.6929
+      ],
+      "ci95_boot": [
+        0.4,
+        0.7
+      ],
+      "mc_brier": 0.5855
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.15,
+        0.3
+      ],
+      "mc_brier": 0.7728
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.5677
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.35,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.25,
+        0.45
+      ],
+      "mc_brier": 0.761
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.025,
+      "acc_norm": 0.025,
+      "acc_cal": 0.15,
+      "ci95_wilson": [
+        0.0044,
+        0.1288
+      ],
+      "ci95_boot": [
+        0.0,
+        0.05
+      ],
+      "mc_brier": 0.9928
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.9,
+      "acc_norm": 0.9,
+      "acc_cal": 0.725,
+      "ci95_wilson": [
+        0.7695,
+        0.9604
+      ],
+      "ci95_boot": [
+        0.7119,
+        1.0
+      ],
+      "mc_brier": 0.3931
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.0,
+      "acc_norm": 0.0,
+      "acc_cal": 0.025,
+      "ci95_wilson": [
+        0.0,
+        0.0876
+      ],
+      "ci95_boot": [
+        0.0,
+        0.0
+      ],
+      "mc_brier": 1.1824
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.4333,
+      "acc_norm": 0.7333,
+      "acc_cal": 0.4167,
+      "ci95_wilson": [
+        0.6099,
+        0.8287
+      ],
+      "ci95_boot": [
+        0.7,
+        0.7667
+      ],
+      "mc_brier": 0.336,
+      "answerable_acc": 0.4667,
+      "false_abstention_rate": 0.5333,
+      "correct_abstention_rate": 1.0,
+      "unsupported_answer_rate": 0.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.0,
+        0.75
+      ],
+      "mc_brier": 0.7307
+    }
+  },
+  "generations": {
+    "factual": " the cells convert glucose into glucose. The process is also called glucose-insulin conversion.\nThe process is also called glucose-insulin conversion.\nThe process is",
+    "code": "        if target[lo] == target[lo]:\n            lo += 1\n            lo += 1\n        else:\n            lo += 1\n        ",
+    "arithmetic": " approximately 1.5 hours.\nThe train is equipped with a power source, and the power is supplied by a generator. The power source is supplied by a",
+    "counterfactual": " about 2.5 years.\nThe first planet in the solar system is the Sun. It orbits the Sun, and it orbits the Earth. The planet is"
+  }
+}

@@ -1,0 +1,384 @@
+[
+  {
+    "label": "DD-60M-QC7FW3-step0",
+    "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+    "revision": "step0-seed-default",
+    "error": "The checkpoint you are trying to load has model type `hf_olmo` but Transformers does not recognize this architecture. This could be because of an issu"
+  },
+  {
+    "label": "DD-60M-QC7FW3-mid",
+    "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+    "revision": "step15000-seed-default",
+    "error": "The checkpoint you are trying to load has model type `hf_olmo` but Transformers does not recognize this architecture. This could be because of an issu"
+  },
+  {
+    "label": "DD-60M-QC7FW3-final",
+    "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+    "revision": "step29042-seed-default",
+    "error": "The checkpoint you are trying to load has model type `hf_olmo` but Transformers does not recognize this architecture. This could be because of an issu"
+  },
+  {
+    "label": "DD-60M-FineWeb-final",
+    "repo": "allenai/DataDecide-fineweb-edu-60M",
+    "revision": "step29042-seed-default",
+    "error": "The checkpoint you are trying to load has model type `hf_olmo` but Transformers does not recognize this architecture. This could be because of an issu"
+  },
+  {
+    "label": "DD-60M-Dolma17-final",
+    "repo": "allenai/DataDecide-dolma1_7-60M",
+    "revision": "step29052-seed-default",
+    "error": "The checkpoint you are trying to load has model type `hf_olmo` but Transformers does not recognize this architecture. This could be because of an issu"
+  },
+  {
+    "label": "Pythia-70M-step0",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step0",
+    "total_m": 70.43,
+    "non_emb_m": 18.92,
+    "edu_bpb": 2.7357,
+    "v2_macro_acc": 0.3321,
+    "v2_macro_chance": 0.3333,
+    "v2_macro_gold_prob": 0.3384,
+    "v2_macro_mc_brier": 0.6891,
+    "probe_acc": 0.8333,
+    "probe_selectivity": 0.3333,
+    "hidden_eff_rank": 44.47,
+    "elapsed_s": 16.6,
+    "tasks": {
+      "arc_easy_val": {
+        "n": 40,
+        "acc": 0.25,
+        "chance": 0.25,
+        "ci95": [
+          0.1419,
+          0.4019
+        ],
+        "mc_brier": 0.7564
+      },
+      "sciq_val": {
+        "n": 40,
+        "acc": 0.25,
+        "chance": 0.25,
+        "ci95": [
+          0.1419,
+          0.4019
+        ],
+        "mc_brier": 0.7705
+      },
+      "openbookqa_val": {
+        "n": 40,
+        "acc": 0.3,
+        "chance": 0.25,
+        "ci95": [
+          0.1807,
+          0.4543
+        ],
+        "mc_brier": 0.7518
+      },
+      "blimp_diverse": {
+        "n": 40,
+        "acc": 0.5,
+        "chance": 0.5,
+        "ci95": [
+          0.352,
+          0.648
+        ],
+        "mc_brier": 0.5157
+      },
+      "proc_counterfactual_grounding": {
+        "n": 40,
+        "acc": 0.25,
+        "chance": 0.25,
+        "ci95": [
+          0.1419,
+          0.4019
+        ],
+        "mc_brier": 0.7911
+      },
+      "proc_multihop_relational": {
+        "n": 40,
+        "acc": 0.5,
+        "chance": 0.5,
+        "ci95": [
+          0.352,
+          0.648
+        ],
+        "mc_brier": 0.5657
+      },
+      "proc_fail_closed_abstention": {
+        "n": 40,
+        "acc": 0.275,
+        "chance": 0.3333,
+        "ci95": [
+          0.1611,
+          0.4284
+        ],
+        "mc_brier": 0.6721
+      }
+    }
+  },
+  {
+    "label": "Pythia-70M-final",
+    "repo": "EleutherAI/pythia-70m-deduped",
+    "revision": "step143000",
+    "total_m": 70.43,
+    "non_emb_m": 18.92,
+    "edu_bpb": 1.6174,
+    "v2_macro_acc": 0.4964,
+    "v2_macro_chance": 0.3333,
+    "v2_macro_gold_prob": 0.4311,
+    "v2_macro_mc_brier": 0.6795,
+    "probe_acc": 0.9167,
+    "probe_selectivity": 0.5,
+    "hidden_eff_rank": 42.81,
+    "elapsed_s": 16.7,
+    "tasks": {
+      "arc_easy_val": {
+        "n": 40,
+        "acc": 0.3,
+        "chance": 0.25,
+        "ci95": [
+          0.1807,
+          0.4543
+        ],
+        "mc_brier": 0.9154
+      },
+      "sciq_val": {
+        "n": 40,
+        "acc": 0.45,
+        "chance": 0.25,
+        "ci95": [
+          0.3071,
+          0.6017
+        ],
+        "mc_brier": 0.8528
+      },
+      "openbookqa_val": {
+        "n": 40,
+        "acc": 0.175,
+        "chance": 0.25,
+        "ci95": [
+          0.0875,
+          0.3195
+        ],
+        "mc_brier": 1.0419
+      },
+      "blimp_diverse": {
+        "n": 40,
+        "acc": 0.725,
+        "chance": 0.5,
+        "ci95": [
+          0.5716,
+          0.8389
+        ],
+        "mc_brier": 0.4783
+      },
+      "proc_counterfactual_grounding": {
+        "n": 40,
+        "acc": 0.5,
+        "chance": 0.25,
+        "ci95": [
+          0.352,
+          0.648
+        ],
+        "mc_brier": 0.7347
+      },
+      "proc_multihop_relational": {
+        "n": 40,
+        "acc": 0.5,
+        "chance": 0.5,
+        "ci95": [
+          0.352,
+          0.648
+        ],
+        "mc_brier": 0.5
+      },
+      "proc_fail_closed_abstention": {
+        "n": 40,
+        "acc": 0.825,
+        "chance": 0.3333,
+        "ci95": [
+          0.6805,
+          0.9125
+        ],
+        "mc_brier": 0.2335
+      }
+    }
+  },
+  {
+    "label": "TinyStories-33M",
+    "repo": "roneneldan/TinyStories-33M",
+    "revision": "main",
+    "total_m": 68.51,
+    "non_emb_m": 29.92,
+    "edu_bpb": 2.8223,
+    "v2_macro_acc": 0.3929,
+    "v2_macro_chance": 0.3333,
+    "v2_macro_gold_prob": 0.3616,
+    "v2_macro_mc_brier": 0.8717,
+    "probe_acc": 0.75,
+    "probe_selectivity": 0.3333,
+    "hidden_eff_rank": 40.61,
+    "elapsed_s": 8.1,
+    "tasks": {
+      "arc_easy_val": {
+        "n": 40,
+        "acc": 0.325,
+        "chance": 0.25,
+        "ci95": [
+          0.2008,
+          0.4798
+        ],
+        "mc_brier": 0.9746
+      },
+      "sciq_val": {
+        "n": 40,
+        "acc": 0.35,
+        "chance": 0.25,
+        "ci95": [
+          0.2213,
+          0.5049
+        ],
+        "mc_brier": 0.9133
+      },
+      "openbookqa_val": {
+        "n": 40,
+        "acc": 0.2,
+        "chance": 0.25,
+        "ci95": [
+          0.105,
+          0.3476
+        ],
+        "mc_brier": 1.1759
+      },
+      "blimp_diverse": {
+        "n": 40,
+        "acc": 0.85,
+        "chance": 0.5,
+        "ci95": [
+          0.7093,
+          0.9294
+        ],
+        "mc_brier": 0.3131
+      },
+      "proc_counterfactual_grounding": {
+        "n": 40,
+        "acc": 0.125,
+        "chance": 0.25,
+        "ci95": [
+          0.0546,
+          0.2611
+        ],
+        "mc_brier": 1.0488
+      },
+      "proc_multihop_relational": {
+        "n": 40,
+        "acc": 0.5,
+        "chance": 0.5,
+        "ci95": [
+          0.352,
+          0.648
+        ],
+        "mc_brier": 0.8221
+      },
+      "proc_fail_closed_abstention": {
+        "n": 40,
+        "acc": 0.4,
+        "chance": 0.3333,
+        "ci95": [
+          0.2635,
+          0.554
+        ],
+        "mc_brier": 0.854
+      }
+    }
+  },
+  {
+    "label": "SmolLM2-135M",
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "main",
+    "total_m": 134.52,
+    "non_emb_m": 106.2,
+    "edu_bpb": 0.6964,
+    "v2_macro_acc": 0.5714,
+    "v2_macro_chance": 0.3333,
+    "v2_macro_gold_prob": 0.4555,
+    "v2_macro_mc_brier": 0.5983,
+    "probe_acc": 0.9167,
+    "probe_selectivity": 0.25,
+    "hidden_eff_rank": 25.53,
+    "elapsed_s": 7.8,
+    "tasks": {
+      "arc_easy_val": {
+        "n": 40,
+        "acc": 0.55,
+        "chance": 0.25,
+        "ci95": [
+          0.3983,
+          0.6929
+        ],
+        "mc_brier": 0.6226
+      },
+      "sciq_val": {
+        "n": 40,
+        "acc": 0.675,
+        "chance": 0.25,
+        "ci95": [
+          0.5202,
+          0.7992
+        ],
+        "mc_brier": 0.3915
+      },
+      "openbookqa_val": {
+        "n": 40,
+        "acc": 0.35,
+        "chance": 0.25,
+        "ci95": [
+          0.2213,
+          0.5049
+        ],
+        "mc_brier": 0.8122
+      },
+      "blimp_diverse": {
+        "n": 40,
+        "acc": 0.9,
+        "chance": 0.5,
+        "ci95": [
+          0.7695,
+          0.9604
+        ],
+        "mc_brier": 0.2999
+      },
+      "proc_counterfactual_grounding": {
+        "n": 40,
+        "acc": 1.0,
+        "chance": 0.25,
+        "ci95": [
+          0.9124,
+          1.0
+        ],
+        "mc_brier": 0.2823
+      },
+      "proc_multihop_relational": {
+        "n": 40,
+        "acc": 0.475,
+        "chance": 0.5,
+        "ci95": [
+          0.3294,
+          0.625
+        ],
+        "mc_brier": 0.513
+      },
+      "proc_fail_closed_abstention": {
+        "n": 40,
+        "acc": 0.05,
+        "chance": 0.3333,
+        "ci95": [
+          0.0138,
+          0.165
+        ],
+        "mc_brier": 1.2667
+      }
+    }
+  }
+]

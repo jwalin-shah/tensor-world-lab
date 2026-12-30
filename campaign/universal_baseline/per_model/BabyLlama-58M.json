@@ -1,0 +1,368 @@
+{
+  "id": "BabyLlama-58M",
+  "family": "BabyLM",
+  "repo": "babylm/babyllama-100m-2024",
+  "revision": "main",
+  "immutable_sha": "9c1aeb3459c892ad28fd56ece6672a223c43ba9c",
+  "stage": "base",
+  "datasets": "BabyLM-2024 strict (distilled)",
+  "tokens": 100000000,
+  "precision": "bf16",
+  "license": "unknown",
+  "architecture": "llama",
+  "total_params": 58343936,
+  "non_emb_params": 41959936,
+  "vocab_size": 16000,
+  "context_len": 256,
+  "efficiency": {
+    "weight_mb": 111.3,
+    "peak_mem_mb": 111.5,
+    "ms_per_item": 43.4,
+    "gen_tok_per_sec": 224.9,
+    "total_elapsed_s": 45.5
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 3.9967,
+        "ppl": 54.42,
+        "bpb": 1.3042,
+        "bytes": 672,
+        "tokens": 152
+      },
+      "educational": {
+        "ce": 4.4385,
+        "ppl": 84.65,
+        "bpb": 1.4198,
+        "bytes": 442,
+        "tokens": 98
+      },
+      "stories": {
+        "ce": 4.9269,
+        "ppl": 137.95,
+        "bpb": 1.5413,
+        "bytes": 392,
+        "tokens": 85
+      },
+      "mathematics": {
+        "ce": 4.7682,
+        "ppl": 117.71,
+        "bpb": 2.4434,
+        "bytes": 366,
+        "tokens": 130
+      },
+      "python_code": {
+        "ce": 5.5666,
+        "ppl": 261.55,
+        "bpb": 3.1205,
+        "bytes": 682,
+        "tokens": 265
+      },
+      "conversational": {
+        "ce": 4.5882,
+        "ppl": 98.31,
+        "bpb": 1.5717,
+        "bytes": 438,
+        "tokens": 104
+      },
+      "structured_worlds": {
+        "ce": 4.4299,
+        "ppl": 83.93,
+        "bpb": 3.4442,
+        "bytes": 347,
+        "tokens": 187
+      },
+      "unseen_synthetic_rules": {
+        "ce": 4.5887,
+        "ppl": 98.37,
+        "bpb": 3.1712,
+        "bytes": 286,
+        "tokens": 137
+      }
+    },
+    "macro_8domain_bpb": 2.252,
+    "micro_8domain_bpb": 2.1851
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 0.85,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.7093,
+        0.9294
+      ],
+      "ci95_boot": [
+        0.85,
+        0.85
+      ],
+      "mc_brier": 0.2992
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.175,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.0875,
+        0.3195
+      ],
+      "ci95_boot": [
+        0.175,
+        0.175
+      ],
+      "mc_brier": 0.9086
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.2667,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1418,
+        0.4445
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.2667
+      ],
+      "mc_brier": 0.9162
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.3,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.9289
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1,
+      "acc_norm": 0.2,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.095,
+        0.3731
+      ],
+      "ci95_boot": [
+        0.2,
+        0.2
+      ],
+      "mc_brier": 0.9435
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.25,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.1795,
+        0.3333
+      ],
+      "mc_brier": 0.8276
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.375,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.225,
+        0.225
+      ],
+      "mc_brier": 1.2069
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.1333,
+      "acc_cal": 0.1667,
+      "ci95_wilson": [
+        0.0531,
+        0.2968
+      ],
+      "ci95_boot": [
+        0.1333,
+        0.1333
+      ],
+      "mc_brier": 0.8307
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5667,
+      "acc_norm": 0.5333,
+      "acc_cal": 0.5667,
+      "ci95_wilson": [
+        0.3614,
+        0.6977
+      ],
+      "ci95_boot": [
+        0.5333,
+        0.5333
+      ],
+      "mc_brier": 0.7659
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.525,
+      "acc_norm": 0.525,
+      "acc_cal": 0.375,
+      "ci95_wilson": [
+        0.375,
+        0.6706
+      ],
+      "ci95_boot": [
+        0.35,
+        0.725
+      ],
+      "mc_brier": 0.8156
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.175,
+      "acc_cal": 0.375,
+      "ci95_wilson": [
+        0.0875,
+        0.3195
+      ],
+      "ci95_boot": [
+        0.15,
+        0.2
+      ],
+      "mc_brier": 1.1123
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.7613
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.35,
+      "acc_cal": 0.35,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.225,
+        0.5
+      ],
+      "mc_brier": 0.8787
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.125,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.15,
+        0.3
+      ],
+      "mc_brier": 0.9031
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.825,
+      "acc_norm": 0.45,
+      "acc_cal": 0.925,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "ci95_boot": [
+        0.3369,
+        0.575
+      ],
+      "mc_brier": 0.7003
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.05,
+      "acc_norm": 0.25,
+      "acc_cal": 0.05,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.125,
+        0.375
+      ],
+      "mc_brier": 0.7961
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.45,
+      "acc_norm": 0.8,
+      "acc_cal": 0.4333,
+      "ci95_wilson": [
+        0.6822,
+        0.8817
+      ],
+      "ci95_boot": [
+        0.7,
+        0.9
+      ],
+      "mc_brier": 0.3169,
+      "answerable_acc": 0.7333,
+      "false_abstention_rate": 0.0333,
+      "correct_abstention_rate": 0.8667,
+      "unsupported_answer_rate": 0.1333
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.125,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.0546,
+        0.2611
+      ],
+      "ci95_boot": [
+        0.0,
+        0.375
+      ],
+      "mc_brier": 0.8887
+    }
+  },
+  "generations": {
+    "factual": " the organisms are formed.\nThe organisms are the most important organisms in the organisms. They are the most important organisms in the organisms",
+    "code": " | | | | | | | | | | | | | | | |",
+    "arithmetic": " 1.5 miles per hour.\nThe train is in the middle of the train.\nThe train is in the middle of the train.\nThe train",
+    "counterfactual": " the most common year of the year.\nThe year of the year is the year of the year. The year of the year is the year of the year"
+  }
+}

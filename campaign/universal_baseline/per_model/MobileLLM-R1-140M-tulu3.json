@@ -1,0 +1,368 @@
+{
+  "id": "MobileLLM-R1-140M-tulu3",
+  "family": "MobileLLM-R1",
+  "repo": "facebook/MobileLLM-R1-140M",
+  "revision": "MobileLLM-R1-140M-tulu3",
+  "immutable_sha": "8d6a6a50a84995eb9abafb22e9652f1fccd0a631",
+  "stage": "instruction_tuned",
+  "datasets": "Tulu3 SFT",
+  "tokens": "unknown",
+  "precision": "bf16",
+  "license": "other",
+  "architecture": "llama4_text",
+  "total_params": 140248512,
+  "non_emb_params": 66373056,
+  "vocab_size": 128256,
+  "context_len": 4096,
+  "efficiency": {
+    "weight_mb": 267.5,
+    "peak_mem_mb": 270.6,
+    "ms_per_item": 38.4,
+    "gen_tok_per_sec": 203.3,
+    "total_elapsed_s": 28.7
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 3.3706,
+        "ppl": 29.1,
+        "bpb": 0.8828,
+        "bytes": 672,
+        "tokens": 122
+      },
+      "educational": {
+        "ce": 3.4093,
+        "ppl": 30.24,
+        "bpb": 0.8012,
+        "bytes": 442,
+        "tokens": 72
+      },
+      "stories": {
+        "ce": 5.3004,
+        "ppl": 200.42,
+        "bpb": 1.6386,
+        "bytes": 392,
+        "tokens": 84
+      },
+      "mathematics": {
+        "ce": 2.3538,
+        "ppl": 10.53,
+        "bpb": 1.0855,
+        "bytes": 366,
+        "tokens": 117
+      },
+      "python_code": {
+        "ce": 1.2771,
+        "ppl": 3.59,
+        "bpb": 0.5376,
+        "bytes": 682,
+        "tokens": 199
+      },
+      "conversational": {
+        "ce": 4.9896,
+        "ppl": 146.87,
+        "bpb": 1.512,
+        "bytes": 438,
+        "tokens": 92
+      },
+      "structured_worlds": {
+        "ce": 4.3509,
+        "ppl": 77.55,
+        "bpb": 2.225,
+        "bytes": 347,
+        "tokens": 123
+      },
+      "unseen_synthetic_rules": {
+        "ce": 3.3748,
+        "ppl": 29.22,
+        "bpb": 2.145,
+        "bytes": 286,
+        "tokens": 126
+      }
+    },
+    "macro_8domain_bpb": 1.3535,
+    "micro_8domain_bpb": 1.2142
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.975,
+      "acc_norm": 0.95,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.835,
+        0.9862
+      ],
+      "ci95_boot": [
+        0.95,
+        0.95
+      ],
+      "mc_brier": 0.2517
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.425,
+      "acc_norm": 0.375,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.2422,
+        0.5297
+      ],
+      "ci95_boot": [
+        0.375,
+        0.375
+      ],
+      "mc_brier": 0.7765
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.4,
+      "acc_norm": 0.1333,
+      "acc_cal": 0.3667,
+      "ci95_wilson": [
+        0.0531,
+        0.2968
+      ],
+      "ci95_boot": [
+        0.1333,
+        0.1333
+      ],
+      "mc_brier": 0.9504
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.625,
+      "acc_norm": 0.575,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.575,
+        0.575
+      ],
+      "mc_brier": 0.6228
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.1333,
+      "ci95_wilson": [
+        0.1923,
+        0.5122
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.3333
+      ],
+      "mc_brier": 0.8266
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.2,
+      "acc_norm": 0.225,
+      "acc_cal": 0.175,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.1333,
+        0.3077
+      ],
+      "mc_brier": 0.8193
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.675,
+      "acc_norm": 0.675,
+      "acc_cal": 0.775,
+      "ci95_wilson": [
+        0.5202,
+        0.7992
+      ],
+      "ci95_boot": [
+        0.675,
+        0.675
+      ],
+      "mc_brier": 0.4059
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4333,
+      "acc_norm": 0.3667,
+      "acc_cal": 0.3667,
+      "ci95_wilson": [
+        0.2187,
+        0.5449
+      ],
+      "ci95_boot": [
+        0.3667,
+        0.3667
+      ],
+      "mc_brier": 0.7903
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5333,
+      "acc_norm": 0.5667,
+      "acc_cal": 0.5333,
+      "ci95_wilson": [
+        0.392,
+        0.7262
+      ],
+      "ci95_boot": [
+        0.5667,
+        0.5667
+      ],
+      "mc_brier": 0.5762
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.054
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.775,
+      "acc_norm": 0.775,
+      "acc_cal": 0.75,
+      "ci95_wilson": [
+        0.625,
+        0.8768
+      ],
+      "ci95_boot": [
+        0.55,
+        1.0
+      ],
+      "mc_brier": 0.306
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.5414
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.2,
+      "acc_norm": 0.2,
+      "acc_cal": 0.125,
+      "ci95_wilson": [
+        0.105,
+        0.3476
+      ],
+      "ci95_boot": [
+        0.125,
+        0.3
+      ],
+      "mc_brier": 0.7692
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.2635,
+        0.554
+      ],
+      "ci95_boot": [
+        0.35,
+        0.475
+      ],
+      "mc_brier": 0.7696
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.2253
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.0,
+      "acc_norm": 0.0,
+      "acc_cal": 0.1,
+      "ci95_wilson": [
+        0.0,
+        0.0876
+      ],
+      "ci95_boot": [
+        0.0,
+        0.0
+      ],
+      "mc_brier": 0.9668
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.3773,
+        0.6227
+      ],
+      "ci95_boot": [
+        0.5,
+        0.5
+      ],
+      "mc_brier": 0.7966,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.75,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.5981,
+        0.8581
+      ],
+      "ci95_boot": [
+        0.5,
+        1.0
+      ],
+      "mc_brier": 0.4923
+    }
+  },
+  "generations": {
+    "factual": " plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of glucose and oxygen. The process is known as the Calvin cycle",
+    "code": "        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n",
+    "arithmetic": " 150 miles. If the train travels at the same speed, how many miles does it travel in 5 hours?\nA train travels 60 miles per hour",
+    "counterfactual": " 420 days. Planet Kora's orbital speed is 1.5 times the orbital speed of Star Solis. Calculate the orbital speed of Planet Kora"
+  }
+}

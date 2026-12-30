@@ -1,0 +1,117 @@
+{
+  "id": "MiniLM-L6-CrossEnc",
+  "family": "Specialist-CrossEnc",
+  "repo": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "revision": "main",
+  "stage": "encoder_specialist",
+  "architecture": "bert_cross_encoder",
+  "total_params": 22713601,
+  "non_emb_params": 10993153,
+  "vocab_size": 30522,
+  "context_len": 512,
+  "efficiency": {
+    "weight_mb": 86.6,
+    "peak_mem_mb": 86.6,
+    "ms_per_item": 16.5,
+    "gen_tok_per_sec": "N/A",
+    "total_elapsed_s": 6.1
+  },
+  "eight_domain_bpb": "N/A",
+  "tasks": {
+    "blimp": "N/A",
+    "arc_easy": {
+      "n": 40,
+      "acc_norm": 0.375,
+      "ci95_wilson": [
+        0.2422,
+        0.5297
+      ],
+      "mc_brier": 0.7859
+    },
+    "arc_challenge": "N/A",
+    "sciq": {
+      "n": 40,
+      "acc_norm": 0.45,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "mc_brier": 0.6197
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_norm": 0.2,
+      "ci95_wilson": [
+        0.095,
+        0.3731
+      ],
+      "mc_brier": 0.9016
+    },
+    "mmlu": "N/A",
+    "boolq": {
+      "n": 40,
+      "acc_norm": 0.475,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "mc_brier": 0.5086
+    },
+    "hellaswag": "N/A",
+    "winogrande": "N/A",
+    "entity_binding": {
+      "n": 40,
+      "acc_norm": 0.8,
+      "ci95_wilson": [
+        0.6524,
+        0.895
+      ],
+      "mc_brier": 0.3158
+    },
+    "arithmetic": "N/A",
+    "relational_3hop": "N/A",
+    "state_tracking": "N/A",
+    "compositional_gen": "N/A",
+    "cf_copy": {
+      "n": 40,
+      "acc_norm": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "mc_brier": 0.0404
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_norm": 0.0,
+      "ci95_wilson": [
+        0.0,
+        0.0876
+      ],
+      "mc_brier": 1.2144
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_norm": 0.5,
+      "ci95_wilson": [
+        0.3773,
+        0.6227
+      ],
+      "mc_brier": 0.7472,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_norm": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "mc_brier": 0.8899
+    }
+  },
+  "generations": "N/A"
+}

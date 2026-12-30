@@ -1,0 +1,368 @@
+{
+  "id": "TinyStories-8M",
+  "family": "TinyStories",
+  "repo": "roneneldan/TinyStories-8M",
+  "revision": "main",
+  "immutable_sha": "8612e3b15c66ffa94eaa6ee0de5c96edd2d630af",
+  "stage": "base",
+  "datasets": "TinyStories",
+  "tokens": "unknown",
+  "precision": "fp32",
+  "license": "unknown",
+  "architecture": "gpt_neo",
+  "total_params": 19702528,
+  "non_emb_params": 6836736,
+  "vocab_size": 50257,
+  "context_len": 2048,
+  "efficiency": {
+    "weight_mb": 37.6,
+    "peak_mem_mb": 70.0,
+    "ms_per_item": 33.6,
+    "gen_tok_per_sec": 170.9,
+    "total_elapsed_s": 25.9
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 10.4422,
+        "ppl": 34276.99,
+        "bpb": 2.6005,
+        "bytes": 672,
+        "tokens": 116
+      },
+      "educational": {
+        "ce": 10.2687,
+        "ppl": 28816.39,
+        "bpb": 2.4468,
+        "bytes": 442,
+        "tokens": 73
+      },
+      "stories": {
+        "ce": 5.5668,
+        "ppl": 261.59,
+        "bpb": 1.6595,
+        "bytes": 392,
+        "tokens": 81
+      },
+      "mathematics": {
+        "ce": 10.7582,
+        "ppl": 47011.73,
+        "bpb": 4.8343,
+        "bytes": 366,
+        "tokens": 114
+      },
+      "python_code": {
+        "ce": 7.7129,
+        "ppl": 2236.91,
+        "bpb": 5.5147,
+        "bytes": 682,
+        "tokens": 338
+      },
+      "conversational": {
+        "ce": 6.9355,
+        "ppl": 1028.1,
+        "bpb": 2.193,
+        "bytes": 438,
+        "tokens": 96
+      },
+      "structured_worlds": {
+        "ce": 11.2945,
+        "ppl": 80375.89,
+        "bpb": 7.3255,
+        "bytes": 347,
+        "tokens": 156
+      },
+      "unseen_synthetic_rules": {
+        "ce": 9.1789,
+        "ppl": 9690.96,
+        "bpb": 5.7415,
+        "bytes": 286,
+        "tokens": 124
+      }
+    },
+    "macro_8domain_bpb": 4.0395,
+    "micro_8domain_bpb": 3.9047
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.85,
+      "acc_norm": 0.8,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.6524,
+        0.895
+      ],
+      "ci95_boot": [
+        0.8,
+        0.8
+      ],
+      "mc_brier": 0.4112
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.3,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 1.057
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.2667,
+      "acc_norm": 0.0667,
+      "acc_cal": 0.4333,
+      "ci95_wilson": [
+        0.0185,
+        0.2132
+      ],
+      "ci95_boot": [
+        0.0667,
+        0.0667
+      ],
+      "mc_brier": 1.2508
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.175,
+      "acc_norm": 0.275,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.275,
+        0.275
+      ],
+      "mc_brier": 0.9481
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1333,
+      "acc_norm": 0.3,
+      "acc_cal": 0.3333,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 1.0304
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.125,
+      "acc_norm": 0.2,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.105,
+        0.3476
+      ],
+      "ci95_boot": [
+        0.1538,
+        0.2667
+      ],
+      "mc_brier": 0.9758
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.45,
+      "acc_norm": 0.45,
+      "acc_cal": 0.65,
+      "ci95_wilson": [
+        0.3071,
+        0.6017
+      ],
+      "ci95_boot": [
+        0.45,
+        0.45
+      ],
+      "mc_brier": 0.7857
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4333,
+      "acc_norm": 0.2667,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1418,
+        0.4445
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.2667
+      ],
+      "mc_brier": 0.8833
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.6,
+      "acc_norm": 0.6333,
+      "acc_cal": 0.5333,
+      "ci95_wilson": [
+        0.4551,
+        0.7813
+      ],
+      "ci95_boot": [
+        0.6333,
+        0.6333
+      ],
+      "mc_brier": 0.5624
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.325,
+      "acc_norm": 0.325,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.25,
+        0.425
+      ],
+      "mc_brier": 1.0074
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.35,
+      "acc_norm": 0.35,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.3,
+        0.4
+      ],
+      "mc_brier": 0.9766
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.575,
+      "acc_norm": 0.575,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.5,
+        0.725
+      ],
+      "mc_brier": 0.56
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.3,
+      "acc_norm": 0.3,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.175,
+        0.45
+      ],
+      "mc_brier": 1.0686
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.125,
+      "acc_norm": 0.125,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.0546,
+        0.2611
+      ],
+      "ci95_boot": [
+        0.0369,
+        0.25
+      ],
+      "mc_brier": 1.1361
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.05,
+      "acc_norm": 0.05,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.0138,
+        0.165
+      ],
+      "ci95_boot": [
+        0.0,
+        0.1131
+      ],
+      "mc_brier": 1.7519
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.15,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.0706,
+        0.2907
+      ],
+      "ci95_boot": [
+        0.025,
+        0.2631
+      ],
+      "mc_brier": 1.3668
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.3333,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.5333,
+      "ci95_wilson": [
+        0.2273,
+        0.4594
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3667
+      ],
+      "mc_brier": 1.0362,
+      "answerable_acc": 0.6667,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.5,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.8952
+    }
+  },
+  "generations": {
+    "factual": " is the best way to make friends.\n",
+    "code": "",
+    "arithmetic": " a big, dark tunnel.\n\nThe train was so excited to explore the tunnel that it started to move. It went faster and faster until it reached the",
+    "counterfactual": " a reality.\n"
+  }
+}

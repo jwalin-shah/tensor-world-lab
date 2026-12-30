@@ -41,34 +41,6 @@
     "pass": true,
     "n_10": {
       "pre_id": {
-        "hits": 11,
-        "n": 30,
-        "acc": 0.3667,
-        "wilson_ci95": [
-          0.2187,
-          0.5449
-        ]
-      },
-      "post_id": {
-        "hits": 11,
-        "n": 30,
-        "acc": 0.3667,
-        "wilson_ci95": [
-          0.2187,
-          0.5449
-        ]
-      },
-      "id_gain": 0.0,
-      "pre_ood": {
-        "hits": 11,
-        "n": 30,
-        "acc": 0.3667,
-        "wilson_ci95": [
-          0.2187,
-          0.5449
-        ]
-      },
-      "post_ood": {
         "hits": 10,
         "n": 30,
         "acc": 0.3333,
@@ -77,32 +49,41 @@
           0.5122
         ]
       },
-      "ood_gain": -0.0334,
-      "base_dev_bpb": 2.4445,
-      "post_dev_bpb": 2.4411,
-      "bpb_forgetting_delta": -0.0034
-    },
-    "n_50": {
-      "pre_id": {
-        "hits": 13,
-        "n": 30,
-        "acc": 0.4333,
-        "wilson_ci95": [
-          0.2738,
-          0.608
-        ]
-      },
       "post_id": {
-        "hits": 9,
+        "hits": 6,
         "n": 30,
-        "acc": 0.3,
+        "acc": 0.2,
         "wilson_ci95": [
-          0.1666,
-          0.4788
+          0.095,
+          0.3731
         ]
       },
       "id_gain": -0.1333,
       "pre_ood": {
+        "hits": 12,
+        "n": 30,
+        "acc": 0.4,
+        "wilson_ci95": [
+          0.2459,
+          0.5768
+        ]
+      },
+      "post_ood": {
+        "hits": 12,
+        "n": 30,
+        "acc": 0.4,
+        "wilson_ci95": [
+          0.2459,
+          0.5768
+        ]
+      },
+      "ood_gain": 0.0,
+      "base_dev_bpb": 2.4445,
+      "post_dev_bpb": 2.4403,
+      "bpb_forgetting_delta": -0.0042
+    },
+    "n_50": {
+      "pre_id": {
         "hits": 8,
         "n": 30,
         "acc": 0.2667,
@@ -111,19 +92,38 @@
           0.4445
         ]
       },
-      "post_ood": {
-        "hits": 7,
+      "post_id": {
+        "hits": 8,
         "n": 30,
-        "acc": 0.2333,
+        "acc": 0.2667,
         "wilson_ci95": [
-          0.1179,
-          0.4093
+          0.1418,
+          0.4445
         ]
       },
-      "ood_gain": -0.0334,
+      "id_gain": 0.0,
+      "pre_ood": {
+        "hits": 10,
+        "n": 30,
+        "acc": 0.3333,
+        "wilson_ci95": [
+          0.1923,
+          0.5122
+        ]
+      },
+      "post_ood": {
+        "hits": 9,
+        "n": 30,
+        "acc": 0.3,
+        "wilson_ci95": [
+          0.1666,
+          0.4788
+        ]
+      },
+      "ood_gain": -0.0333,
       "base_dev_bpb": 2.4445,
-      "post_dev_bpb": 2.4411,
-      "bpb_forgetting_delta": -0.0034
+      "post_dev_bpb": 2.4403,
+      "bpb_forgetting_delta": -0.0042
     }
   }
 }

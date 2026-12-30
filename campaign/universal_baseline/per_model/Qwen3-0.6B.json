@@ -1,0 +1,368 @@
+{
+  "id": "Qwen3-0.6B",
+  "family": "Qwen",
+  "repo": "Qwen/Qwen3-0.6B",
+  "revision": "main",
+  "immutable_sha": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "stage": "reasoning",
+  "datasets": "Qwen3 SFT+RL",
+  "tokens": 36000000000000,
+  "precision": "bf16",
+  "license": "apache-2.0",
+  "architecture": "qwen3",
+  "total_params": 596049920,
+  "non_emb_params": 440467456,
+  "vocab_size": 151936,
+  "context_len": 40960,
+  "efficiency": {
+    "weight_mb": 1136.9,
+    "peak_mem_mb": 1144.1,
+    "ms_per_item": 88.7,
+    "gen_tok_per_sec": 120.1,
+    "total_elapsed_s": 64.9
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 2.1896,
+        "ppl": 8.93,
+        "bpb": 0.597,
+        "bytes": 672,
+        "tokens": 127
+      },
+      "educational": {
+        "ce": 2.4265,
+        "ppl": 11.32,
+        "bpb": 0.5544,
+        "bytes": 442,
+        "tokens": 70
+      },
+      "stories": {
+        "ce": 4.6801,
+        "ppl": 107.78,
+        "bpb": 1.4124,
+        "bytes": 392,
+        "tokens": 82
+      },
+      "mathematics": {
+        "ce": 1.9912,
+        "ppl": 7.32,
+        "bpb": 0.9183,
+        "bytes": 366,
+        "tokens": 117
+      },
+      "python_code": {
+        "ce": 0.7461,
+        "ppl": 2.11,
+        "bpb": 0.3109,
+        "bytes": 682,
+        "tokens": 197
+      },
+      "conversational": {
+        "ce": 3.8688,
+        "ppl": 47.88,
+        "bpb": 1.1469,
+        "bytes": 438,
+        "tokens": 90
+      },
+      "structured_worlds": {
+        "ce": 3.317,
+        "ppl": 27.58,
+        "bpb": 1.7652,
+        "bytes": 347,
+        "tokens": 128
+      },
+      "unseen_synthetic_rules": {
+        "ce": 2.9379,
+        "ppl": 18.88,
+        "bpb": 1.9118,
+        "bytes": 286,
+        "tokens": 129
+      }
+    },
+    "macro_8domain_bpb": 1.0771,
+    "micro_8domain_bpb": 0.9406
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.975,
+      "acc_norm": 0.975,
+      "acc_cal": 0.325,
+      "ci95_wilson": [
+        0.8712,
+        0.9956
+      ],
+      "ci95_boot": [
+        0.975,
+        0.975
+      ],
+      "mc_brier": 0.2447
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.625,
+      "acc_norm": 0.575,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.575,
+        0.575
+      ],
+      "mc_brier": 0.6467
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.4667,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.4333,
+      "ci95_wilson": [
+        0.1923,
+        0.5122
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.3333
+      ],
+      "mc_brier": 0.8337
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.675,
+      "acc_norm": 0.7,
+      "acc_cal": 0.675,
+      "ci95_wilson": [
+        0.5457,
+        0.8193
+      ],
+      "ci95_boot": [
+        0.7,
+        0.7
+      ],
+      "mc_brier": 0.3721
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.2,
+      "acc_norm": 0.4333,
+      "acc_cal": 0.3667,
+      "ci95_wilson": [
+        0.2738,
+        0.608
+      ],
+      "ci95_boot": [
+        0.4333,
+        0.4333
+      ],
+      "mc_brier": 0.7569
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.325,
+      "acc_norm": 0.325,
+      "acc_cal": 0.35,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.3636
+      ],
+      "mc_brier": 0.7896
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.475,
+      "acc_norm": 0.475,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.6192
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4333,
+      "acc_norm": 0.2333,
+      "acc_cal": 0.3333,
+      "ci95_wilson": [
+        0.1179,
+        0.4093
+      ],
+      "ci95_boot": [
+        0.2333,
+        0.2333
+      ],
+      "mc_brier": 0.8053
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5333,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.3614,
+        0.6977
+      ],
+      "ci95_boot": [
+        0.5333,
+        0.5333
+      ],
+      "mc_brier": 0.6966
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.1484
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.6,
+      "acc_norm": 0.6,
+      "acc_cal": 0.625,
+      "ci95_wilson": [
+        0.446,
+        0.7365
+      ],
+      "ci95_boot": [
+        0.35,
+        0.85
+      ],
+      "mc_brier": 0.5999
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.575,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.9435
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.375,
+      "acc_norm": 0.325,
+      "acc_cal": 0.525,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.25,
+        0.425
+      ],
+      "mc_brier": 0.7018
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.1,
+      "acc_norm": 0.25,
+      "acc_cal": 0.15,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.2,
+        0.3
+      ],
+      "mc_brier": 0.7672
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.154
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.1995
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.3773,
+        0.6227
+      ],
+      "ci95_boot": [
+        0.5,
+        0.5
+      ],
+      "mc_brier": 0.8004,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "unsupported_answer_rate": 1.0
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.5704
+    }
+  },
+  "generations": {
+    "factual": " plants, algae, and some bacteria convert light energy into chemical energy. This process is fundamental to life on Earth, as it provides the basis for the food chain",
+    "code": "        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n",
+    "arithmetic": " 150 miles. How many hours does it take for a train to travel 150 miles if it travels at 60 miles per hour",
+    "counterfactual": " 420 days. The planet's orbital radius is 1.2 AU. What is the distance from the center of the Sun to the center of"
+  }
+}

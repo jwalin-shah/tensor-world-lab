@@ -1,0 +1,81 @@
+{
+  "id": "BGE-small-en-v1.5",
+  "family": "Specialist-Encoder",
+  "repo": "BAAI/bge-small-en-v1.5",
+  "revision": "main",
+  "stage": "encoder_specialist",
+  "architecture": "bert_biencoder",
+  "total_params": 33360000,
+  "non_emb_params": 21639552,
+  "vocab_size": 30522,
+  "context_len": 512,
+  "efficiency": {
+    "weight_mb": 127.3,
+    "peak_mem_mb": 127.3,
+    "ms_per_item": 49.1,
+    "gen_tok_per_sec": "N/A",
+    "total_elapsed_s": 9.3
+  },
+  "eight_domain_bpb": "N/A",
+  "tasks": {
+    "blimp": "N/A",
+    "arc_easy": {
+      "n": 40,
+      "acc_norm": 0.525,
+      "ci95_wilson": [
+        0.375,
+        0.6706
+      ],
+      "mc_brier": "N/A"
+    },
+    "arc_challenge": "N/A",
+    "sciq": {
+      "n": 40,
+      "acc_norm": 0.575,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "mc_brier": "N/A"
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_norm": 0.2667,
+      "ci95_wilson": [
+        0.1418,
+        0.4445
+      ],
+      "mc_brier": "N/A"
+    },
+    "mmlu": "N/A",
+    "boolq": "N/A",
+    "hellaswag": "N/A",
+    "winogrande": "N/A",
+    "entity_binding": "N/A",
+    "arithmetic": "N/A",
+    "relational_3hop": "N/A",
+    "state_tracking": "N/A",
+    "compositional_gen": "N/A",
+    "cf_copy": {
+      "n": 40,
+      "acc_norm": 0.9,
+      "ci95_wilson": [
+        0.7695,
+        0.9604
+      ],
+      "mc_brier": "N/A"
+    },
+    "cf_infer": "N/A",
+    "balanced_abstention": "N/A",
+    "tool_selection": {
+      "n": 40,
+      "acc_norm": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "mc_brier": "N/A"
+    }
+  },
+  "generations": "N/A"
+}

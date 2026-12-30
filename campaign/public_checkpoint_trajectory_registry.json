@@ -1,0 +1,328 @@
+{
+  "datadecide": [
+    {
+      "recipe": "dclm_qc7_fw3",
+      "size": "20M",
+      "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-20M",
+      "status": "ok",
+      "sha": "03b262b18acf",
+      "n_branches": 39,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step12500-seed-small-aux-2",
+        "step3750-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_qc7_fw3",
+      "size": "60M",
+      "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-60M",
+      "status": "ok",
+      "sha": "f0efc030bedd",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_qc7_fw3",
+      "size": "90M",
+      "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-90M",
+      "status": "ok",
+      "sha": "9838b7a2d7d0",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_qc7_fw3",
+      "size": "150M",
+      "repo": "allenai/DataDecide-dclm-baseline-qc-7p-fw3-150M",
+      "status": "ok",
+      "sha": "326ebc4caf01",
+      "n_branches": 96,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step20000-seed-small-aux-3",
+        "step32500-seed-small-aux-2",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_baseline",
+      "size": "20M",
+      "repo": "allenai/DataDecide-dclm-baseline-20M",
+      "status": "ok",
+      "sha": "8e5edbbc6ff8",
+      "n_branches": 40,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step12500-seed-small-aux-2",
+        "step3750-seed-small-aux-2",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_baseline",
+      "size": "60M",
+      "repo": "allenai/DataDecide-dclm-baseline-60M",
+      "status": "ok",
+      "sha": "f30ef35183f9",
+      "n_branches": 76,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_baseline",
+      "size": "90M",
+      "repo": "allenai/DataDecide-dclm-baseline-90M",
+      "status": "ok",
+      "sha": "7454f13f6b71",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dclm_baseline",
+      "size": "150M",
+      "repo": "allenai/DataDecide-dclm-baseline-150M",
+      "status": "ok",
+      "sha": "8234740e5ad3",
+      "n_branches": 406,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step223750-seed-small-aux-2",
+        "step35000-seed-small-aux-2",
+        "step98750-seed-small-aux-2"
+      ]
+    },
+    {
+      "recipe": "fineweb_edu",
+      "size": "20M",
+      "repo": "allenai/DataDecide-fineweb-edu-20M",
+      "status": "ok",
+      "sha": "f9eba68ed416",
+      "n_branches": 39,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step12500-seed-small-aux-2",
+        "step3750-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "fineweb_edu",
+      "size": "60M",
+      "repo": "allenai/DataDecide-fineweb-edu-60M",
+      "status": "ok",
+      "sha": "054806655aed",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "fineweb_edu",
+      "size": "90M",
+      "repo": "allenai/DataDecide-fineweb-edu-90M",
+      "status": "ok",
+      "sha": "535fd3b04464",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "fineweb_edu",
+      "size": "150M",
+      "repo": "allenai/DataDecide-fineweb-edu-150M",
+      "status": "ok",
+      "sha": "761af1686e0d",
+      "n_branches": 104,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step21250-seed-small-aux-2",
+        "step35000-seed-default",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dolma1_7",
+      "size": "20M",
+      "repo": "allenai/DataDecide-dolma1_7-20M",
+      "status": "ok",
+      "sha": "4781b45efcd4",
+      "n_branches": 40,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step12500-seed-small-aux-2",
+        "step3750-seed-small-aux-2",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dolma1_7",
+      "size": "60M",
+      "repo": "allenai/DataDecide-dolma1_7-60M",
+      "status": "ok",
+      "sha": "a709a19c6802",
+      "n_branches": 76,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dolma1_7",
+      "size": "90M",
+      "repo": "allenai/DataDecide-dolma1_7-90M",
+      "status": "ok",
+      "sha": "cd8df3a29d86",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "dolma1_7",
+      "size": "150M",
+      "repo": "allenai/DataDecide-dolma1_7-150M",
+      "status": "ok",
+      "sha": "e5bb0c43737e",
+      "n_branches": 657,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step213750-seed-small-aux-3",
+        "step332500-seed-small-aux-2",
+        "step98750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "c4",
+      "size": "20M",
+      "repo": "allenai/DataDecide-c4-20M",
+      "status": "ok",
+      "sha": "73c2e46a9740",
+      "n_branches": 40,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step12500-seed-small-aux-2",
+        "step3750-seed-small-aux-2",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "c4",
+      "size": "60M",
+      "repo": "allenai/DataDecide-c4-60M",
+      "status": "ok",
+      "sha": "16f196e79125",
+      "n_branches": 76,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "c4",
+      "size": "90M",
+      "repo": "allenai/DataDecide-c4-90M",
+      "status": "ok",
+      "sha": "f5d043cbab4a",
+      "n_branches": 75,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step17500-seed-small-aux-2",
+        "step26250-seed-small-aux-3",
+        "step8750-seed-small-aux-3"
+      ]
+    },
+    {
+      "recipe": "c4",
+      "size": "150M",
+      "repo": "allenai/DataDecide-c4-150M",
+      "status": "ok",
+      "sha": "0ba88d705633",
+      "n_branches": 365,
+      "selected_4_revisions": [
+        "step0-seed-default",
+        "step210000-seed-small-aux-3",
+        "step32500-seed-default",
+        "step98750-seed-small-aux-3"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "label": "Pythia-14M",
+      "repo": "EleutherAI/pythia-14m",
+      "status": "ok",
+      "sha": "cf967c0a9a04",
+      "n_branches": 154
+    },
+    {
+      "label": "Pythia-31M",
+      "repo": "EleutherAI/pythia-31m",
+      "status": "ok",
+      "sha": "e556ace21b48",
+      "n_branches": 154
+    },
+    {
+      "label": "Pythia-70M",
+      "repo": "EleutherAI/pythia-70m-deduped",
+      "status": "ok",
+      "sha": "e93a9faa9c77",
+      "n_branches": 154
+    },
+    {
+      "label": "TinyStories-33M",
+      "repo": "roneneldan/TinyStories-33M",
+      "status": "ok",
+      "sha": "2ad0a164221b",
+      "n_branches": 0
+    },
+    {
+      "label": "BabyLM-OPT-125M",
+      "repo": "babylm/opt-125m-strict-2023",
+      "status": "ok",
+      "sha": "cdc1b7349c61",
+      "n_branches": 0
+    },
+    {
+      "label": "SmolLM2-135M",
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "status": "ok",
+      "sha": "93efa2f097d5",
+      "n_branches": 0
+    }
+  ]
+}

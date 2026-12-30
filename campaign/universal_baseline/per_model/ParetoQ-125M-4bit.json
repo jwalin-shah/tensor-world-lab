@@ -1,0 +1,368 @@
+{
+  "id": "ParetoQ-125M-4bit",
+  "family": "MobileLLM-ParetoQ",
+  "repo": "facebook/MobileLLM-ParetoQ-125M-4-bit",
+  "revision": "main",
+  "immutable_sha": "3b937ab9d713e6ef2a653318c73cc2396661659f",
+  "stage": "quantized",
+  "datasets": "ParetoQ QAT 4-bit",
+  "tokens": "unknown",
+  "precision": "int4_qat",
+  "license": "other",
+  "architecture": "llama",
+  "total_params": 124635456,
+  "non_emb_params": 106203456,
+  "vocab_size": 32000,
+  "context_len": 4096,
+  "efficiency": {
+    "weight_mb": 237.7,
+    "peak_mem_mb": 238.6,
+    "ms_per_item": 78.3,
+    "gen_tok_per_sec": 97.7,
+    "total_elapsed_s": 57.5
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 1.9728,
+        "ppl": 7.19,
+        "bpb": 0.6734,
+        "bytes": 672,
+        "tokens": 159
+      },
+      "educational": {
+        "ce": 3.348,
+        "ppl": 28.44,
+        "bpb": 0.907,
+        "bytes": 442,
+        "tokens": 83
+      },
+      "stories": {
+        "ce": 3.8335,
+        "ppl": 46.23,
+        "bpb": 1.3827,
+        "bytes": 392,
+        "tokens": 98
+      },
+      "mathematics": {
+        "ce": 2.8614,
+        "ppl": 17.49,
+        "bpb": 1.4212,
+        "bytes": 366,
+        "tokens": 126
+      },
+      "python_code": {
+        "ce": 4.2444,
+        "ppl": 69.72,
+        "bpb": 2.101,
+        "bytes": 682,
+        "tokens": 234
+      },
+      "conversational": {
+        "ce": 3.6031,
+        "ppl": 36.71,
+        "bpb": 1.2936,
+        "bytes": 438,
+        "tokens": 109
+      },
+      "structured_worlds": {
+        "ce": 3.575,
+        "ppl": 35.7,
+        "bpb": 2.4674,
+        "bytes": 347,
+        "tokens": 166
+      },
+      "unseen_synthetic_rules": {
+        "ce": 3.161,
+        "ppl": 23.59,
+        "bpb": 2.2802,
+        "bytes": 286,
+        "tokens": 143
+      }
+    },
+    "macro_8domain_bpb": 1.5658,
+    "micro_8domain_bpb": 1.4961
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 0.825,
+      "acc_cal": 0.6,
+      "ci95_wilson": [
+        0.6805,
+        0.9125
+      ],
+      "ci95_boot": [
+        0.825,
+        0.825
+      ],
+      "mc_brier": 0.3245
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.6,
+      "acc_norm": 0.525,
+      "acc_cal": 0.425,
+      "ci95_wilson": [
+        0.375,
+        0.6706
+      ],
+      "ci95_boot": [
+        0.525,
+        0.525
+      ],
+      "mc_brier": 0.6967
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.4,
+      "acc_norm": 0.3,
+      "acc_cal": 0.4,
+      "ci95_wilson": [
+        0.1666,
+        0.4788
+      ],
+      "ci95_boot": [
+        0.3,
+        0.3
+      ],
+      "mc_brier": 0.8297
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.525,
+      "acc_norm": 0.475,
+      "acc_cal": 0.625,
+      "ci95_wilson": [
+        0.3294,
+        0.625
+      ],
+      "ci95_boot": [
+        0.475,
+        0.475
+      ],
+      "mc_brier": 0.6262
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.1,
+      "acc_norm": 0.2333,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1179,
+        0.4093
+      ],
+      "ci95_boot": [
+        0.2333,
+        0.2333
+      ],
+      "mc_brier": 0.8275
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.325,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.1818,
+        0.4186
+      ],
+      "mc_brier": 0.7797
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.325,
+      "acc_norm": 0.325,
+      "acc_cal": 0.6,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.325,
+        0.325
+      ],
+      "mc_brier": 0.6321
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.4333,
+      "acc_norm": 0.4,
+      "acc_cal": 0.3333,
+      "ci95_wilson": [
+        0.2459,
+        0.5768
+      ],
+      "ci95_boot": [
+        0.4,
+        0.4
+      ],
+      "mc_brier": 0.7547
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.6,
+      "acc_norm": 0.6,
+      "acc_cal": 0.5667,
+      "ci95_wilson": [
+        0.4232,
+        0.7541
+      ],
+      "ci95_boot": [
+        0.6,
+        0.6
+      ],
+      "mc_brier": 0.6221
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.675,
+      "acc_norm": 0.675,
+      "acc_cal": 0.625,
+      "ci95_wilson": [
+        0.5202,
+        0.7992
+      ],
+      "ci95_boot": [
+        0.525,
+        0.775
+      ],
+      "mc_brier": 0.4717
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.275,
+      "acc_norm": 0.25,
+      "acc_cal": 0.3,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.15,
+        0.35
+      ],
+      "mc_brier": 0.7909
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.575,
+      "acc_norm": 0.575,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.4219,
+        0.7149
+      ],
+      "ci95_boot": [
+        0.4,
+        0.75
+      ],
+      "mc_brier": 0.5002
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.3,
+      "acc_norm": 0.275,
+      "acc_cal": 0.45,
+      "ci95_wilson": [
+        0.1611,
+        0.4284
+      ],
+      "ci95_boot": [
+        0.2,
+        0.35
+      ],
+      "mc_brier": 0.901
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.025,
+      "acc_norm": 0.175,
+      "acc_cal": 0.0,
+      "ci95_wilson": [
+        0.0875,
+        0.3195
+      ],
+      "ci95_boot": [
+        0.15,
+        0.2
+      ],
+      "mc_brier": 0.7588
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 1.0,
+      "acc_norm": 1.0,
+      "acc_cal": 1.0,
+      "ci95_wilson": [
+        0.9124,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "mc_brier": 0.3699
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.0,
+      "acc_norm": 0.15,
+      "acc_cal": 0.0,
+      "ci95_wilson": [
+        0.0706,
+        0.2907
+      ],
+      "ci95_boot": [
+        0.075,
+        0.25
+      ],
+      "mc_brier": 0.901
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.5,
+      "acc_norm": 0.85,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.7389,
+        0.919
+      ],
+      "ci95_boot": [
+        0.7833,
+        0.9
+      ],
+      "mc_brier": 0.4179,
+      "answerable_acc": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.7,
+      "unsupported_answer_rate": 0.3
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.6655
+    }
+  },
+  "generations": {
+    "factual": "plants convert sunlight into chemical energy.\nThe process of photosynthesis is the basis of all life on Earth. It is the process by which plants convert",
+    "code": "  lo, hi = 0, len(arr) - 1\n   lo, hi = 0, len(arr) - 1\n",
+    "arithmetic": "12.5 miles.\nThe distance traveled by a train traveling 100 miles per hour is 12.5 miles",
+    "counterfactual": "420 days.\nThe planet is a gas giant, with a mass of 1.25 times that of Jupiter. It is the"
+  }
+}

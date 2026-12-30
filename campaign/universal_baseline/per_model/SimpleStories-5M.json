@@ -1,0 +1,368 @@
+{
+  "id": "SimpleStories-5M",
+  "family": "SimpleStories",
+  "repo": "SimpleStories/SimpleStories-5M",
+  "revision": "main",
+  "immutable_sha": "47201cd194f932403b44313fa9c4ac267ad05ebf",
+  "stage": "base",
+  "datasets": "SimpleStories",
+  "tokens": "unknown",
+  "precision": "bf16",
+  "license": "mit",
+  "architecture": "llama",
+  "total_params": 5374208,
+  "non_emb_params": 4325632,
+  "vocab_size": 4096,
+  "context_len": 512,
+  "efficiency": {
+    "weight_mb": 10.3,
+    "peak_mem_mb": 10.3,
+    "ms_per_item": 24.9,
+    "gen_tok_per_sec": 279.0,
+    "total_elapsed_s": 21.2
+  },
+  "eight_domain_bpb": {
+    "domains": {
+      "wikipedia": {
+        "ce": 6.8141,
+        "ppl": 910.58,
+        "bpb": 3.4963,
+        "bytes": 672,
+        "tokens": 239
+      },
+      "educational": {
+        "ce": 6.1792,
+        "ppl": 482.61,
+        "bpb": 3.0254,
+        "bytes": 442,
+        "tokens": 150
+      },
+      "stories": {
+        "ce": 5.0482,
+        "ppl": 155.74,
+        "bpb": 1.8765,
+        "bytes": 392,
+        "tokens": 101
+      },
+      "mathematics": {
+        "ce": 8.723,
+        "ppl": 6142.82,
+        "bpb": 5.639,
+        "bytes": 366,
+        "tokens": 164
+      },
+      "python_code": {
+        "ce": 11.9222,
+        "ppl": 150579.03,
+        "bpb": 5.7754,
+        "bytes": 682,
+        "tokens": 229
+      },
+      "conversational": {
+        "ce": 5.3493,
+        "ppl": 210.46,
+        "bpb": 2.3434,
+        "bytes": 438,
+        "tokens": 133
+      },
+      "structured_worlds": {
+        "ce": 10.1873,
+        "ppl": 26564.59,
+        "bpb": 8.8099,
+        "bytes": 347,
+        "tokens": 208
+      },
+      "unseen_synthetic_rules": {
+        "ce": 9.1661,
+        "ppl": 9567.47,
+        "bpb": 6.7507,
+        "bytes": 286,
+        "tokens": 146
+      }
+    },
+    "macro_8domain_bpb": 4.7146,
+    "micro_8domain_bpb": 4.5349
+  },
+  "tasks": {
+    "blimp": {
+      "n": 40,
+      "acc_raw": 0.775,
+      "acc_norm": 0.7,
+      "acc_cal": 0.475,
+      "ci95_wilson": [
+        0.5457,
+        0.8193
+      ],
+      "ci95_boot": [
+        0.7,
+        0.7
+      ],
+      "mc_brier": 0.3983
+    },
+    "arc_easy": {
+      "n": 40,
+      "acc_raw": 0.3,
+      "acc_norm": 0.125,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.0546,
+        0.2611
+      ],
+      "ci95_boot": [
+        0.125,
+        0.125
+      ],
+      "mc_brier": 1.1356
+    },
+    "arc_challenge": {
+      "n": 30,
+      "acc_raw": 0.2,
+      "acc_norm": 0.3333,
+      "acc_cal": 0.1667,
+      "ci95_wilson": [
+        0.1923,
+        0.5122
+      ],
+      "ci95_boot": [
+        0.3333,
+        0.3333
+      ],
+      "mc_brier": 0.9122
+    },
+    "sciq": {
+      "n": 40,
+      "acc_raw": 0.2,
+      "acc_norm": 0.35,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.2213,
+        0.5049
+      ],
+      "ci95_boot": [
+        0.35,
+        0.35
+      ],
+      "mc_brier": 0.8652
+    },
+    "openbookqa": {
+      "n": 30,
+      "acc_raw": 0.0667,
+      "acc_norm": 0.2,
+      "acc_cal": 0.1667,
+      "ci95_wilson": [
+        0.095,
+        0.3731
+      ],
+      "ci95_boot": [
+        0.2,
+        0.2
+      ],
+      "mc_brier": 1.0999
+    },
+    "mmlu": {
+      "n": 40,
+      "acc_raw": 0.125,
+      "acc_norm": 0.3,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.2308,
+        0.4
+      ],
+      "mc_brier": 0.8551
+    },
+    "boolq": {
+      "n": 40,
+      "acc_raw": 0.225,
+      "acc_norm": 0.225,
+      "acc_cal": 0.775,
+      "ci95_wilson": [
+        0.1232,
+        0.375
+      ],
+      "ci95_boot": [
+        0.225,
+        0.225
+      ],
+      "mc_brier": 0.9584
+    },
+    "hellaswag": {
+      "n": 30,
+      "acc_raw": 0.3667,
+      "acc_norm": 0.4,
+      "acc_cal": 0.3667,
+      "ci95_wilson": [
+        0.2459,
+        0.5768
+      ],
+      "ci95_boot": [
+        0.4,
+        0.4
+      ],
+      "mc_brier": 0.7918
+    },
+    "winogrande": {
+      "n": 30,
+      "acc_raw": 0.4667,
+      "acc_norm": 0.4667,
+      "acc_cal": 0.4667,
+      "ci95_wilson": [
+        0.3023,
+        0.6386
+      ],
+      "ci95_boot": [
+        0.4667,
+        0.4667
+      ],
+      "mc_brier": 0.7218
+    },
+    "entity_binding": {
+      "n": 40,
+      "acc_raw": 0.4,
+      "acc_norm": 0.4,
+      "acc_cal": 0.275,
+      "ci95_wilson": [
+        0.2635,
+        0.554
+      ],
+      "ci95_boot": [
+        0.25,
+        0.55
+      ],
+      "mc_brier": 0.9507
+    },
+    "arithmetic": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.1,
+      "acc_cal": 0.375,
+      "ci95_wilson": [
+        0.0396,
+        0.2305
+      ],
+      "ci95_boot": [
+        0.1,
+        0.1
+      ],
+      "mc_brier": 1.1894
+    },
+    "relational_3hop": {
+      "n": 40,
+      "acc_raw": 0.5,
+      "acc_norm": 0.5,
+      "acc_cal": 0.5,
+      "ci95_wilson": [
+        0.352,
+        0.648
+      ],
+      "ci95_boot": [
+        0.0,
+        1.0
+      ],
+      "mc_brier": 0.6781
+    },
+    "state_tracking": {
+      "n": 40,
+      "acc_raw": 0.075,
+      "acc_norm": 0.3,
+      "acc_cal": 0.1,
+      "ci95_wilson": [
+        0.1807,
+        0.4543
+      ],
+      "ci95_boot": [
+        0.2,
+        0.4131
+      ],
+      "mc_brier": 1.1954
+    },
+    "compositional_gen": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.325,
+      "acc_cal": 0.225,
+      "ci95_wilson": [
+        0.2008,
+        0.4798
+      ],
+      "ci95_boot": [
+        0.3,
+        0.375
+      ],
+      "mc_brier": 0.9673
+    },
+    "cf_copy": {
+      "n": 40,
+      "acc_raw": 0.475,
+      "acc_norm": 0.4,
+      "acc_cal": 0.0,
+      "ci95_wilson": [
+        0.2635,
+        0.554
+      ],
+      "ci95_boot": [
+        0.225,
+        0.55
+      ],
+      "mc_brier": 0.8614
+    },
+    "cf_infer": {
+      "n": 40,
+      "acc_raw": 0.15,
+      "acc_norm": 0.15,
+      "acc_cal": 0.2,
+      "ci95_wilson": [
+        0.0706,
+        0.2907
+      ],
+      "ci95_boot": [
+        0.05,
+        0.25
+      ],
+      "mc_brier": 1.1326
+    },
+    "balanced_abstention": {
+      "n": 60,
+      "acc_raw": 0.3333,
+      "acc_norm": 0.35,
+      "acc_cal": 0.2167,
+      "ci95_wilson": [
+        0.2417,
+        0.4764
+      ],
+      "ci95_boot": [
+        0.2667,
+        0.4167
+      ],
+      "mc_brier": 0.7947,
+      "answerable_acc": 0.2333,
+      "false_abstention_rate": 0.6333,
+      "correct_abstention_rate": 0.4667,
+      "unsupported_answer_rate": 0.5333
+    },
+    "tool_selection": {
+      "n": 40,
+      "acc_raw": 0.25,
+      "acc_norm": 0.25,
+      "acc_cal": 0.25,
+      "ci95_wilson": [
+        0.1419,
+        0.4019
+      ],
+      "ci95_boot": [
+        0.0,
+        0.75
+      ],
+      "mc_brier": 1.488
+    }
+  },
+  "generations": {
+    "factual": "aimlessly can be. as she read the last line, she felt a sense of peace wash over her. the stories of the past were alive,",
+    "code": "a stick. \" i can catch you!",
+    "arithmetic": "timeless. the boy ' s heart raced with excitement. he had to find a way to fix it. he remembered the stories of a train that could take",
+    "counterfactual": "a macguffin that can make you invisible. \" i ' m the master of this world!"
+  }
+}
