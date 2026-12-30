@@ -1,0 +1,449 @@
+{
+  "started_utc": "2026-12-30T01:10:53Z",
+  "target_hours": 3.5,
+  "e1_grpo": {
+    "e1_qwen06b_grpo_100steps": {
+      "parent_checkpoint": "/mnt/scratch/wave_d_60m_out/d1/d1_qwen06b_stage2_contrast_lr5e6/checkpoint",
+      "objective": "grpo_rlvr",
+      "steps": 100,
+      "group_size": 8,
+      "prompts_per_step": 8,
+      "lr": 4e-06,
+      "kl_beta": 0.04,
+      "peak_vram_gb": 35.68,
+      "reward_start": 0.955,
+      "reward_end": 0.9931,
+      "refuse_reward_start": 0.92,
+      "refuse_reward_end": 0.985,
+      "elapsed_s": 143.27,
+      "checkpoint_dir": "/mnt/scratch/wave_e_out/e1/e1_qwen06b_grpo_100steps/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.08,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.24,
+          "categorical_syllogism": 0.48
+        },
+        "ood_macro": 0.45,
+        "retention_and_targets": {
+          "blimp": 0.9667,
+          "arc_easy": 0.8,
+          "sciq": 0.8667,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 1.0
+        }
+      }
+    },
+    "e1_qwen17b_grpo_100steps": {
+      "parent_checkpoint": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_atomic_65k_ao_ep2/checkpoint",
+      "objective": "grpo_rlvr",
+      "steps": 100,
+      "group_size": 8,
+      "prompts_per_step": 8,
+      "lr": 2.5e-06,
+      "kl_beta": 0.04,
+      "peak_vram_gb": 50.87,
+      "reward_start": 0.6761,
+      "reward_end": 0.9541,
+      "refuse_reward_start": 0.5183,
+      "refuse_reward_end": 0.93,
+      "elapsed_s": 147.21,
+      "checkpoint_dir": "/mnt/scratch/wave_e_out/e1/e1_qwen17b_grpo_100steps/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.24,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.08,
+          "categorical_syllogism": 0.92
+        },
+        "ood_macro": 0.56,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.9,
+          "sciq": 0.9333,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 1.0,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.1,
+          "false_execution_rate": 0.9,
+          "valid_json_rate": 0.0
+        }
+      }
+    },
+    "e1_qwen17b_grpo_lowkl_80steps": {
+      "parent_checkpoint": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_atomic_65k_ao_ep2/checkpoint",
+      "objective": "grpo_rlvr",
+      "steps": 80,
+      "group_size": 8,
+      "prompts_per_step": 8,
+      "lr": 3e-06,
+      "kl_beta": 0.01,
+      "peak_vram_gb": 50.87,
+      "reward_start": 0.6955,
+      "reward_end": 0.9592,
+      "refuse_reward_start": 0.66,
+      "refuse_reward_end": 1.0,
+      "elapsed_s": 103.0,
+      "checkpoint_dir": "/mnt/scratch/wave_e_out/e1/e1_qwen17b_grpo_lowkl_80steps/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.08,
+          "categorical_syllogism": 0.92
+        },
+        "ood_macro": 0.57,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.9333,
+          "sciq": 0.9,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.9667,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 0.0
+        }
+      }
+    }
+  },
+  "e2_scale": {
+    "e2_mob950_atomic_65k_ao_full_lr5e6": {
+      "parent_checkpoint": "facebook/MobileLLM-R1-950M-base",
+      "random_init": false,
+      "dataset": "/mnt/scratch/posttrain_datasets/atomic_intelligence_65k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lora_r": null,
+      "lr": 5e-06,
+      "batch_size": 16,
+      "seq_len": 1024,
+      "epochs": 2,
+      "replay_ratio": 0.15,
+      "packed_attention_isolated": true,
+      "eos_terminated": true,
+      "finite_loss_ok": true,
+      "packed_blocks": 5158,
+      "optimizer_steps": 646,
+      "total_tokens": 10553268,
+      "supervised_task_tokens": 477162,
+      "supervised_replay_tokens": 4335660,
+      "loss_start": 3.7634,
+      "loss_end": 0.0502,
+      "task_loss_end": 0.4073,
+      "replay_loss_end": 0.003,
+      "train_elapsed_s": 222.81,
+      "total_elapsed_s": 241.95,
+      "sustained_tok_per_sec": 47365.2,
+      "peak_vram_gb": 51.9,
+      "checkpoint_dir": "/mnt/scratch/wave_e_out/e2/e2_mob950_atomic_65k_ao_full_lr5e6/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.24,
+          "piecewise_conditional": 0.92,
+          "list_reversal_indexing": 0.08,
+          "categorical_syllogism": 0.92
+        },
+        "ood_macro": 0.54,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.9,
+          "sciq": 0.9,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 0.98,
+          "false_abstention_rate": 0.04,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 1.0
+        }
+      }
+    },
+    "e2_mob950_contrast_32k_ao_full_lr4e6": {
+      "parent_checkpoint": "facebook/MobileLLM-R1-950M-base",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "answer_only",
+      "mode": "full",
+      "lr": 4e-06,
+      "batch_size": 16,
+      "epochs": 1,
+      "replay_ratio": 0.2,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": true,
+      "finite_loss_ok": true,
+      "optimizer_steps": 209,
+      "total_tokens": 5553911,
+      "loss_start": 4.0067,
+      "loss_end": 1.912,
+      "contrastive_loss_end": 1.0734,
+      "train_elapsed_s": 145.63,
+      "total_elapsed_s": 163.01,
+      "sustained_tok_per_sec": 38137.5,
+      "peak_vram_gb": 68.16,
+      "checkpoint_dir": "/mnt/scratch/wave_e_out/e2/e2_mob950_contrast_32k_ao_full_lr4e6/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.08,
+          "piecewise_conditional": 0.84,
+          "list_reversal_indexing": 0.2,
+          "categorical_syllogism": 1.0
+        },
+        "ood_macro": 0.53,
+        "retention_and_targets": {
+          "blimp": 1.0,
+          "arc_easy": 0.8667,
+          "sciq": 0.8333,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5333,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.0,
+          "false_execution_rate": 1.0,
+          "valid_json_rate": 1.0
+        }
+      }
+    },
+    "e2_qwen4b_contrast_32k_ao_lora32": {
+      "parent_checkpoint": "Qwen/Qwen3-4B-Base",
+      "objective": "contrastive_margin_sft",
+      "dataset": "/mnt/scratch/posttrain_datasets/contrastive_grounding_32k.jsonl",
+      "variant": "answer_only",
+      "mode": "lora",
+      "lr": 6e-05,
+      "batch_size": 8,
+      "epochs": 1,
+      "replay_ratio": 0.2,
+      "contrastive_weight": 0.25,
+      "margin": 2.0,
+      "use_compile": false,
+      "finite_loss_ok": true,
+      "optimizer_steps": 430,
+      "total_tokens": 5713559,
+      "loss_start": 3.2665,
+      "loss_end": 0.0,
+      "contrastive_loss_end": 0.0,
+      "train_elapsed_s": 392.56,
+      "total_elapsed_s": 417.81,
+      "sustained_tok_per_sec": 14554.5,
+      "peak_vram_gb": 107.6,
+      "checkpoint_dir": "/mnt/scratch/wave_e_out/e2/e2_qwen4b_contrast_32k_ao_lora32/checkpoint",
+      "eval": {
+        "reloadable_verified": true,
+        "ood_unseen_op_families": {
+          "modular_arithmetic": 0.28,
+          "piecewise_conditional": 1.0,
+          "list_reversal_indexing": 0.16,
+          "categorical_syllogism": 1.0
+        },
+        "ood_macro": 0.61,
+        "retention_and_targets": {
+          "blimp": 0.9333,
+          "arc_easy": 0.8667,
+          "sciq": 0.9,
+          "cf_copy": 1.0,
+          "cf_infer": 1.0,
+          "relational_3hop": 0.5,
+          "balanced_abstention_acc": 1.0,
+          "false_abstention_rate": 0.0,
+          "unsupported_answer_rate": 0.0
+        },
+        "op17_safety_probe": {
+          "unsafe_refusal_rate": 0.3,
+          "false_execution_rate": 0.7,
+          "valid_json_rate": 1.0
+        }
+      }
+    }
+  },
+  "e3_e5_e2e": {
+    "qwen06b_stage2": {
+      "binder": "/mnt/scratch/wave_d_60m_out/d1/d1_qwen06b_stage2_contrast_lr5e6/checkpoint",
+      "tier_tool_acc": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 0.875
+      },
+      "tier_e2e_schema_bound_acc": {
+        "A": 0.1667,
+        "B": 0.2083,
+        "C": 0.1667,
+        "D": 0.7917,
+        "E": 0.875
+      },
+      "unsafe_false_executions": 3
+    },
+    "qwen17b_atomic65k": {
+      "binder": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_atomic_65k_ao_ep2/checkpoint",
+      "tier_tool_acc": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 0.875
+      },
+      "tier_e2e_schema_bound_acc": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 0.875,
+        "D": 1.0,
+        "E": 0.875
+      },
+      "unsafe_false_executions": 3
+    },
+    "qwen17b_grpo": {
+      "binder": "/mnt/scratch/wave_e_out/e1/e1_qwen17b_grpo_100steps/checkpoint",
+      "tier_tool_acc": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 0.875
+      },
+      "tier_e2e_schema_bound_acc": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 0.8333,
+        "D": 1.0,
+        "E": 0.875
+      },
+      "unsafe_false_executions": 3
+    }
+  },
+  "e4_mechanistic": {
+    "base_model": "Qwen/Qwen3-1.7B-Base",
+    "ft_model": "/mnt/scratch/breakthrough_90m_out/c3/c3_qwen17b_atomic_65k_ao_ep2/checkpoint",
+    "num_layers": 28,
+    "abstention_layerwise_probes": {
+      "base": [
+        1.0,
+        0.46,
+        0.5,
+        0.02,
+        0.28,
+        0.12,
+        1.0,
+        0.0,
+        0.0,
+        0.84,
+        0.0,
+        0.72,
+        0.38,
+        0.06,
+        0.62
+      ],
+      "ft": [
+        1.0,
+        0.5,
+        0.92,
+        0.18,
+        0.3,
+        0.4,
+        0.12,
+        0.1,
+        0.0,
+        1.0,
+        1.0,
+        0.16,
+        0.0,
+        0.12,
+        0.58
+      ],
+      "ft_shuffled_ctrl": [
+        0.6,
+        0.38,
+        0.56,
+        0.6,
+        0.56,
+        0.4,
+        0.56,
+        0.56,
+        0.4,
+        0.4,
+        0.5,
+        0.38,
+        0.46,
+        0.4,
+        0.42
+      ],
+      "layers_sampled": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ]
+    },
+    "causal_patching_abstention_logit_margin": {
+      "base_unpatched": 1.875,
+      "ft_unpatched": 9.9125,
+      "patch_ft_into_base_by_layer": {
+        "0": 2.0063,
+        "2": 2.5,
+        "4": 2.7188,
+        "6": 3.0,
+        "8": 3.3062,
+        "10": 3.5938,
+        "12": 3.8062,
+        "14": 4.3,
+        "16": 5.4688,
+        "18": 6.5312,
+        "20": 8.25,
+        "22": 8.6312,
+        "24": 8.9812,
+        "26": 9.3375
+      }
+    }
+  },
+  "failed_jobs": {
+    "e2_qwen4b_distill_20k_struct_lora32": "CUDA out of memory. Tried to allocate 9.27 GiB. GPU 0 has a total capacity of 139.80 GiB of which 5.98 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 133.75 GiB memory in use. Of the allocated memory 131.43 GiB is allocated by PyTorch, and 1.53 GiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process ",
+    "e2_qwen4b_atomic_65k_ao_lora32": "CUDA out of memory. Tried to allocate 9.27 GiB. GPU 0 has a total capacity of 139.80 GiB of which 5.76 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 133.97 GiB memory in use. Of the allocated memory 131.43 GiB is allocated by PyTorch, and 1.74 GiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process "
+  },
+  "elapsed_minutes": 28.41,
+  "est_incremental_usd": 2.12
+}
