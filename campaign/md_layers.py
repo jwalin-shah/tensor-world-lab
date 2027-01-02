@@ -19,7 +19,7 @@ Engram.track (row-hit counts), MoEFFN.mask (disable experts), MoEFFN.track (rout
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
 import torch
@@ -58,17 +58,43 @@ class MDConfig(TWLModelConfig):
 
 
 class MoEFFN(nn.Module):
-    """Top-k routed SwiGLU experts with a Switch-style load-balancing loss."""
+    """Top-k routed SwiGLU experts with a Switch-style load-balancing loss.
+
+    Expert weights are stacked ([E, d, 2*d_ff] and [E, d_ff, d]) so that on CUDA all experts run
+    in two grouped matmuls with no host sync, and the whole model can be compiled. On CPU a
+    per-expert loop computes the same thing (tests compare the two paths).
+    """
 
     def __init__(self, cfg: MDConfig):
         super().__init__()
-        self.n_experts, self.top_k, self.aux_weight = cfg.n_experts, cfg.top_k, cfg.moe_aux_weight
-        self.router = nn.Linear(cfg.d_model, cfg.n_experts, bias=False)
-        self.experts = nn.ModuleList([SwiGLU(cfg) for _ in range(cfg.n_experts)])
-        self.register_buffer("mask", torch.ones(cfg.n_experts), persistent=False)
+        E, d, f = cfg.n_experts, cfg.d_model, cfg.d_ff
+        self.n_experts, self.top_k, self.aux_weight = E, cfg.top_k, cfg.moe_aux_weight
+        self.router = nn.Linear(d, E, bias=False)
+        self.w12 = nn.Parameter(torch.randn(E, d, 2 * f) * 0.02)
+        self.w3 = nn.Parameter(torch.randn(E, f, d) * 0.02)
+        self.register_buffer("mask", torch.ones(E), persistent=False)
         self.aux = torch.zeros(())
         self.track = False
-        self.counts = torch.zeros(cfg.n_experts, dtype=torch.long)
+        self.counts = torch.zeros(E, dtype=torch.long)
+        self.use_grouped = True
+
+    def expert_params(self) -> int:
+        return self.w12[0].numel() + self.w3[0].numel()
+
+    def _experts_loop(self, xs, counts):
+        ys, start = [], 0
+        for e, n in enumerate(counts.tolist()):
+            if n:
+                a, b = (xs[start : start + n] @ self.w12[e].to(xs.dtype)).chunk(2, dim=-1)
+                ys.append((F.silu(a) * b) @ self.w3[e].to(xs.dtype))
+            start += n
+        return torch.cat(ys) if ys else xs.new_zeros(0, self.w3.shape[-1])
+
+    def _experts_grouped(self, xs, counts):
+        offs = counts.cumsum(0).to(torch.int32)
+        xb = xs.to(torch.bfloat16)
+        a, b = torch._grouped_mm(xb, self.w12.to(torch.bfloat16), offs=offs).chunk(2, dim=-1)
+        return torch._grouped_mm(F.silu(a) * b, self.w3.to(torch.bfloat16), offs=offs)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T, C = x.shape
@@ -78,18 +104,22 @@ class MoEFFN(nn.Module):
         w, sel = probs.topk(self.top_k, dim=-1)
         if self.top_k > 1:
             w = w / w.sum(-1, keepdim=True)
-        out = torch.zeros_like(flat)
-        for e in range(self.n_experts):
-            rows, slot = (sel == e).nonzero(as_tuple=True)
-            if rows.numel() == 0:
-                continue
-            y = self.experts[e](flat[rows])
-            out.index_add_(0, rows, (y.float() * w[rows, slot].unsqueeze(-1)).to(out.dtype))
+        flat_sel = sel.reshape(-1)
+        order = flat_sel.argsort(stable=True)          # (token, slot) pairs grouped by expert
+        rows = order // self.top_k
+        counts = torch.bincount(flat_sel, minlength=self.n_experts)
+        xs = flat[rows]
+        if self.use_grouped and xs.is_cuda:
+            ys = self._experts_grouped(xs, counts)
+        else:
+            ys = self._experts_loop(xs, counts)
+        out = torch.zeros(flat.shape, dtype=torch.float32, device=x.device)
+        out.index_add_(0, rows, ys.float() * w.reshape(-1)[order].unsqueeze(-1))
         frac = F.one_hot(sel[:, 0], self.n_experts).float().mean(0)
         self.aux = self.aux_weight * self.n_experts * (frac * probs.mean(0)).sum()
         if self.track:
-            self.counts += torch.bincount(sel[:, 0], minlength=self.n_experts).cpu()
-        return out.view(B, T, C)
+            self.counts += counts.cpu()
+        return out.to(flat.dtype).view(B, T, C)
 
 
 class Engram(nn.Module):
@@ -242,7 +272,7 @@ class MDTransformer(nn.Module):
         table = sum(t.weight.numel() for eg in self.engrams.values() for t in eg.tables)
         inactive = 0
         for m in self.moe_layers():
-            per_expert = sum(p.numel() for p in m.experts[0].parameters())
+            per_expert = m.expert_params()
             inactive += (m.n_experts - m.top_k) * per_expert
         non_emb = total - vocab - table
         return {

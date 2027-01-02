@@ -3,6 +3,9 @@
 
   python md_run.py --plan smoke|ladder|main --out DIR [--concurrency 4] [--dry-run]
 
+Environment: uv run --no-project --with torch --with numpy --with "tokenizers<1" python md_run.py ...
+(tokenizers 1.0 removed Tokenizer.encode; the corpus tokenizers were built with 0.x.)
+
 Each job runs in its own process and writes DIR/<job_id>/result.json (skipped if present, so a
 plan can be re-run to resume). Evaluations happen at token milestones during training; the
 interventions (Engram off / rows shuffled / row hits, expert ablation / routing per source) run
@@ -114,7 +117,7 @@ def run_job(spec: Dict, out_root: Path) -> None:
     torch.manual_seed(spec["seed"])
     model = MDTransformer(mcfg)
     tcfg = TrainConfig(max_tokens=spec["tokens"], batch_size=32, seq_len=seq, optimizer="adamw", lr=spec["lr"],
-                       schedule="wsd", use_compile=(dev.type == "cuda" and spec["n_experts"] == 0),
+                       schedule="wsd", use_compile=(dev.type == "cuda"),
                        eval_every_steps=5, checkpoint_tokens=(), seed=spec["seed"])
     cursor = DeterministicTokenCursor(None, batch_size=32, seq_len=seq, mixture_sampler=sampler)
 
