@@ -1,0 +1,63 @@
+Installed 24 packages in 55ms
+[1/4] Preparing general_instruction mixture...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  general_instruction: 20000 examples
+[2/4] Preparing grounded_intelligence mixture (50,000 verified procedural worlds)...
+  grounded_intelligence: 50000 examples
+[3/4] Preparing atomic_intelligence mixture (target 100,000 with nested 4K/16K/65K/100K)...
+  atomic_intelligence: 100000 total (gsm8k=7473, sciq=11609, svamp=700, proc=80218)
+[4/4] Preparing reasoning_distillation mixture (filtered elementary concise OpenMathInstruct-2)...
+  reasoning_distillation: 20000 examples
+[5/5] Preparing retention_replay pool (5,000 FineWeb-Edu passages)...
+
+ALL POST-TRAINING DATASETS READY in 475.6s -> /mnt/scratch/posttrain_datasets/dataset_manifest.json
+Installed 15 packages in 5ms
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files: 100%|██████████| 10/10 [00:01<00:00,  6.28it/s]Fetching 10 files: 100%|██████████| 10/10 [00:01<00:00,  6.28it/s]
+PRE-CACHED: HuggingFaceTB/SmolLM2-135M -> /mnt/scratch/hf_cache/hub/models--HuggingFaceTB--SmolLM2-135M/snapshots/93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+httpx2.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/facebook/MobileLLM-R1-360M-base/resolve/2bba97cebe4fdc06193407e9ab028d2f45819212/.gitattributes'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 552, in snapshot_download
+    hf_thread_map(
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 532, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1081, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1228, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/root/.cache/uv/archive-v0/EXeQcdyReB-_JS1U/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 2021, in _raise_on_head_call_error
+    raise head_call_error
+huggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b336d01-61c88f120b95251c11f83789;d4df63d5-1f6a-4440-bc7c-e39d724283bc)
+
+Cannot access gated repo for url https://huggingface.co/facebook/MobileLLM-R1-360M-base/resolve/2bba97cebe4fdc06193407e9ab028d2f45819212/.gitattributes.
+Access to model facebook/MobileLLM-R1-360M-base is restricted. You must have access to it and be authenticated to access it. Please log in.

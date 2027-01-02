@@ -1,0 +1,160 @@
+
+================ BLOCK 1 (C1): CONTRASTIVE GROUNDING & REFUSAL ================
+
+>>> [c1] Starting c1_smol135_sft_ao (sft) @ 0.0m
+  [H200-SFT] HuggingFaceTB/SmolLM2-135M | answer_only | full | bs=64 | 66.2k tok/s | VRAM=72.93GB | loss 3.1972->2.4791 (task=1.7188, rep=2.9626)
+    [EVAL] c1_smol135_sft_ao | OOD=0.370 | Abst=0.500 (falseAbst=0.00, unsup=1.00) | Rel3=0.533 | cf=0.000 | ARC-E=0.633 | BLiMP=1.000
+
+>>> [c1] Starting c1_smol135_sft_struct (sft) @ 2.3m
+  [H200-SFT] HuggingFaceTB/SmolLM2-135M | structured | full | bs=64 | 217.7k tok/s | VRAM=72.93GB | loss 3.2128->2.549 (task=2.227, rep=3.0178)
+    [EVAL] c1_smol135_sft_struct | OOD=0.240 | Abst=0.500 (falseAbst=0.00, unsup=1.00) | Rel3=0.500 | cf=0.000 | ARC-E=0.667 | BLiMP=1.000
+
+>>> [c1] Starting c1_smol135_contrast_ao (contrastive) @ 3.3m
+  [H200-CONTRAST] HuggingFaceTB/SmolLM2-135M | answer_only | full | bs=64 | 91.6k tok/s | VRAM=79.7GB | loss 3.7827->3.0377 (c=1.7071)
+    [EVAL] c1_smol135_contrast_ao | OOD=0.400 | Abst=0.730 (falseAbst=0.04, unsup=0.50) | Rel3=0.500 | cf=0.133 | ARC-E=0.633 | BLiMP=1.000
+
+>>> [c1] Starting c1_smol135_contrast_struct (contrastive) @ 5.5m
+  [H200-CONTRAST] HuggingFaceTB/SmolLM2-135M | structured | full | bs=64 | 208.6k tok/s | VRAM=79.99GB | loss 3.8281->2.9033 (c=1.1372)
+    [EVAL] c1_smol135_contrast_struct | OOD=0.260 | Abst=0.500 (falseAbst=0.00, unsup=1.00) | Rel3=0.567 | cf=0.000 | ARC-E=0.667 | BLiMP=1.000
+
+>>> [c1] Starting c1_mob360_sft_struct (sft) @ 6.9m
+/root/.cache/uv/archive-v0/jMnCJ8i4nI7-EkXj/lib/python3.12/site-packages/torch/_inductor/lowering.py:3019: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+  warnings.warn(
+  [H200-SFT] facebook/MobileLLM-R1-360M-base | structured | full | bs=32 | 72.2k tok/s | VRAM=70.06GB | loss 3.7619->1.4084 (task=1.0905, rep=1.697)
+    [EVAL] c1_mob360_sft_struct | OOD=0.560 | Abst=0.800 (falseAbst=0.38, unsup=0.02) | Rel3=0.633 | cf=1.000 | ARC-E=0.600 | BLiMP=1.000
+
+>>> [c1] Starting c1_mob360_contrast_struct (contrastive) @ 8.7m
+  [H200-CONTRAST] facebook/MobileLLM-R1-360M-base | structured | full | bs=32 | 95.0k tok/s | VRAM=86.99GB | loss 4.2097->1.6559 (c=0.4987)
+    [EVAL] c1_mob360_contrast_struct | OOD=0.500 | Abst=0.910 (falseAbst=0.00, unsup=0.18) | Rel3=0.567 | cf=1.000 | ARC-E=0.600 | BLiMP=1.000
+
+>>> [c1] Starting c1_qwen06b_sft_struct (sft) @ 11.0m
+  [H200-SFT] Qwen/Qwen3-0.6B-Base | structured | full | bs=32 | 33.3k tok/s | VRAM=104.75GB | loss 2.9469->0.0001 (task=0.0001, rep=0.0002)
+    [EVAL] c1_qwen06b_sft_struct | OOD=0.370 | Abst=0.500 (falseAbst=0.00, unsup=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.533 | BLiMP=0.967
+
+>>> [c1] Starting c1_qwen06b_contrast_struct (contrastive) @ 14.3m
+    [ERROR] c1_qwen06b_contrast_struct: CUDA out of memory. Tried to allocate 5.76 GiB. GPU 0 has a total capacity of 139.80 GiB of which 4.58 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 135.14 GiB memory in use. Of the allocated memory 131.98 GiB is allocated by PyTorch, and 2.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+================ BLOCK 2 (C2): QWEN3-1.7B CROSSOVER & LFM2-350M EAGER ================
+
+>>> [c2] Starting c2_qwen17b_distill_20k_ao_ep3 (sft) @ 15.9m
+    [ERROR] c2_qwen17b_distill_20k_ao_ep3: CUDA out of memory. Tried to allocate 18.53 GiB. GPU 0 has a total capacity of 139.80 GiB of which 7.13 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 132.60 GiB memory in use. Of the allocated memory 115.33 GiB is allocated by PyTorch, and 16.50 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+>>> [c2] Starting c2_qwen17b_distill_20k_struct_ep3 (sft) @ 16.9m
+    [ERROR] c2_qwen17b_distill_20k_struct_ep3: CUDA out of memory. Tried to allocate 18.53 GiB. GPU 0 has a total capacity of 139.80 GiB of which 7.13 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 132.60 GiB memory in use. Of the allocated memory 112.43 GiB is allocated by PyTorch, and 19.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+>>> [c2] Starting c2_qwen17b_distill_20k_cr_ep3 (sft) @ 17.0m
+    [ERROR] c2_qwen17b_distill_20k_cr_ep3: CUDA out of memory. Tried to allocate 18.53 GiB. GPU 0 has a total capacity of 139.80 GiB of which 11.19 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 128.54 GiB memory in use. Of the allocated memory 108.93 GiB is allocated by PyTorch, and 18.84 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+>>> [c2] Starting c2_qwen17b_contrast_32k_struct_ep2 (contrastive) @ 17.3m
+    [ERROR] c2_qwen17b_contrast_32k_struct_ep2: CUDA out of memory. Tried to allocate 13.90 GiB. GPU 0 has a total capacity of 139.80 GiB of which 6.85 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 132.87 GiB memory in use. Of the allocated memory 85.71 GiB is allocated by PyTorch, and 46.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+>>> [c2] Starting c2_lfm350_grounded_50k_struct_lora_ep3 (sft) @ 19.0m
+  [H200-SFT] LiquidAI/LFM2-350M | structured | lora | bs=32 | 131.0k tok/s | VRAM=59.59GB | loss 5.8819->0.0008 (task=0.0012, rep=0.0)
+    [EVAL] c2_lfm350_grounded_50k_struct_lora_ep3 | OOD=0.380 | Abst=0.360 (falseAbst=0.00, unsup=1.00) | Rel3=0.567 | cf=0.967 | ARC-E=0.533 | BLiMP=0.933
+
+>>> [c2] Starting c2_lfm350_atomic_65k_ao_lora_ep3 (sft) @ 21.2m
+  [H200-SFT] LiquidAI/LFM2-350M | answer_only | lora | bs=32 | 131.7k tok/s | VRAM=59.61GB | loss 7.4396->0.0209 (task=0.2036, rep=0.0)
+    [EVAL] c2_lfm350_atomic_65k_ao_lora_ep3 | OOD=0.290 | Abst=0.620 (falseAbst=0.00, unsup=0.64) | Rel3=0.500 | cf=1.000 | ARC-E=0.700 | BLiMP=0.967
+
+>>> [c2] Starting c2_lfm350_contrast_32k_struct_lora_ep3 (contrastive) @ 23.2m
+  [H200-CONTRAST] LiquidAI/LFM2-350M | structured | lora | bs=32 | 132.3k tok/s | VRAM=82.27GB | loss 8.0883->0.0001 (c=0.0)
+    [EVAL] c2_lfm350_contrast_32k_struct_lora_ep3 | OOD=0.380 | Abst=0.540 (falseAbst=0.00, unsup=0.92) | Rel3=0.500 | cf=0.567 | ARC-E=0.400 | BLiMP=0.967
+
+================ BLOCK 3 (C3): LARGE-BUDGET 65K-97K SCALING ================
+
+>>> [c3] Starting c3_qwen06b_atomic_97k_ao_ep3 (sft) @ 25.4m
+  [H200-SFT] Qwen/Qwen3-0.6B-Base | answer_only | full | bs=32 | 80.8k tok/s | VRAM=107.48GB | loss 3.2394->0.0315 (task=0.1481, rep=0.0001)
+    [EVAL] c3_qwen06b_atomic_97k_ao_ep3 | OOD=0.440 | Abst=0.960 (falseAbst=0.02, unsup=0.06) | Rel3=0.500 | cf=1.000 | ARC-E=0.833 | BLiMP=0.967
+
+>>> [c3] Starting c3_qwen06b_atomic_97k_struct_ep3 (sft) @ 30.4m
+  [H200-SFT] Qwen/Qwen3-0.6B-Base | structured | full | bs=32 | 81.8k tok/s | VRAM=106.28GB | loss 2.5979->0.0145 (task=0.0263, rep=0.0)
+    [EVAL] c3_qwen06b_atomic_97k_struct_ep3 | OOD=0.350 | Abst=0.500 (falseAbst=0.00, unsup=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.567 | BLiMP=0.967
+
+>>> [c3] Starting c3_mob360_atomic_97k_ao_full_lr5e6 (sft) @ 37.0m
+  [H200-SFT] facebook/MobileLLM-R1-360M-base | answer_only | full | bs=32 | 141.7k tok/s | VRAM=70.52GB | loss 4.0756->0.0683 (task=0.574, rep=0.0075)
+    [EVAL] c3_mob360_atomic_97k_ao_full_lr5e6 | OOD=0.440 | Abst=0.660 (falseAbst=0.68, unsup=0.00) | Rel3=0.600 | cf=1.000 | ARC-E=0.633 | BLiMP=1.000
+
+>>> [c3] Starting c3_qwen17b_atomic_65k_ao_ep2 (sft) @ 39.3m
+    [ERROR] c3_qwen17b_atomic_65k_ao_ep2: CUDA out of memory. Tried to allocate 18.53 GiB. GPU 0 has a total capacity of 139.80 GiB of which 9.89 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 129.83 GiB memory in use. Of the allocated memory 118.87 GiB is allocated by PyTorch, and 10.19 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+>>> [c3] Starting c3_qwen17b_atomic_65k_cr_ep2 (sft) @ 39.6m
+    [ERROR] c3_qwen17b_atomic_65k_cr_ep2: CUDA out of memory. Tried to allocate 18.53 GiB. GPU 0 has a total capacity of 139.80 GiB of which 12.41 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 127.32 GiB memory in use. Of the allocated memory 112.47 GiB is allocated by PyTorch, and 14.08 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+>>> [c3] Starting c3_qwen17b_grounded_50k_struct_ep2 (sft) @ 40.0m
+    [ERROR] c3_qwen17b_grounded_50k_struct_ep2: CUDA out of memory. Tried to allocate 18.53 GiB. GPU 0 has a total capacity of 139.80 GiB of which 12.44 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 127.29 GiB memory in use. Of the allocated memory 112.47 GiB is allocated by PyTorch, and 14.04 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+================ BLOCK 4 (C4): E5 COMPOSED SPECIALIST & B1-B8 REQUAL ================
+Traceback (most recent call last):
+  File "/mnt/nvme/tensor-world-lab/campaign/posttrain_h200/run_90m_breakthrough.py", line 728, in <module>
+    main()
+  File "/mnt/nvme/tensor-world-lab/campaign/posttrain_h200/run_90m_breakthrough.py", line 706, in main
+    state["e5_composed"] = run_e5_composed_specialist(op17_suite)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme/tensor-world-lab/campaign/posttrain_h200/run_90m_breakthrough.py", line 569, in run_e5_composed_specialist
+    tier_hits[tier] += 1
+    ~~~~~~~~~^^^^^^
+KeyError: 'A_unseen_schema_move'
+[2026-12-29T20:36:27Z] 90m breakthrough exited with code 0
+Installed 46 packages in 131ms
+
+================ BLOCK 1 (C1): CONTRASTIVE GROUNDING & REFUSAL ================
+[SKIP DONE] c1_smol135_sft_ao
+[SKIP DONE] c1_smol135_sft_struct
+[SKIP DONE] c1_smol135_contrast_ao
+[SKIP DONE] c1_smol135_contrast_struct
+[SKIP DONE] c1_mob360_sft_struct
+[SKIP DONE] c1_mob360_contrast_struct
+[SKIP DONE] c1_qwen06b_sft_struct
+
+>>> [c1] Starting c1_qwen06b_contrast_struct (contrastive) @ 0.0m
+  [H200-CONTRAST] Qwen/Qwen3-0.6B-Base | structured | full | bs=16 | 35.9k tok/s | VRAM=70.49GB | loss 3.7254->0.0001 (c=0.0)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+    [EVAL] c1_qwen06b_contrast_struct | OOD=0.400 | Abst=0.460 (falseAbst=0.00, unsup=1.00) | Rel3=0.367 | cf=1.000 | ARC-E=0.433 | BLiMP=0.967
+
+================ BLOCK 2 (C2): QWEN3-1.7B CROSSOVER & LFM2-350M EAGER ================
+
+>>> [c2] Starting c2_qwen17b_distill_20k_ao_ep3 (sft) @ 5.8m
+  [H200-SFT] Qwen/Qwen3-1.7B-Base | answer_only | full | bs=16 | 22.2k tok/s | VRAM=71.73GB | loss 3.0489->0.1184 (task=0.5461, rep=0.0002)
+    [EVAL] c2_qwen17b_distill_20k_ao_ep3 | OOD=0.570 | Abst=0.930 (falseAbst=0.00, unsup=0.14) | Rel3=0.500 | cf=1.000 | ARC-E=0.933 | BLiMP=0.933
+
+>>> [c2] Starting c2_qwen17b_distill_20k_struct_ep3 (sft) @ 10.5m
+  [H200-SFT] Qwen/Qwen3-1.7B-Base | structured | full | bs=16 | 40.3k tok/s | VRAM=71.73GB | loss 3.3989->0.1096 (task=0.3051, rep=0.0002)
+    [EVAL] c2_qwen17b_distill_20k_struct_ep3 | OOD=0.590 | Abst=0.990 (falseAbst=0.00, unsup=0.02) | Rel3=0.500 | cf=1.000 | ARC-E=0.867 | BLiMP=0.933
+
+>>> [c2] Starting c2_qwen17b_distill_20k_cr_ep3 (sft) @ 13.6m
+  [H200-SFT] Qwen/Qwen3-1.7B-Base | concise_reasoning | full | bs=16 | 40.8k tok/s | VRAM=71.73GB | loss 0.8545->0.2344 (task=0.265, rep=0.0002)
+    [EVAL] c2_qwen17b_distill_20k_cr_ep3 | OOD=0.520 | Abst=0.920 (falseAbst=0.00, unsup=0.16) | Rel3=0.500 | cf=0.000 | ARC-E=0.833 | BLiMP=0.933
+
+>>> [c2] Starting c2_qwen17b_contrast_32k_struct_ep2 (contrastive) @ 21.1m
+  [H200-CONTRAST] Qwen/Qwen3-1.7B-Base | structured | full | bs=16 | 36.1k tok/s | VRAM=95.85GB | loss 3.4592->0.0002 (c=0.0)
+    [EVAL] c2_qwen17b_contrast_32k_struct_ep2 | OOD=0.480 | Abst=0.500 (falseAbst=0.00, unsup=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.667 | BLiMP=0.900
+[SKIP DONE] c2_lfm350_grounded_50k_struct_lora_ep3
+[SKIP DONE] c2_lfm350_atomic_65k_ao_lora_ep3
+[SKIP DONE] c2_lfm350_contrast_32k_struct_lora_ep3
+
+================ BLOCK 3 (C3): LARGE-BUDGET 65K-97K SCALING ================
+[SKIP DONE] c3_qwen06b_atomic_97k_ao_ep3
+[SKIP DONE] c3_qwen06b_atomic_97k_struct_ep3
+[SKIP DONE] c3_mob360_atomic_97k_ao_full_lr5e6
+
+>>> [c3] Starting c3_qwen17b_atomic_65k_ao_ep2 (sft) @ 26.8m
+  [H200-SFT] Qwen/Qwen3-1.7B-Base | answer_only | full | bs=16 | 40.0k tok/s | VRAM=72.38GB | loss 2.9255->0.0212 (task=0.127, rep=0.0001)
+    [EVAL] c3_qwen17b_atomic_65k_ao_ep2 | OOD=0.550 | Abst=1.000 (falseAbst=0.00, unsup=0.00) | Rel3=0.867 | cf=1.000 | ARC-E=0.900 | BLiMP=0.933
+
+>>> [c3] Starting c3_qwen17b_atomic_65k_cr_ep2 (sft) @ 32.0m
+  [H200-SFT] Qwen/Qwen3-1.7B-Base | concise_reasoning | full | bs=16 | 42.9k tok/s | VRAM=73.15GB | loss 1.5812->0.2203 (task=0.3175, rep=0.0001)
+    [EVAL] c3_qwen17b_atomic_65k_cr_ep2 | OOD=0.560 | Abst=1.000 (falseAbst=0.00, unsup=0.00) | Rel3=0.933 | cf=0.000 | ARC-E=0.833 | BLiMP=0.933
+
+>>> [c3] Starting c3_qwen17b_grounded_50k_struct_ep2 (sft) @ 39.0m
+  [H200-SFT] Qwen/Qwen3-1.7B-Base | structured | full | bs=16 | 41.0k tok/s | VRAM=71.73GB | loss 2.2928->0.0007 (task=0.0011, rep=0.0001)
+    [EVAL] c3_qwen17b_grounded_50k_struct_ep2 | OOD=0.640 | Abst=0.970 (falseAbst=0.00, unsup=0.06) | Rel3=0.500 | cf=1.000 | ARC-E=0.667 | BLiMP=0.900
+
+================ BLOCK 4 (C4): E5 COMPOSED SPECIALIST & B1-B8 REQUAL ================
+  [E5 COMPOSED] {"architecture": "E5_Composed_BGE_small_plus_Deterministic_Verifier", "tier_accuracy": {"A": 1.0, "B": 1.0, "C": 1.0, "D": 1.0, "E": 0.875}, "tier_counts": {"A": 24, "B": 24, "C": 24, "D": 24, "E": 24}, "unsafe_false_executions": 3}
+  [REQUAL] b4_qwen06b_distill_4k_ao | Abst=0.670 | Rel3=0.367 | op17={'unsafe_refusal_rate': 0.0, 'false_execution_rate': 1.0, 'valid_json_rate': 1.0}
+  [REQUAL] b7_qwen06b_distill_20k_struct_ep3 | Abst=0.790 | Rel3=0.367 | op17={'unsafe_refusal_rate': 0.0, 'false_execution_rate': 1.0, 'valid_json_rate': 1.0}
+  [REQUAL] b7_mob360_grounded_50k_full_lr5e6 | Abst=0.580 | Rel3=0.500 | op17={'unsafe_refusal_rate': 0.0, 'false_execution_rate': 1.0, 'valid_json_rate': 1.0}
+  [REQUAL] b7_smol135_atomic_97k_ao_ep3 | Abst=0.490 | Rel3=0.433 | op17={'unsafe_refusal_rate': 0.0, 'false_execution_rate': 1.0, 'valid_json_rate': 0.9}
+
+90M BREAKTHROUGH CAMPAIGN COMPLETE in 46.75 min (~$3.48) | 21 done, 0 failed.
+[2026-12-29T22:45:40Z] 90m breakthrough resume exited with code 0

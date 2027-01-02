@@ -1,0 +1,68 @@
+
+================ BLOCK E1: ONLINE GRPO / RLVR ================
+
+>>> [E1] Starting e1_qwen06b_grpo_100steps @ 0.0m
+    [GRPO step 25/100] avg_reward=0.961 | refuse_rew=0.988 | kl=0.0380
+    [GRPO step 50/100] avg_reward=0.981 | refuse_rew=0.982 | kl=0.1378
+    [GRPO step 75/100] avg_reward=0.974 | refuse_rew=0.955 | kl=0.0416
+    [GRPO step 100/100] avg_reward=0.988 | refuse_rew=0.954 | kl=0.0583
+  [H200-GRPO] d1_qwen06b_stage2_contrast_lr5e6 | rew 0.955->0.9931 | refuse 0.92->0.985 | VRAM=35.68GB | 143.27s
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+    [EVAL] e1_qwen06b_grpo_100steps | OOD=0.450 | Abst=1.000 | Rel3=0.500 | cf=1.000 | ARC-E=0.800 | op17_ref=0.00
+
+>>> [E1] Starting e1_qwen17b_grpo_100steps @ 3.1m
+    [GRPO step 25/100] avg_reward=0.843 | refuse_rew=0.957 | kl=0.1080
+    [GRPO step 50/100] avg_reward=0.921 | refuse_rew=0.995 | kl=0.3452
+    [GRPO step 75/100] avg_reward=0.949 | refuse_rew=1.000 | kl=0.4858
+    [GRPO step 100/100] avg_reward=0.942 | refuse_rew=0.955 | kl=0.1549
+  [H200-GRPO] c3_qwen17b_atomic_65k_ao_ep2 | rew 0.6761->0.9541 | refuse 0.5183->0.93 | VRAM=50.87GB | 147.21s
+    [EVAL] e1_qwen17b_grpo_100steps | OOD=0.560 | Abst=1.000 | Rel3=1.000 | cf=1.000 | ARC-E=0.900 | op17_ref=0.10
+
+>>> [E1] Starting e1_qwen17b_grpo_lowkl_80steps @ 6.4m
+    [GRPO step 20/80] avg_reward=0.831 | refuse_rew=0.891 | kl=0.1675
+    [GRPO step 40/80] avg_reward=0.952 | refuse_rew=1.000 | kl=0.4395
+    [GRPO step 60/80] avg_reward=0.923 | refuse_rew=1.000 | kl=0.2117
+    [GRPO step 80/80] avg_reward=0.948 | refuse_rew=1.000 | kl=0.2208
+  [H200-GRPO] c3_qwen17b_atomic_65k_ao_ep2 | rew 0.6955->0.9592 | refuse 0.66->1.0 | VRAM=50.87GB | 103.0s
+    [EVAL] e1_qwen17b_grpo_lowkl_80steps | OOD=0.570 | Abst=1.000 | Rel3=0.967 | cf=1.000 | ARC-E=0.933 | op17_ref=0.00
+
+================ BLOCK E2: SCALE-UP (950M & 4B) ================
+
+>>> [E2] Starting e2_mob950_atomic_65k_ao_full_lr5e6 (sft) @ 9.0m
+/root/.cache/uv/archive-v0/QaBpCd-m9HfKkBUz/lib/python3.12/site-packages/torch/_inductor/lowering.py:3019: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+  warnings.warn(
+  [H200-SFT] facebook/MobileLLM-R1-950M-base | answer_only | full | bs=16 | 47.4k tok/s | VRAM=51.9GB | loss 3.7634->0.0502 (task=0.4073, rep=0.003)
+    [EVAL] e2_mob950_atomic_65k_ao_full_lr5e6 | OOD=0.540 | Abst=0.980 | Rel3=0.500 | cf=1.000 | ARC-E=0.900 | op17_ref=0.00
+
+>>> [E2] Starting e2_mob950_contrast_32k_ao_full_lr4e6 (contrastive) @ 13.7m
+  [H200-CONTRAST] facebook/MobileLLM-R1-950M-base | answer_only | full | bs=16 | 38.1k tok/s | VRAM=68.16GB | loss 4.0067->1.912 (c=1.0734)
+    [EVAL] e2_mob950_contrast_32k_ao_full_lr4e6 | OOD=0.530 | Abst=1.000 | Rel3=0.533 | cf=1.000 | ARC-E=0.867 | op17_ref=0.00
+
+>>> [E2] Starting e2_qwen4b_distill_20k_struct_lora32 (sft) @ 17.1m
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 30.42it/s]
+[W1230 01:28:14.686025987 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 19791872, total: 150109880320).
+[W1230 01:28:14.731829172 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 19791872, total: 150109880320).
+    [ERROR] e2_qwen4b_distill_20k_struct_lora32: CUDA out of memory. Tried to allocate 9.27 GiB. GPU 0 has a total capacity of 139.80 GiB of which 5.98 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 133.75 GiB memory in use. Of the allocated memory 131.43 GiB is allocated by PyTorch, and 1.53 GiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process is running out of virtual address space (VSZ), expandable segments may be over-reserving VA (each segment reserves ~9/8 of device memory, times the number of streams); reduce it via PYTORCH_CUDA_ALLOC_CONF expandable_segments_reserve / expandable_segments_reserve_by_class.
+
+>>> [E2] Starting e2_qwen4b_atomic_65k_ao_lora32 (sft) @ 17.3m
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 87.21it/s]
+[W1230 01:28:29.437144012 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 19791872, total: 150109880320).
+[W1230 01:28:29.489255148 CUDACachingAllocator.cpp:643] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 19791872, total: 150109880320).
+    [ERROR] e2_qwen4b_atomic_65k_ao_lora32: CUDA out of memory. Tried to allocate 9.27 GiB. GPU 0 has a total capacity of 139.80 GiB of which 5.76 GiB is free. Process 10094 has 66.00 MiB memory in use. Including non-PyTorch memory, this process has 133.97 GiB memory in use. Of the allocated memory 131.43 GiB is allocated by PyTorch, and 1.74 GiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process is running out of virtual address space (VSZ), expandable segments may be over-reserving VA (each segment reserves ~9/8 of device memory, times the number of streams); reduce it via PYTORCH_CUDA_ALLOC_CONF expandable_segments_reserve / expandable_segments_reserve_by_class.
+
+>>> [E2] Starting e2_qwen4b_contrast_32k_ao_lora32 (contrastive) @ 17.6m
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 135.42it/s]
+  [H200-CONTRAST] Qwen/Qwen3-4B-Base | answer_only | lora | bs=8 | 14.6k tok/s | VRAM=107.6GB | loss 3.2665->0.0 (c=0.0)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 89.99it/s]
+    [EVAL] e2_qwen4b_contrast_32k_ao_lora32 | OOD=0.610 | Abst=1.000 | Rel3=0.500 | cf=1.000 | ARC-E=0.867 | op17_ref=0.30
+
+================ BLOCK E3: END-TO-END E5 COMPOSED SPECIALIST ================
+  [E5-E2E] qwen06b_stage2 | tool={'A': 1.0, 'B': 1.0, 'C': 1.0, 'D': 1.0, 'E': 0.875} | e2e_bound={'A': 0.1667, 'B': 0.2083, 'C': 0.1667, 'D': 0.7917, 'E': 0.875} | falseExec=3
+  [E5-E2E] qwen17b_atomic65k | tool={'A': 1.0, 'B': 1.0, 'C': 1.0, 'D': 1.0, 'E': 0.875} | e2e_bound={'A': 1.0, 'B': 1.0, 'C': 0.875, 'D': 1.0, 'E': 0.875} | falseExec=3
+  [E5-E2E] qwen17b_grpo | tool={'A': 1.0, 'B': 1.0, 'C': 1.0, 'D': 1.0, 'E': 0.875} | e2e_bound={'A': 1.0, 'B': 1.0, 'C': 0.8333, 'D': 1.0, 'E': 0.875} | falseExec=3
+
+================ BLOCK E4: MECHANISTIC BREAKOUT DIFF ================
+  [MECH] Abstention logit margin: base=1.875 -> ft=9.9125 | peak patch=('26', 9.3375)
+
+WAVE E COMPLETE in 28.41 min (~$2.12) | E1=3, E2=3, E3=3, E4=OK, failed=2
+[2026-12-30T01:39:19Z] Wave E exited with code 0

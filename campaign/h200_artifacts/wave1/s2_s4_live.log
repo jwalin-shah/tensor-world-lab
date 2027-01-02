@@ -1,0 +1,15 @@
+  [S1] Resumed 13 completed S1 runs from /mnt/scratch/wave1_out/s1_live_results.json
+/root/.cache/uv/archive-v0/oBAFJV7mVQORMSMr/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  [S2] M_edu_base_v1                      s=42 | tok= 500.0M | 1088478.8 tok/s | dev_bpb=1.3530 | cap_gp=0.5532
+  [S2] M_edu_base_v1                      s=43 | tok= 500.0M | 1091109.6 tok/s | dev_bpb=1.3522 | cap_gp=0.5460
+  [S2] M_datadecide_dclm_qc7_fw3_exact    s=42 | tok= 500.0M | 1091561.2 tok/s | dev_bpb=1.3987 | cap_gp=0.4593
+  [S2] M_datadecide_dclm_qc7_fw3_exact    s=43 | tok= 500.0M | 1089570.3 tok/s | dev_bpb=1.4044 | cap_gp=0.4584
+  [S2] M_smollm2_135m_adapted             s=42 | tok= 500.0M | 1092194.6 tok/s | dev_bpb=1.4525 | cap_gp=0.5771
+  [S2] M_smollm2_135m_adapted             s=43 | tok= 500.0M | 1092734.3 tok/s | dev_bpb=1.4513 | cap_gp=0.5306
+  [S2] M_dclm_qc7_fw3_plus_math_code      s=42 | tok= 500.0M | 1091121.9 tok/s | dev_bpb=1.4087 | cap_gp=0.5385
+  [S2] M_fineweb_edu_heavy_70_30          s=42 | tok= 500.0M | 1091976.4 tok/s | dev_bpb=1.3486 | cap_gp=0.5508
+  [S2] M_tinystories_negative_ctrl        s=42 | tok= 500.0M | 1092094.7 tok/s | dev_bpb=2.5932 | cap_gp=0.4028
+  [S3] winner   (M_fineweb_edu_heavy_70_30) | tok= 2500.0M |  436384.1 tok/s | dev_bpb=1.2052 | cap=0.6429 (gp=0.5591)
+  [S3] control  (M_smollm2_135m_adapted) | tok= 2500.0M |  438612.3 tok/s | dev_bpb=1.2715 | cap=0.6714 (gp=0.5905)
+[Wave 1 S1-S4] COMPLETE: s1_win=S1_V02_vocab_16k_matched_nonemb | s2_mixes=6 (9 seed runs) | promote=False -> /mnt/scratch/wave1_out/wave1_promotion_decision.json

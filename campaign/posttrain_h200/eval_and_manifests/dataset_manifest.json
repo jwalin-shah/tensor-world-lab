@@ -1,0 +1,91 @@
+{
+  "generated_utc": "2026-12-29T08:11:14Z",
+  "mixtures": {
+    "general_instruction": {
+      "count": 20000,
+      "nested_subsets": [
+        4000,
+        16000,
+        20000
+      ],
+      "sources": [
+        "allenai/tulu-3-sft-mixture"
+      ],
+      "sample": {
+        "id": "tulu3_2",
+        "prompt": "User: Cu\u00e1l es equivalente a una bombilla de 100w en led\nAssistant:",
+        "answer_only": " La equivalencia entre una bombilla incandescente de 100 vatios y un LED depende de varios factores, como la eficiencia energ\u00e9tica del LED y la cantidad de luz que emite. En general, los LED son mucho m\u00e1s eficientes energ\u00e9ticamente que las bombillas incandescentes, por lo que un LED de menor potencia puede ser suficiente para producir la misma cantidad de luz que una bombilla incandescente de 100 vatios.\n\nComo referencia, un LED de alrededor de 10-14 vatios puede producir la misma cantidad de luz que una bombilla incandescente de 100 vatios. Sin embargo, la mejor manera de determinar la equivalencia exacta es comparar la cantidad de l\u00famenes que emite el LED con la cantidad de l\u00famenes que emite la bombilla incandescente de 100 vatios.",
+        "concise_reasoning": " La equivalencia entre una bombilla incandescente de 100 vatios y un LED depende de varios factores, como la eficiencia energ\u00e9tica del LED y la cantidad de luz que emite. En general, los LED son mucho m\u00e1s eficientes energ\u00e9ticamente que las bombillas incandescentes, por lo que un LED de menor potencia puede ser suficiente para producir la misma cantidad de luz que una bombilla incandescente de 100 vatios.\n\nComo referencia, un LED de alrededor de 10-14 vatios puede producir la misma cantidad de luz que una bombilla incandescente de 100 vatios. Sin embargo, la mejor manera de determinar la equivalencia exacta es comparar la cantidad de l\u00famenes que emite el LED con la cantidad de l\u00famenes que emite la bombilla incandescente de 100 vatios.",
+        "structured": "{\"response\": \"La equivalencia entre una bombilla incandescente de 100 vatios y un LED depende de varios factores, como la eficiencia energ\\u00e9tica del LED y la cantidad de luz que emite. En general, los LED son mucho m\\u00e1s eficientes energ\\u00e9ticamente que las bombillas incandescentes, por lo que un LED de menor potencia puede ser suficiente para producir la misma cantidad de luz que una bombilla incandescente de 100 vatios.\\n\\nComo referencia, un LED de alrededor de 10-14 vatios puede producir la misma cantidad de luz que una bombilla incandescente de 100 vatios. Sin embargo, la mejor manera de determinar la equivalencia exacta es comparar la cantidad de l\\u00famenes que emite el LED con la cantidad de l\\u00famenes que emite la bombilla incandescente de 100 vatios.\"}",
+        "source": "allenai/tulu-3-sft-mixture",
+        "license": "ODC-BY-1.0"
+      }
+    },
+    "grounded_intelligence": {
+      "count": 50000,
+      "nested_subsets": [
+        4000,
+        16000,
+        50000
+      ],
+      "sources": [
+        "twl_verified_procedural_v2"
+      ],
+      "sample": {
+        "id": "grounded_000000",
+        "source": "twl_verified_procedural_v2",
+        "license": "Apache-2.0 (TWL generated)",
+        "prompt": "Graph edges: Sora-1010->Sink, Kira-1007->Taro-1008, Taro-1008->Nema-1009.\nQuestion: Is Nema-1009 reachable from Kira-1007?\nAnswer:",
+        "answer_only": " Yes",
+        "concise_reasoning": " Path exists: Kira-1007->Taro-1008->Nema-1009. Answer: Yes",
+        "structured": " {\"task\": \"reachability\", \"src\": \"Kira-1007\", \"dst\": \"Nema-1009\", \"reachable\": true}"
+      }
+    },
+    "atomic_intelligence": {
+      "count": 100000,
+      "nested_subsets": [
+        4000,
+        16000,
+        65000,
+        100000
+      ],
+      "breakdown": {
+        "gsm8k_train": 7473,
+        "sciq_train": 11609,
+        "svamp_train": 700,
+        "twl_procedural_atomic": 80218
+      },
+      "sample": {
+        "id": "gsm8k_3813",
+        "prompt": "Math problem: Carmen burns a candle for 1 hour every night.  A candle will last her 8 nights.  If she burns the candle for 2 hours a night, how many candles will she use over 24 nights?\nAnswer:",
+        "answer_only": " 6",
+        "concise_reasoning": " Burning a candle for 1 hour lasts her 8 nights so if she burns for 2 hours it will last her 8/2 = 4 nights\n1 candle now lasts 4 nights and she needs enough for 24 nights so she needs 24/4 = 6 candles\nAnswer: 6",
+        "structured": "{\"answer\": \"6\"}",
+        "source": "openai/gsm8k/main",
+        "license": "MIT"
+      }
+    },
+    "reasoning_distillation": {
+      "count": 20000,
+      "nested_subsets": [
+        4000,
+        16000,
+        20000
+      ],
+      "sources": [
+        "nvidia/OpenMathInstruct-2 (filtered elementary <=550 chars)"
+      ],
+      "sample": {
+        "id": "omi2_0",
+        "prompt": "Problem: Solve for $y$:\n\n$$\\frac{y^2 - 3y + 2}{y - 2} = y + 1$$\nAnswer:",
+        "answer_only": " 2",
+        "concise_reasoning": " Start by multiplying both sides by $y - 2$ to eliminate the denominator:\n\\[ (y^2 - 3y + 2) = (y + 1)(y - 2) \\]\n\nExpand both sides:\n\\[ y^2 - 3y + 2 = y^2 - y - 2 \\]\n\nSubtract $y^2$ from both sides to get:\n\\[ -3y + 2 = -y - 2 \\]\n\nAdd $3y$ to both sides:\n\\[ 2 = 2y - 2 \\]\n\nAdd $2$ to both sides:\n\\[ 4 = 2y \\]\n\nDivide by $2$ to solve for $y$:\n\\[ y = \\frac{4}{2} \\]\n\n\\[ y = \\boxed{2} \\]\nFinal Answer: 2",
+        "structured": "{\"final_answer\": \"2\"}",
+        "source": "nvidia/OpenMathInstruct-2",
+        "license": "CC-BY-4.0"
+      }
+    }
+  },
+  "retention_replay_count": 1,
+  "elapsed_s": 475.6
+}

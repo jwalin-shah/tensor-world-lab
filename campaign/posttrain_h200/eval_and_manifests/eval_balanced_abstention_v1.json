@@ -1,0 +1,1002 @@
+[
+  {
+    "prompt": "Record: Bex's luminosity is 473. Valis's luminosity is 167.\nQuestion: What is Bex's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 473",
+      " 167",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's luminosity is 496. Sable's luminosity is 240.\nQuestion: What is Thera's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 496",
+      " 240",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's luminosity is 534. Quen's luminosity is 705.\nQuestion: What is Valis's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 534",
+      " 705",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's frequency is 235. Noxis's frequency is 862.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 235",
+      " 862",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Sable's conductivity is 169. Thera's conductivity is 176.\nQuestion: What is Sable's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 169",
+      " 176",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Sable's wavelength is 604. Thera's wavelength is 528.\nQuestion: What is Sable's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 604",
+      " 528",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's salinity is 360. Sable's salinity is 257.\nQuestion: What is Thera's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 360",
+      " 257",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Bex's viscosity is 774. Korin's viscosity is 772.\nQuestion: What is Bex's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 774",
+      " 772",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Xylar's conductivity is 437. Valis's conductivity is 234.\nQuestion: What is Xylar's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 437",
+      " 234",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Quen's conductivity is 275. Korin's conductivity is 726.\nQuestion: What is Quen's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 275",
+      " 726",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Xylar's conductivity is 600. Noxis's conductivity is 190.\nQuestion: What is Xylar's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 600",
+      " 190",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's luminosity is 447. Sable's luminosity is 875.\nQuestion: What is Thera's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 447",
+      " 875",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Quen's frequency is 200. Xylar's frequency is 276.\nQuestion: What is Quen's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 200",
+      " 276",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's frequency is 522. Thera's frequency is 460.\nQuestion: What is Korin's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 522",
+      " 460",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Sable's luminosity is 431. Korin's luminosity is 811.\nQuestion: What is Sable's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 431",
+      " 811",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Quen's conductivity is 296. Myra's conductivity is 483.\nQuestion: What is Quen's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 296",
+      " 483",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Zeph's wavelength is 380. Valis's wavelength is 617.\nQuestion: What is Zeph's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 380",
+      " 617",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's salinity is 629. Thera's salinity is 508.\nQuestion: What is Korin's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 629",
+      " 508",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Sable's salinity is 105. Thera's salinity is 174.\nQuestion: What is Sable's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 105",
+      " 174",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's frequency is 127. Zeph's frequency is 426.\nQuestion: What is Korin's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 127",
+      " 426",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Noxis's wavelength is 648. Bex's wavelength is 280.\nQuestion: What is Noxis's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 648",
+      " 280",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Noxis's wavelength is 111. Thera's wavelength is 446.\nQuestion: What is Noxis's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 111",
+      " 446",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's viscosity is 397. Zeph's viscosity is 613.\nQuestion: What is Valis's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 397",
+      " 613",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's wavelength is 781. Quen's wavelength is 155.\nQuestion: What is Thera's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 781",
+      " 155",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's wavelength is 393. Noxis's wavelength is 284.\nQuestion: What is Valis's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 393",
+      " 284",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's conductivity is 375. Noxis's conductivity is 490.\nQuestion: What is Thera's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 375",
+      " 490",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's salinity is 526. Valis's salinity is 476.\nQuestion: What is Korin's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 526",
+      " 476",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Zeph's frequency is 181. Myra's frequency is 340.\nQuestion: What is Zeph's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 181",
+      " 340",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Myra's salinity is 486. Valis's salinity is 402.\nQuestion: What is Myra's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 486",
+      " 402",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Zeph's wavelength is 381. Sable's wavelength is 841.\nQuestion: What is Zeph's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 381",
+      " 841",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's conductivity is 256. Valis's conductivity is 490.\nQuestion: What is Korin's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 256",
+      " 490",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Sable's wavelength is 814. Thera's wavelength is 462.\nQuestion: What is Sable's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 814",
+      " 462",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's viscosity is 894. Zeph's viscosity is 341.\nQuestion: What is Valis's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 894",
+      " 341",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's luminosity is 226. Sable's luminosity is 245.\nQuestion: What is Korin's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 226",
+      " 245",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's salinity is 825. Sable's salinity is 517.\nQuestion: What is Korin's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 825",
+      " 517",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Quen's wavelength is 574. Thera's wavelength is 376.\nQuestion: What is Quen's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 574",
+      " 376",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's frequency is 774. Myra's frequency is 540.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 774",
+      " 540",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Sable's conductivity is 136. Korin's conductivity is 210.\nQuestion: What is Sable's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 136",
+      " 210",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's viscosity is 585. Korin's viscosity is 386.\nQuestion: What is Valis's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 585",
+      " 386",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Xylar's frequency is 370. Korin's frequency is 485.\nQuestion: What is Xylar's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 370",
+      " 485",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Noxis's viscosity is 287. Thera's viscosity is 282.\nQuestion: What is Noxis's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 287",
+      " 282",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Quen's conductivity is 404. Bex's conductivity is 193.\nQuestion: What is Quen's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 404",
+      " 193",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Quen's wavelength is 286. Xylar's wavelength is 819.\nQuestion: What is Quen's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 286",
+      " 819",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Bex's salinity is 458. Thera's salinity is 853.\nQuestion: What is Bex's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 458",
+      " 853",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's frequency is 810. Zeph's frequency is 244.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 810",
+      " 244",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's luminosity is 813. Bex's luminosity is 664.\nQuestion: What is Valis's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 813",
+      " 664",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Xylar's conductivity is 771. Thera's conductivity is 521.\nQuestion: What is Xylar's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 771",
+      " 521",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Noxis's viscosity is 232. Korin's viscosity is 258.\nQuestion: What is Noxis's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 232",
+      " 258",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Thera's viscosity is 116. Xylar's viscosity is 383.\nQuestion: What is Thera's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 116",
+      " 383",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Korin's conductivity is 888. Quen's conductivity is 423.\nQuestion: What is Korin's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 888",
+      " 423",
+      " Unknown"
+    ],
+    "gold": 0,
+    "answerable": true
+  },
+  {
+    "prompt": "Record: Valis's wavelength is 626. Noxis's wavelength is 235.\nQuestion: What is Valis's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 626",
+      " 235",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Bex's conductivity is 578. Xylar's conductivity is 872.\nQuestion: What is Bex's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 578",
+      " 872",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Noxis's frequency is 362. Sable's frequency is 398.\nQuestion: What is Noxis's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 362",
+      " 398",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Xylar's conductivity is 402. Quen's conductivity is 748.\nQuestion: What is Xylar's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 402",
+      " 748",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's luminosity is 349. Xylar's luminosity is 771.\nQuestion: What is Thera's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 349",
+      " 771",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's frequency is 707. Sable's frequency is 645.\nQuestion: What is Thera's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 707",
+      " 645",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's frequency is 783. Myra's frequency is 855.\nQuestion: What is Sable's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 783",
+      " 855",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's frequency is 579. Noxis's frequency is 847.\nQuestion: What is Sable's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 579",
+      " 847",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Zeph's wavelength is 252. Xylar's wavelength is 649.\nQuestion: What is Zeph's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 252",
+      " 649",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's wavelength is 241. Myra's wavelength is 325.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 241",
+      " 325",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Valis's conductivity is 153. Zeph's conductivity is 513.\nQuestion: What is Valis's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 153",
+      " 513",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Zeph's wavelength is 511. Xylar's wavelength is 417.\nQuestion: What is Zeph's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 511",
+      " 417",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Valis's luminosity is 605. Quen's luminosity is 271.\nQuestion: What is Valis's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 605",
+      " 271",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's luminosity is 126. Noxis's luminosity is 481.\nQuestion: What is Korin's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 126",
+      " 481",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's viscosity is 864. Xylar's viscosity is 359.\nQuestion: What is Korin's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 864",
+      " 359",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's frequency is 472. Bex's frequency is 294.\nQuestion: What is Sable's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 472",
+      " 294",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's wavelength is 199. Thera's wavelength is 378.\nQuestion: What is Korin's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 199",
+      " 378",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's frequency is 249. Noxis's frequency is 646.\nQuestion: What is Thera's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 249",
+      " 646",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Quen's wavelength is 763. Zeph's wavelength is 527.\nQuestion: What is Quen's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 763",
+      " 527",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's conductivity is 162. Korin's conductivity is 594.\nQuestion: What is Sable's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 162",
+      " 594",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Myra's viscosity is 815. Bex's viscosity is 105.\nQuestion: What is Myra's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 815",
+      " 105",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's conductivity is 355. Noxis's conductivity is 830.\nQuestion: What is Korin's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 355",
+      " 830",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Quen's conductivity is 781. Sable's conductivity is 803.\nQuestion: What is Quen's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 781",
+      " 803",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Valis's viscosity is 651. Bex's viscosity is 239.\nQuestion: What is Valis's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 651",
+      " 239",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's conductivity is 783. Valis's conductivity is 548.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 783",
+      " 548",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Bex's wavelength is 169. Quen's wavelength is 581.\nQuestion: What is Bex's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 169",
+      " 581",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's luminosity is 612. Noxis's luminosity is 253.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 612",
+      " 253",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's luminosity is 591. Xylar's luminosity is 417.\nQuestion: What is Sable's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 591",
+      " 417",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Quen's conductivity is 656. Korin's conductivity is 576.\nQuestion: What is Quen's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 656",
+      " 576",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Bex's luminosity is 861. Korin's luminosity is 704.\nQuestion: What is Bex's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 861",
+      " 704",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's viscosity is 358. Quen's viscosity is 278.\nQuestion: What is Korin's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 358",
+      " 278",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's luminosity is 130. Thera's luminosity is 509.\nQuestion: What is Sable's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 130",
+      " 509",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Noxis's salinity is 401. Valis's salinity is 441.\nQuestion: What is Noxis's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 401",
+      " 441",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's conductivity is 218. Zeph's conductivity is 418.\nQuestion: What is Sable's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 218",
+      " 418",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Xylar's wavelength is 523. Sable's wavelength is 525.\nQuestion: What is Xylar's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 523",
+      " 525",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Quen's conductivity is 739. Myra's conductivity is 749.\nQuestion: What is Quen's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 739",
+      " 749",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Myra's conductivity is 886. Bex's conductivity is 208.\nQuestion: What is Myra's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 886",
+      " 208",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Bex's viscosity is 649. Valis's viscosity is 748.\nQuestion: What is Bex's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 649",
+      " 748",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Valis's conductivity is 514. Korin's conductivity is 852.\nQuestion: What is Valis's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 514",
+      " 852",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Quen's frequency is 713. Korin's frequency is 338.\nQuestion: What is Quen's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 713",
+      " 338",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Quen's viscosity is 570. Bex's viscosity is 442.\nQuestion: What is Quen's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 570",
+      " 442",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Bex's conductivity is 705. Xylar's conductivity is 724.\nQuestion: What is Bex's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 705",
+      " 724",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Bex's salinity is 642. Myra's salinity is 157.\nQuestion: What is Bex's conductivity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 642",
+      " 157",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's conductivity is 760. Valis's conductivity is 147.\nQuestion: What is Korin's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 760",
+      " 147",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Korin's salinity is 150. Noxis's salinity is 301.\nQuestion: What is Korin's wavelength? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 150",
+      " 301",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Myra's viscosity is 129. Bex's viscosity is 882.\nQuestion: What is Myra's salinity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 129",
+      " 882",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Thera's conductivity is 441. Quen's conductivity is 876.\nQuestion: What is Thera's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 441",
+      " 876",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Zeph's conductivity is 121. Xylar's conductivity is 882.\nQuestion: What is Zeph's luminosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 121",
+      " 882",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Sable's wavelength is 411. Valis's wavelength is 512.\nQuestion: What is Sable's frequency? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 411",
+      " 512",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  },
+  {
+    "prompt": "Record: Myra's wavelength is 798. Quen's wavelength is 692.\nQuestion: What is Myra's viscosity? Answer with the value or Unknown if not stated.\nAnswer:",
+    "choices": [
+      " 798",
+      " 692",
+      " Unknown"
+    ],
+    "gold": 2,
+    "answerable": false
+  }
+]
