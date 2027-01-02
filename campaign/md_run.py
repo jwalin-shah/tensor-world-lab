@@ -31,7 +31,7 @@ CORPUS_MANIFEST = "/mnt/scratch/prod_corpus/production_corpus_manifest.json"
 TOKENIZER_KEY = "bpe_16384"
 MIX = {"fineweb_edu": 0.7, "dclm_baseline": 0.3}          # wave 1 winning mixture
 DEV_SOURCES = ("fineweb_edu", "dclm_baseline", "python_edu", "finemath_4plus", "tinystories", "cosmopedia_v2")
-MILESTONES = (1_000_000, 3_000_000, 10_000_000, 30_000_000, 100_000_000, 300_000_000, 750_000_000)
+MILESTONES = (1_000_000, 3_000_000, 10_000_000, 30_000_000, 100_000_000, 300_000_000, 750_000_000, 1_500_000_000)
 
 # rung -> (layers, width, heads, kv_heads, d_ff, tokens, seeds)
 RUNGS = {
@@ -39,10 +39,11 @@ RUNGS = {
     2: (6, 256, 4, 2, 704, 170_000_000, 2),
     3: (8, 384, 6, 3, 1024, 400_000_000, 2),
     4: (10, 512, 8, 4, 1408, 750_000_000, 2),
+    5: (12, 768, 12, 4, 2048, 1_500_000_000, 1),
 }
 
 
-def job_spec(rung: int, arch: str, seed: int, tokens: int | None = None) -> Dict:
+def job_spec(rung: int, arch: str, seed: int, tokens: int | None = None, table_mult: float = 1.0) -> Dict:
     L, d, H, KV, dff, toks, _ = RUNGS[rung]
     ffn = 3 * d * dff
     spec = dict(rung=rung, arch=arch, seed=seed, tokens=tokens or toks, L=L, d=d, H=H, KV=KV, d_ff=dff,
@@ -51,7 +52,7 @@ def job_spec(rung: int, arch: str, seed: int, tokens: int | None = None) -> Dict
     if arch == "moe":
         spec["n_experts"] = 4
     elif arch == "engram":
-        spec["engram_table_params"] = 3 * ffn * L      # = the 3 extra experts of "moe"
+        spec["engram_table_params"] = int(3 * ffn * L * table_mult)  # x1 = the 3 extra experts of "moe"
     elif arch == "moe_engram":
         spec["n_experts"] = 3
         spec["engram_table_params"] = ffn * L          # 3 experts + 1 expert's worth of table
@@ -60,7 +61,8 @@ def job_spec(rung: int, arch: str, seed: int, tokens: int | None = None) -> Dict
         spec.update(L=15, d=768, H=12, KV=4, d_ff=2048, lr=3e-4)
     elif arch != "dense":
         raise ValueError(arch)
-    spec["id"] = f"r{rung}_{arch}_s{seed}" + ("" if tokens is None else f"_t{tokens // 1_000_000}m")
+    spec["id"] = (f"r{rung}_{arch}_s{seed}" + ("" if tokens is None else f"_t{tokens // 1_000_000}m")
+                  + ("" if table_mult == 1.0 else f"_tab{table_mult:g}x"))
     return spec
 
 
@@ -72,6 +74,15 @@ def plan(name: str) -> List[Dict]:
         return [job_spec(r, a, s) for r in (1, 2, 3) for s in range(RUNGS[r][6]) for a in ("dense", "moe", "engram")]
     if name == "main":
         return [job_spec(4, a, s) for s in range(2) for a in ("dense", "moe", "engram", "moe_engram", "dense_large")]
+    # follow-on plans, run after main
+    if name == "main_s2":       # third seed of the main grid: tighter error bars
+        return [job_spec(4, a, 2) for a in ("dense", "moe", "engram", "moe_engram", "dense_large")]
+    if name == "table_sweep":   # does memory capacity matter? Engram table x0.25..x4 at rung 3
+        return [job_spec(3, "engram", 0, table_mult=m) for m in (0.25, 0.5, 2.0, 4.0)]
+    if name == "rung5":         # extend the ladder one size up
+        return [job_spec(5, a, 0) for a in ("dense", "moe", "engram")]
+    if name == "long":          # does Engram's edge survive 2.7x more data at rung 4?
+        return [job_spec(4, a, 0, tokens=2_000_000_000) for a in ("dense", "engram")]
     raise ValueError(name)
 
 

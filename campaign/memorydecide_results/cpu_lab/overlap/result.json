@@ -1,0 +1,228 @@
+{
+ "tokenizer": "bpe_16384",
+ "ns": [
+  13,
+  32
+ ],
+ "train_tokens": {
+  "dclm_baseline": 1224370792,
+  "dclm_qc7_fw3_exact": 2857532093,
+  "fineweb_edu": 1971463326,
+  "cosmopedia_v2": 302817784,
+  "finemath_4plus": 439742331,
+  "python_edu": 481905553,
+  "tinystories": 406768040
+ },
+ "dev_tokens": {
+  "dclm_baseline": 1941503,
+  "dclm_qc7_fw3_exact": 2085688,
+  "fineweb_edu": 1739600,
+  "cosmopedia_v2": 1191256,
+  "finemath_4plus": 2311910,
+  "python_edu": 773040,
+  "tinystories": 328761
+ },
+ "by_n": {
+  "13": {
+   "dclm_baseline": {
+    "windows": 1941491,
+    "in_train_shard": {
+     "dclm_baseline": 0.022140715563450975,
+     "dclm_qc7_fw3_exact": 0.03316471721990985,
+     "fineweb_edu": 0.006405386375728757,
+     "cosmopedia_v2": 0.00023126555827454262,
+     "finemath_4plus": 0.0020092804962783756,
+     "python_edu": 0.00032140246851517727,
+     "tinystories": 1.4936973697019456e-05
+    },
+    "in_memorydecide_mix": 0.02763855202007117,
+    "in_any_train": 0.05337186729168459
+   },
+   "dclm_qc7_fw3_exact": {
+    "windows": 2085676,
+    "in_train_shard": {
+     "dclm_baseline": 0.016610921351159047,
+     "dclm_qc7_fw3_exact": 0.22170269974818715,
+     "fineweb_edu": 0.025031692362572133,
+     "cosmopedia_v2": 0.0006386418600012657,
+     "finemath_4plus": 0.0032502651418532887,
+     "python_edu": 0.00021527792427970596,
+     "tinystories": 4.7946085585680615e-06
+    },
+    "in_memorydecide_mix": 0.039451957063321434,
+    "in_any_train": 0.2389110293257438
+   },
+   "fineweb_edu": {
+    "windows": 1739588,
+    "in_train_shard": {
+     "dclm_baseline": 0.007462686567164179,
+     "dclm_qc7_fw3_exact": 0.05818446666681996,
+     "fineweb_edu": 0.06509759782201303,
+     "cosmopedia_v2": 0.0006834951724201362,
+     "finemath_4plus": 0.0007317824680326606,
+     "python_edu": 5.920942200107152e-05,
+     "tinystories": 8.622731359379347e-06
+    },
+    "in_memorydecide_mix": 0.06977801640388413,
+    "in_any_train": 0.11639997516653368
+   },
+   "cosmopedia_v2": {
+    "windows": 1191244,
+    "in_train_shard": {
+     "dclm_baseline": 0.000985524376198327,
+     "dclm_qc7_fw3_exact": 0.0022917219310233674,
+     "fineweb_edu": 0.0020004298027943897,
+     "cosmopedia_v2": 0.021549741278864783,
+     "finemath_4plus": 0.0006715668662339538,
+     "python_edu": 0.0009183676895749318,
+     "tinystories": 8.730369261041398e-05
+    },
+    "in_memorydecide_mix": 0.002359718076229555,
+    "in_any_train": 0.023182488222396082
+   },
+   "finemath_4plus": {
+    "windows": 2311898,
+    "in_train_shard": {
+     "dclm_baseline": 0.0064354050221938856,
+     "dclm_qc7_fw3_exact": 0.030317946553005366,
+     "fineweb_edu": 0.019069180387716066,
+     "cosmopedia_v2": 0.0010290246369000708,
+     "finemath_4plus": 0.1749925818526596,
+     "python_edu": 0.0028647457630051154,
+     "tinystories": 5.7961034613118743e-05
+    },
+    "in_memorydecide_mix": 0.023266164856754062,
+    "in_any_train": 0.19011522134627046
+   },
+   "python_edu": {
+    "windows": 773028,
+    "in_train_shard": {
+     "dclm_baseline": 0.0019805233445619047,
+     "dclm_qc7_fw3_exact": 0.005924753049048676,
+     "fineweb_edu": 0.0015588051144331124,
+     "cosmopedia_v2": 0.004112399550857149,
+     "finemath_4plus": 0.005320635216318167,
+     "python_edu": 0.10123436667235856,
+     "tinystories": 7.502962376524524e-05
+    },
+    "in_memorydecide_mix": 0.002660964415260508,
+    "in_any_train": 0.1018785865453774
+   },
+   "tinystories": {
+    "windows": 328749,
+    "in_train_shard": {
+     "dclm_baseline": 3.346017782563597e-05,
+     "dclm_qc7_fw3_exact": 1.5209171738925442e-05,
+     "fineweb_edu": 0.0003315599439085746,
+     "cosmopedia_v2": 0.0031695913903920622,
+     "finemath_4plus": 0.0,
+     "python_edu": 0.0,
+     "tinystories": 0.09078658794399375
+    },
+    "in_memorydecide_mix": 0.0003558946186908553,
+    "in_any_train": 0.0907957134470371
+   }
+  },
+  "32": {
+   "dclm_baseline": {
+    "windows": 1941472,
+    "in_train_shard": {
+     "dclm_baseline": 0.009786903957409636,
+     "dclm_qc7_fw3_exact": 0.023260701158708444,
+     "fineweb_edu": 0.0029359166652931385,
+     "cosmopedia_v2": 0.0,
+     "finemath_4plus": 0.0008709886107036311,
+     "python_edu": 0.0,
+     "tinystories": 0.0
+    },
+    "in_memorydecide_mix": 0.01271509452621516,
+    "in_any_train": 0.034342498887442105
+   },
+   "dclm_qc7_fw3_exact": {
+    "windows": 2085657,
+    "in_train_shard": {
+     "dclm_baseline": 0.010152676111172642,
+     "dclm_qc7_fw3_exact": 0.1904594091933621,
+     "fineweb_edu": 0.011754089958224195,
+     "cosmopedia_v2": 5.561796594550302e-05,
+     "finemath_4plus": 0.0012159238072223764,
+     "python_edu": 7.671443578690072e-06,
+     "tinystories": 0.0
+    },
+    "in_memorydecide_mix": 0.021586962765210195,
+    "in_any_train": 0.2000904271411838
+   },
+   "fineweb_edu": {
+    "windows": 1739569,
+    "in_train_shard": {
+     "dclm_baseline": 0.002881173440087746,
+     "dclm_qc7_fw3_exact": 0.03519434986482284,
+     "fineweb_edu": 0.045057137716296394,
+     "cosmopedia_v2": 5.6335793521268776e-05,
+     "finemath_4plus": 0.00010634818164729309,
+     "python_edu": 0.0,
+     "tinystories": 0.0
+    },
+    "in_memorydecide_mix": 0.047684225230502496,
+    "in_any_train": 0.07913626881141249
+   },
+   "cosmopedia_v2": {
+    "windows": 1191225,
+    "in_train_shard": {
+     "dclm_baseline": 1.8468383386849672e-05,
+     "dclm_qc7_fw3_exact": 2.1826271275367794e-05,
+     "fineweb_edu": 2.0147327331108733e-05,
+     "cosmopedia_v2": 0.0030195806837499213,
+     "finemath_4plus": 0.0,
+     "python_edu": 5.3726206216289955e-05,
+     "tinystories": 0.0
+    },
+    "in_memorydecide_mix": 3.8615710717958405e-05,
+    "in_any_train": 0.0030976515771579676
+   },
+   "finemath_4plus": {
+    "windows": 2311879,
+    "in_train_shard": {
+     "dclm_baseline": 0.0016990508586305771,
+     "dclm_qc7_fw3_exact": 0.013404680781303866,
+     "fineweb_edu": 0.006869736694697257,
+     "cosmopedia_v2": 8.477952349582309e-05,
+     "finemath_4plus": 0.11110962122152587,
+     "python_edu": 0.0007444161221240386,
+     "tinystories": 0.0
+    },
+    "in_memorydecide_mix": 0.008166949913901203,
+    "in_any_train": 0.11990030620114633
+   },
+   "python_edu": {
+    "windows": 773009,
+    "in_train_shard": {
+     "dclm_baseline": 4.010302596735614e-05,
+     "dclm_qc7_fw3_exact": 0.0006093072655040238,
+     "fineweb_edu": 7.761875993681834e-05,
+     "cosmopedia_v2": 7.89124059357653e-05,
+     "finemath_4plus": 0.001108654621097555,
+     "python_edu": 0.02917301092225317,
+     "tinystories": 0.0
+    },
+    "in_memorydecide_mix": 0.00010478532591470475,
+    "in_any_train": 0.029248042390192092
+   },
+   "tinystories": {
+    "windows": 328730,
+    "in_train_shard": {
+     "dclm_baseline": 0.0,
+     "dclm_qc7_fw3_exact": 0.0,
+     "fineweb_edu": 0.0,
+     "cosmopedia_v2": 0.0,
+     "finemath_4plus": 0.0,
+     "python_edu": 0.0,
+     "tinystories": 0.0031271864448027256
+    },
+    "in_memorydecide_mix": 0.0,
+    "in_any_train": 0.0031271864448027256
+   }
+  }
+ },
+ "elapsed_s": 838.3
+}

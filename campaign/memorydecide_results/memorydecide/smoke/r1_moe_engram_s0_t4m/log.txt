@@ -1,0 +1,3 @@
+{"job": "r1_moe_engram_s0_t4m", "tokens": 1146880, "bpb": 3.0042, "eval_s": 8.6}
+{"job": "r1_moe_engram_s0_t4m", "tokens": 3112960, "bpb": 2.7183, "eval_s": 8.7}
+{"job": "r1_moe_engram_s0_t4m", "done": true, "bpb": 2.7008, "tok_per_sec": 108571.8}

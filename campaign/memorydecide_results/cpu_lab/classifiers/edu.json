@@ -1,0 +1,83 @@
+{
+ "task": "edu",
+ "n_train": 19200,
+ "n_test": 4800,
+ "train_test_exact_dups": 0,
+ "labels": [
+  0,
+  1
+ ],
+ "models": {
+  "naive_bayes": {
+   "acc": 0.7856,
+   "macro_f1": 0.7852,
+   "auc": 0.853
+  },
+  "logreg": {
+   "acc": 0.8221,
+   "macro_f1": 0.822,
+   "auc": 0.8891
+  },
+  "linear_svm": {
+   "acc": 0.8208,
+   "macro_f1": 0.8207
+  },
+  "char_logreg": {
+   "acc": 0.8346
+  }
+ },
+ "learning_curve_logreg_acc": {
+  "100": 0.5004,
+  "300": 0.519,
+  "1000": 0.7506,
+  "3000": 0.786,
+  "19200": 0.8221
+ },
+ "top_words": {
+  "0": [
+   "navigation",
+   "comments",
+   "skip",
+   "edit",
+   "why",
+   "jump",
+   "search",
+   "comment",
+   "title",
+   "get",
+   "photo",
+   "encyclopedia",
+   "jpg",
+   "interview",
+   "obama",
+   "myself",
+   "reply",
+   "police",
+   "share",
+   "just"
+  ],
+  "1": [
+   "the",
+   "important",
+   "and",
+   "children",
+   "learn",
+   "researchers",
+   "students",
+   "this",
+   "may",
+   "below",
+   "however",
+   "according",
+   "learning",
+   "civil",
+   "examples",
+   "occurs",
+   "health",
+   "national",
+   "although",
+   "facts"
+  ]
+ },
+ "elapsed_s": 68.1
+}

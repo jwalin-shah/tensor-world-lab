@@ -1,0 +1,83 @@
+{
+ "task": "dclm_filter",
+ "n_train": 19200,
+ "n_test": 4800,
+ "train_test_exact_dups": 1,
+ "labels": [
+  0,
+  1
+ ],
+ "models": {
+  "naive_bayes": {
+   "acc": 0.8194,
+   "macro_f1": 0.8191,
+   "auc": 0.8902
+  },
+  "logreg": {
+   "acc": 0.8575,
+   "macro_f1": 0.8574,
+   "auc": 0.9193
+  },
+  "linear_svm": {
+   "acc": 0.8585,
+   "macro_f1": 0.8584
+  },
+  "char_logreg": {
+   "acc": 0.8538
+  }
+ },
+ "learning_curve_logreg_acc": {
+  "100": 0.5002,
+  "300": 0.5275,
+  "1000": 0.7865,
+  "3000": 0.8202,
+  "19200": 0.8575
+ },
+ "top_words": {
+  "0": [
+   "currently",
+   "really",
+   "obama",
+   "game",
+   "comment",
+   "myself",
+   "brand",
+   "free",
+   "edit",
+   "option",
+   "title",
+   "all",
+   "want",
+   "department",
+   "case",
+   "company",
+   "australia",
+   "week",
+   "never",
+   "top"
+  ],
+  "1": [
+   "example",
+   "called",
+   "the",
+   "children",
+   "lesson",
+   "known",
+   "goods",
+   "examples",
+   "definition",
+   "causes",
+   "learning",
+   "calculate",
+   "century",
+   "however",
+   "students",
+   "person",
+   "researchers",
+   "produce",
+   "used",
+   "king"
+  ]
+ },
+ "elapsed_s": 65.0
+}

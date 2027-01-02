@@ -1,0 +1,6 @@
+cities       32/200 occur; top [('Karen', 13442), ('Loan', 5550), ('Moran', 3259), ('Vivi', 225), ('Belka', 110), ('Shishi', 81)]
+countries    0/20 occur; top []
+jobs         2/50 occur; top [('mieser', 1), ('ravier', 1)]
+first_names  236/736 occur; top [('Local', 42873), ('Poles', 6038), ('Rape', 3461), ('Kara', 3071), ('Rashi', 2851), ('Milo', 2295)]
+surnames     280/3001 occur; top [('Local', 42873), ('Karen', 13442), ('Poles', 6038), ('Loan', 5550), ('Rape', 3461), ('Moran', 3259)]
+full names found: 0 []  (11.6 GB, 73.1s)

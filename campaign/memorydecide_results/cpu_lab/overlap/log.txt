@@ -1,0 +1,37 @@
+392 chunks, dev windows n13=10,062,166
+0/392 31s
+20/392 48s
+40/392 86s
+60/392 119s
+80/392 142s
+100/392 172s
+120/392 202s
+140/392 229s
+160/392 267s
+180/392 296s
+200/392 330s
+220/392 359s
+240/392 382s
+260/392 454s
+280/392 520s
+300/392 578s
+320/392 636s
+340/392 690s
+360/392 749s
+380/392 796s
+n=13
+  dev dclm_baseline        mix 2.7639%  any 5.3372%
+  dev dclm_qc7_fw3_exact   mix 3.9452%  any 23.8911%
+  dev fineweb_edu          mix 6.9778%  any 11.6400%
+  dev cosmopedia_v2        mix 0.2360%  any 2.3182%
+  dev finemath_4plus       mix 2.3266%  any 19.0115%
+  dev python_edu           mix 0.2661%  any 10.1879%
+  dev tinystories          mix 0.0356%  any 9.0796%
+n=32
+  dev dclm_baseline        mix 1.2715%  any 3.4342%
+  dev dclm_qc7_fw3_exact   mix 2.1587%  any 20.0090%
+  dev fineweb_edu          mix 4.7684%  any 7.9136%
+  dev cosmopedia_v2        mix 0.0039%  any 0.3098%
+  dev finemath_4plus       mix 0.8167%  any 11.9900%
+  dev python_edu           mix 0.0105%  any 2.9248%
+  dev tinystories          mix 0.0000%  any 0.3127%

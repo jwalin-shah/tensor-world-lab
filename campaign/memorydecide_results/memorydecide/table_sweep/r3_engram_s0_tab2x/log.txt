@@ -1,0 +1,9 @@
+/root/.cache/uv/archive-v0/N0JIrceyKh1a49wQ/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"job": "r3_engram_s0_tab2x", "tokens": 1146880, "bpb": 3.4188, "eval_s": 4.2}
+{"job": "r3_engram_s0_tab2x", "tokens": 3112960, "bpb": 3.0818, "eval_s": 3.5}
+{"job": "r3_engram_s0_tab2x", "tokens": 10158080, "bpb": 2.3836, "eval_s": 3.4}
+{"job": "r3_engram_s0_tab2x", "tokens": 30146560, "bpb": 1.8868, "eval_s": 3.4}
+{"job": "r3_engram_s0_tab2x", "tokens": 100106240, "bpb": 1.4725, "eval_s": 3.2}
+{"job": "r3_engram_s0_tab2x", "tokens": 300154880, "bpb": 1.3427, "eval_s": 3.5}
+{"job": "r3_engram_s0_tab2x", "done": true, "bpb": 1.363, "tok_per_sec": 441716.5}
