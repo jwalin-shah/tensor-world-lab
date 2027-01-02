@@ -125,3 +125,67 @@ experiments:
       than 29.90 cm per-frame detector); and on a 60-episode 5-seed OOD manipulation benchmark, 1K-ep learned
       blind R2 scored only 15.0% whereas 1K-ep learned + 1 active ASID probe (R4) reached 86.7% [75.8, 93.1]
       with 3.70 cm mean error.
+
+  # --- H200 language-model campaign (droplet 634966512, 2026-12-29/30). Reconstructed 2027-01-02. ---
+  # Full reports: docs/pretrain/h200_wave0_wave1_report.md, docs/posttrain/h200_posttrain_b_to_e_report.md
+  - experiment_id: H200-W0
+    status: supported
+    evidence: [campaign/wave0_s0_h200_live_report.json, campaign/h200_opt_pass_report.json, campaign/h200_opt_pass2_profile.json, campaign/h200_artifacts/wave0/calibration_manifest.json]
+    key_finding: >
+      125M native-GQA bs32 reaches 495,096 tok/s (37.8% MFU) in short benchmarks. FP8 (125,561), CUDA graphs
+      (263,780) and Muon (235,473) are slower. Measurement windows are 0.2-1.5 s.
+
+  - experiment_id: H200-W1-S1
+    status: supported_single_seed
+    evidence: [campaign/s1_live_results.json, campaign/s1_multidomain_bpb_report.json]
+    key_finding: >
+      At 30M / 300M tokens, BPE-16k gives 1.3793 dev-edu bpb vs 1.4001 for 8k (untied same-params control 1.3946);
+      WordPiece-8k 1.4117; Muon 1.4815.
+
+  - experiment_id: H200-W1-S2
+    status: supported_with_in_domain_caveat
+    evidence: [campaign/s2_live_results.json, campaign/h200_artifacts/wave1/s2_s4_live.log]
+    key_finding: >
+      FineWeb-edu 70 / DCLM 30 gives the lowest dev-edu bpb (1.3486) at 30M / 500M tokens. The dev set is edu text.
+
+  - experiment_id: H200-W1-S3-S4
+    status: bpb_supported_gate_invalidated
+    evidence: [campaign/s3_live_results.json, campaign/wave1_promotion_decision.json, campaign/dev_capability_eval.py]
+    key_finding: >
+      125M (BPE-32k, tied) / 2.5B tokens: winner 1.2052 vs control 1.2715 dev-edu bpb at 436k tok/s sustained.
+      The S4 capability gate (promote=False) depends on a 4-fact factual task, so it is not reliable. No final
+      weights were saved (last checkpoint at 100M tokens).
+
+  - experiment_id: H200-PT-B
+    status: inventory_supported_retention_invalidated
+    evidence: [campaign/posttrain_h200/final_overnight_report.json, campaign/posttrain_h200/logs/overnight_b1_b8_live.log, campaign/posttrain_h200/eval_and_manifests/retention_replay_5k.jsonl]
+    key_finding: >
+      44/47 SFT jobs completed in 85.17 min. The retention replay pool has 1 document, so the replay results
+      cannot be used.
+
+  - experiment_id: H200-PT-C
+    status: needs_reeval
+    evidence: [campaign/posttrain_h200/final_90m_breakthrough_report.json, campaign/posttrain_h200/logs/breakthrough_90m_live.log]
+    key_finding: >
+      21/21 jobs completed. E5 100% (tiers A-D) is vacuous because the scorer never reads gold labels. 100%
+      abstention reflects a train/eval template shortcut. See docs/posttrain/h200_posttrain_b_to_e_report.md section 6.
+
+  - experiment_id: H200-PT-D
+    status: needs_reeval
+    evidence: [campaign/posttrain_h200/final_wave_d_60m_report.json, campaign/posttrain_h200/logs/wave_d_60m_live.log]
+    key_finding: >
+      13/13 jobs completed. Best: d2_qwen17b_contrast_ao_lr3e6_ep1, OOD macro 0.63 (n=25 per family).
+
+  - experiment_id: H200-PT-E
+    status: mechanistic_invalidated_grpo_needs_reeval
+    evidence: [campaign/posttrain_h200/final_wave_e_report.json, campaign/posttrain_h200/logs/wave_e_live.log]
+    key_finding: >
+      GRPO on Qwen3-1.7B raised reward from 0.6761 to 0.9541 in 100 steps. The layer-26 localization and the
+      layerwise probes are artifacts: the probe trains on one class, and the patching sweep ends at layer 26.
+
+  - experiment_id: H200-DECISION-CPU
+    status: incomplete
+    evidence: [campaign/decision_engine/results/cpu_benchmark_live.log]
+    key_finding: >
+      LifeOps synthetic routing: unseen zero-shot accuracy <= 0.3875. The CLINC150 run crashed on an OOS
+      label index; CLINC150 and Banking77 produced no results.
