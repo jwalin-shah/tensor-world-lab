@@ -1,0 +1,180 @@
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+bag-of-tokens source probe 0.8295
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+random {'steps': 0, 'probe_source_mean': 0.6105, 'probe_order_mean': 0.4895}
+clm step 0 loss 9.712 1s
+clm step 100 loss 7.112 39s
+clm step 200 loss 6.363 79s
+clm step 300 loss 6.043 118s
+clm step 400 loss 5.843 157s
+clm step 500 loss 5.674 196s
+clm step 600 loss 5.597 235s
+clm step 700 loss 5.539 274s
+clm step 800 loss 5.237 313s
+clm step 900 loss 5.317 353s
+clm step 1000 loss 5.169 391s
+clm step 1100 loss 5.132 431s
+clm step 1200 loss 5.021 472s
+clm step 1300 loss 4.977 510s
+clm step 1400 loss 4.904 549s
+clm step 1500 loss 4.983 590s
+clm step 1600 loss 4.834 629s
+clm step 1700 loss 4.773 668s
+clm step 1800 loss 4.688 707s
+clm step 1900 loss 4.778 746s
+clm step 2000 loss 4.729 785s
+clm step 2100 loss 4.577 824s
+clm step 2200 loss 4.583 863s
+clm step 2300 loss 4.628 901s
+clm step 2400 loss 4.568 940s
+clm step 2500 loss 4.590 978s
+clm step 2600 loss 4.612 1018s
+clm step 2700 loss 4.527 1062s
+clm step 2800 loss 4.575 1108s
+clm step 2900 loss 4.531 1147s
+clm step 3000 loss 4.418 1186s
+clm step 3100 loss 4.548 1226s
+clm step 3200 loss 4.377 1265s
+clm step 3300 loss 4.363 1304s
+clm step 3400 loss 4.440 1344s
+clm step 3500 loss 4.496 1383s
+clm step 3600 loss 4.514 1422s
+clm step 3700 loss 4.412 1463s
+clm step 3800 loss 4.282 1503s
+clm step 3900 loss 4.353 1541s
+clm step 4000 loss 4.316 1580s
+clm step 4100 loss 4.333 1619s
+clm step 4200 loss 4.359 1658s
+clm step 4300 loss 4.332 1697s
+clm step 4400 loss 4.391 1736s
+clm step 4500 loss 4.272 1775s
+clm step 4600 loss 4.188 1814s
+clm step 4700 loss 4.331 1854s
+clm step 4800 loss 4.294 1894s
+clm step 4900 loss 4.350 1933s
+clm step 4999 loss 4.324 1971s
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+clm {'steps': 5000, 'train_s': 1974.1, 'dev_loss': 4.3547, 'probe_source_mean': 0.82, 'probe_order_mean': 0.9795, 'probe_source_last': 0.721, 'probe_order_last': 0.7176}
+mlm15 step 0 loss 9.716 0s
+mlm15 step 100 loss 7.444 13s
+mlm15 step 200 loss 7.115 25s
+mlm15 step 300 loss 6.978 38s
+mlm15 step 400 loss 6.905 50s
+mlm15 step 500 loss 6.750 62s
+mlm15 step 600 loss 6.752 75s
+mlm15 step 700 loss 6.507 87s
+mlm15 step 800 loss 6.327 100s
+mlm15 step 900 loss 6.231 112s
+mlm15 step 1000 loss 5.985 124s
+mlm15 step 1100 loss 5.759 137s
+mlm15 step 1200 loss 5.594 150s
+mlm15 step 1300 loss 5.362 163s
+mlm15 step 1400 loss 5.196 176s
+mlm15 step 1500 loss 5.028 188s
+mlm15 step 1600 loss 5.142 200s
+mlm15 step 1700 loss 5.171 213s
+mlm15 step 1800 loss 5.019 225s
+mlm15 step 1900 loss 4.863 238s
+mlm15 step 2000 loss 4.954 250s
+mlm15 step 2100 loss 4.619 262s
+mlm15 step 2200 loss 4.733 274s
+mlm15 step 2300 loss 4.801 287s
+mlm15 step 2400 loss 4.398 299s
+mlm15 step 2500 loss 4.469 311s
+mlm15 step 2600 loss 4.536 323s
+mlm15 step 2700 loss 4.389 335s
+mlm15 step 2800 loss 4.682 348s
+mlm15 step 2900 loss 4.423 360s
+mlm15 step 3000 loss 4.294 372s
+mlm15 step 3100 loss 4.466 384s
+mlm15 step 3200 loss 4.121 397s
+mlm15 step 3300 loss 4.304 409s
+mlm15 step 3400 loss 4.360 421s
+mlm15 step 3500 loss 4.443 433s
+mlm15 step 3600 loss 4.303 446s
+mlm15 step 3700 loss 4.242 458s
+mlm15 step 3800 loss 4.307 470s
+mlm15 step 3900 loss 4.294 483s
+mlm15 step 4000 loss 4.208 496s
+mlm15 step 4100 loss 3.904 509s
+mlm15 step 4200 loss 4.248 521s
+mlm15 step 4300 loss 4.125 533s
+mlm15 step 4400 loss 4.444 546s
+mlm15 step 4500 loss 4.187 558s
+mlm15 step 4600 loss 4.013 570s
+mlm15 step 4700 loss 4.184 583s
+mlm15 step 4800 loss 4.172 595s
+mlm15 step 4900 loss 4.278 607s
+mlm15 step 4999 loss 3.922 620s
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+mlm15 {'steps': 5000, 'train_s': 620.2, 'dev_loss': 4.2107, 'probe_source_mean': 0.8095, 'probe_order_mean': 0.9938}
+mlm40 step 0 loss 9.706 0s
+mlm40 step 100 loss 7.429 19s
+mlm40 step 200 loss 6.959 37s
+mlm40 step 300 loss 6.896 56s
+mlm40 step 400 loss 6.630 74s
+mlm40 step 500 loss 6.452 92s
+mlm40 step 600 loss 6.272 110s
+mlm40 step 700 loss 6.175 128s
+mlm40 step 800 loss 5.776 148s
+mlm40 step 900 loss 5.675 166s
+mlm40 step 1000 loss 5.425 185s
+mlm40 step 1100 loss 5.378 203s
+mlm40 step 1200 loss 5.208 222s
+mlm40 step 1300 loss 5.134 240s
+mlm40 step 1400 loss 5.022 259s
+mlm40 step 1500 loss 5.209 278s
+mlm40 step 1600 loss 4.907 296s
+mlm40 step 1700 loss 4.873 314s
+mlm40 step 1800 loss 4.777 333s
+mlm40 step 1900 loss 4.877 352s
+mlm40 step 2000 loss 4.873 371s
+mlm40 step 2100 loss 4.572 389s
+mlm40 step 2200 loss 4.590 408s
+mlm40 step 2300 loss 4.637 427s
+mlm40 step 2400 loss 4.523 446s
+mlm40 step 2500 loss 4.573 464s
+mlm40 step 2600 loss 4.618 483s
+mlm40 step 2700 loss 4.505 501s
+mlm40 step 2800 loss 4.553 520s
+mlm40 step 2900 loss 4.444 539s
+mlm40 step 3000 loss 4.510 559s
+mlm40 step 3100 loss 4.503 577s
+mlm40 step 3200 loss 4.369 596s
+mlm40 step 3300 loss 4.233 615s
+mlm40 step 3400 loss 4.388 633s
+mlm40 step 3500 loss 4.517 652s
+mlm40 step 3600 loss 4.391 670s
+mlm40 step 3700 loss 4.461 689s
+mlm40 step 3800 loss 4.316 708s
+mlm40 step 3900 loss 4.470 727s
+mlm40 step 4000 loss 4.272 745s
+mlm40 step 4100 loss 4.398 764s
+mlm40 step 4200 loss 4.292 783s
+mlm40 step 4300 loss 4.397 801s
+mlm40 step 4400 loss 4.289 820s
+mlm40 step 4500 loss 4.231 838s
+mlm40 step 4600 loss 4.077 857s
+mlm40 step 4700 loss 4.230 875s
+mlm40 step 4800 loss 4.378 893s
+mlm40 step 4900 loss 4.274 912s
+mlm40 step 4999 loss 4.362 930s
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/root/.cache/uv/archive-v0/1iEHNChA7lYdpwi9/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+mlm40 {'steps': 5000, 'train_s': 931.4, 'dev_loss': 4.3447, 'probe_source_mean': 0.8343, 'probe_order_mean': 0.9938}

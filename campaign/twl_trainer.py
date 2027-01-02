@@ -608,9 +608,12 @@ def evaluate_bpb(model: TWLTransformer, dev_tokens: np.ndarray, dev_raw_utf8_byt
 
 def build_optimizer(model: TWLTransformer, tcfg: TrainConfig) -> torch.optim.Optimizer:
     if tcfg.optimizer.startswith("muon"):
+        # Muon would orthogonalise any 2D tensor, including Engram tables and MoE routers.
+        assert not hasattr(model, "optimizer_param_groups"), "Muon is untested with MemoryDecide layers"
         return MuonWithAdamW(model, lr_muon=tcfg.lr_muon, lr_adamw=tcfg.lr, wd=tcfg.weight_decay)
     use_fused = torch.cuda.is_available() and next(model.parameters()).is_cuda
-    return torch.optim.AdamW(model.parameters(), lr=tcfg.lr, weight_decay=tcfg.weight_decay, fused=use_fused)
+    params = model.optimizer_param_groups(tcfg.weight_decay) if hasattr(model, "optimizer_param_groups") else model.parameters()
+    return torch.optim.AdamW(params, lr=tcfg.lr, weight_decay=tcfg.weight_decay, fused=use_fused)
 
 
 def train_model(
@@ -621,6 +624,7 @@ def train_model(
     ckpt_dir: Optional[Path] = None,
     resume_from: Optional[Path] = None,
     dev_eval_fn: Optional[Callable[[TWLTransformer, int, int], Dict[str, float]]] = None,
+    model: Optional[nn.Module] = None,
 ) -> Dict[str, object]:
     """Complete production training loop with BF16, LR schedule, grad accum, checkpointing & token-budget enforcement."""
     torch.manual_seed(tcfg.seed)
@@ -629,7 +633,8 @@ def train_model(
 
     if device.type == "cuda" and tcfg.use_compile:
         torch._dynamo.reset()
-    model = TWLTransformer(mcfg).to(device)
+    # A prebuilt model (e.g. MemoryDecide's MoE/Engram variants) replaces the default dense one.
+    model = (model if model is not None else TWLTransformer(mcfg)).to(device)
     if tcfg.use_native_gqa:
         for blk in model.blocks:
             blk.attn.use_native_gqa = True

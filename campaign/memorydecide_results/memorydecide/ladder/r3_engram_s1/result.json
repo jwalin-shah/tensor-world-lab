@@ -1,0 +1,1055 @@
+{
+ "spec": {
+  "rung": 3,
+  "arch": "engram",
+  "seed": 1,
+  "tokens": 400000000,
+  "L": 8,
+  "d": 384,
+  "H": 6,
+  "KV": 3,
+  "d_ff": 1024,
+  "n_experts": 0,
+  "engram_table_params": 28311552,
+  "engram_layers": [
+   1,
+   4
+  ],
+  "engram_dim": 48,
+  "lr": 0.000346,
+  "id": "r3_engram_s1"
+ },
+ "params": {
+  "total": 47894016,
+  "vocab": 6291456,
+  "engram_table": 28320384,
+  "non_emb": 13282176,
+  "active_non_emb": 13282176,
+  "active_total": 19573632
+ },
+ "world_token_share": 0.00755,
+ "world_tokens": 3019614,
+ "train": {
+  "steps": 12208,
+  "tokens_seen": 400031744,
+  "elapsed_s": 1041.411,
+  "tok_per_sec": 384124.9,
+  "data_stall_pct": 1.43,
+  "execution_mode": "compiled",
+  "loss_start": 9.7585,
+  "loss_end": 3.6925,
+  "lr_start": 1e-06,
+  "lr_end": 3.5e-05,
+  "param_breakdown": {
+   "total": 47894016,
+   "vocab": 6291456,
+   "engram_table": 28320384,
+   "non_emb": 13282176,
+   "active_non_emb": 13282176,
+   "active_total": 19573632
+  },
+  "saved_checkpoints": []
+ },
+ "curve": [
+  {
+   "tokens": 1146880,
+   "bpb": 3.4137,
+   "nats": {
+    "fineweb_edu": 9.2095,
+    "dclm_baseline": 9.2246,
+    "python_edu": 9.4912,
+    "finemath_4plus": 9.2841,
+    "tinystories": 9.092,
+    "cosmopedia_v2": 9.2228
+   },
+   "world": {
+    "city_train/unseen": 0.05,
+    "city_heldout/unseen": 0.03,
+    "job_train/unseen": 0.04,
+    "job_heldout/unseen": 0.03,
+    "two_hop/unseen": 0.02,
+    "city_train/x1": 0.06,
+    "city_heldout/x1": 0.08,
+    "job_train/x1": 0.08,
+    "job_heldout/x1": 0.03,
+    "two_hop/x1": 0.07,
+    "city_train/x4": 0.06,
+    "city_heldout/x4": 0.03,
+    "job_train/x4": 0.03,
+    "job_heldout/x4": 0.07,
+    "two_hop/x4": 0.02,
+    "city_train/x16": 0.04,
+    "city_heldout/x16": 0.03,
+    "job_train/x16": 0.04,
+    "job_heldout/x16": 0.02,
+    "two_hop/x16": 0.08,
+    "city_train/x64": 0.05,
+    "city_heldout/x64": 0.05,
+    "job_train/x64": 0.04,
+    "job_heldout/x64": 0.06,
+    "two_hop/x64": 0.03,
+    "country_train/x64": 0.04
+   },
+   "eval_s": 13.9
+  },
+  {
+   "tokens": 3112960,
+   "bpb": 3.077,
+   "nats": {
+    "fineweb_edu": 8.3261,
+    "dclm_baseline": 8.3442,
+    "python_edu": 8.8632,
+    "finemath_4plus": 8.5089,
+    "tinystories": 8.169,
+    "cosmopedia_v2": 8.4324
+   },
+   "world": {
+    "city_train/unseen": 0.04,
+    "city_heldout/unseen": 0.02,
+    "job_train/unseen": 0.01,
+    "job_heldout/unseen": 0.02,
+    "two_hop/unseen": 0.04,
+    "city_train/x1": 0.05,
+    "city_heldout/x1": 0.02,
+    "job_train/x1": 0.06,
+    "job_heldout/x1": 0.07,
+    "two_hop/x1": 0.06,
+    "city_train/x4": 0.03,
+    "city_heldout/x4": 0.04,
+    "job_train/x4": 0.04,
+    "job_heldout/x4": 0.04,
+    "two_hop/x4": 0.06,
+    "city_train/x16": 0.05,
+    "city_heldout/x16": 0.05,
+    "job_train/x16": 0.03,
+    "job_heldout/x16": 0.06,
+    "two_hop/x16": 0.03,
+    "city_train/x64": 0.06,
+    "city_heldout/x64": 0.08,
+    "job_train/x64": 0.08,
+    "job_heldout/x64": 0.05,
+    "two_hop/x64": 0.04,
+    "country_train/x64": 0.02
+   },
+   "eval_s": 14.6
+  },
+  {
+   "tokens": 10158080,
+   "bpb": 2.4074,
+   "nats": {
+    "fineweb_edu": 6.5662,
+    "dclm_baseline": 6.6292,
+    "python_edu": 8.082,
+    "finemath_4plus": 7.1976,
+    "tinystories": 6.2427,
+    "cosmopedia_v2": 6.8989
+   },
+   "world": {
+    "city_train/unseen": 0.08,
+    "city_heldout/unseen": 0.06,
+    "job_train/unseen": 0.08,
+    "job_heldout/unseen": 0.07,
+    "two_hop/unseen": 0.08,
+    "city_train/x1": 0.03,
+    "city_heldout/x1": 0.07,
+    "job_train/x1": 0.06,
+    "job_heldout/x1": 0.07,
+    "two_hop/x1": 0.09,
+    "city_train/x4": 0.04,
+    "city_heldout/x4": 0.02,
+    "job_train/x4": 0.07,
+    "job_heldout/x4": 0.03,
+    "two_hop/x4": 0.06,
+    "city_train/x16": 0.04,
+    "city_heldout/x16": 0.06,
+    "job_train/x16": 0.08,
+    "job_heldout/x16": 0.1,
+    "two_hop/x16": 0.0,
+    "city_train/x64": 0.05,
+    "city_heldout/x64": 0.07,
+    "job_train/x64": 0.04,
+    "job_heldout/x64": 0.04,
+    "two_hop/x64": 0.05,
+    "country_train/x64": 0.03
+   },
+   "eval_s": 14.7
+  },
+  {
+   "tokens": 30146560,
+   "bpb": 1.9005,
+   "nats": {
+    "fineweb_edu": 5.167,
+    "dclm_baseline": 5.3154,
+    "python_edu": 6.7392,
+    "finemath_4plus": 5.8501,
+    "tinystories": 4.6908,
+    "cosmopedia_v2": 5.4685
+   },
+   "world": {
+    "city_train/unseen": 0.09,
+    "city_heldout/unseen": 0.09,
+    "job_train/unseen": 0.04,
+    "job_heldout/unseen": 0.03,
+    "two_hop/unseen": 0.07,
+    "city_train/x1": 0.03,
+    "city_heldout/x1": 0.03,
+    "job_train/x1": 0.05,
+    "job_heldout/x1": 0.06,
+    "two_hop/x1": 0.1,
+    "city_train/x4": 0.02,
+    "city_heldout/x4": 0.02,
+    "job_train/x4": 0.02,
+    "job_heldout/x4": 0.08,
+    "two_hop/x4": 0.06,
+    "city_train/x16": 0.05,
+    "city_heldout/x16": 0.04,
+    "job_train/x16": 0.05,
+    "job_heldout/x16": 0.06,
+    "two_hop/x16": 0.05,
+    "city_train/x64": 0.07,
+    "city_heldout/x64": 0.06,
+    "job_train/x64": 0.06,
+    "job_heldout/x64": 0.06,
+    "two_hop/x64": 0.05,
+    "country_train/x64": 0.03
+   },
+   "eval_s": 12.0
+  },
+  {
+   "tokens": 100106240,
+   "bpb": 1.4894,
+   "nats": {
+    "fineweb_edu": 4.0318,
+    "dclm_baseline": 4.207,
+    "python_edu": 4.6731,
+    "finemath_4plus": 4.1622,
+    "tinystories": 3.713,
+    "cosmopedia_v2": 4.2492
+   },
+   "world": {
+    "city_train/unseen": 0.07,
+    "city_heldout/unseen": 0.07,
+    "job_train/unseen": 0.02,
+    "job_heldout/unseen": 0.03,
+    "two_hop/unseen": 0.08,
+    "city_train/x1": 0.05,
+    "city_heldout/x1": 0.02,
+    "job_train/x1": 0.06,
+    "job_heldout/x1": 0.07,
+    "two_hop/x1": 0.05,
+    "city_train/x4": 0.05,
+    "city_heldout/x4": 0.06,
+    "job_train/x4": 0.03,
+    "job_heldout/x4": 0.06,
+    "two_hop/x4": 0.05,
+    "city_train/x16": 0.04,
+    "city_heldout/x16": 0.03,
+    "job_train/x16": 0.06,
+    "job_heldout/x16": 0.06,
+    "two_hop/x16": 0.04,
+    "city_train/x64": 0.08,
+    "city_heldout/x64": 0.1,
+    "job_train/x64": 0.05,
+    "job_heldout/x64": 0.06,
+    "two_hop/x64": 0.06,
+    "country_train/x64": 0.04
+   },
+   "eval_s": 14.5
+  },
+  {
+   "tokens": 300154880,
+   "bpb": 1.3685,
+   "nats": {
+    "fineweb_edu": 3.6393,
+    "dclm_baseline": 3.8571,
+    "python_edu": 4.1488,
+    "finemath_4plus": 3.6131,
+    "tinystories": 3.2865,
+    "cosmopedia_v2": 3.7497
+   },
+   "world": {
+    "city_train/unseen": 0.08,
+    "city_heldout/unseen": 0.08,
+    "job_train/unseen": 0.05,
+    "job_heldout/unseen": 0.04,
+    "two_hop/unseen": 0.09,
+    "city_train/x1": 0.0,
+    "city_heldout/x1": 0.02,
+    "job_train/x1": 0.04,
+    "job_heldout/x1": 0.07,
+    "two_hop/x1": 0.05,
+    "city_train/x4": 0.04,
+    "city_heldout/x4": 0.03,
+    "job_train/x4": 0.04,
+    "job_heldout/x4": 0.08,
+    "two_hop/x4": 0.07,
+    "city_train/x16": 0.05,
+    "city_heldout/x16": 0.06,
+    "job_train/x16": 0.06,
+    "job_heldout/x16": 0.05,
+    "two_hop/x16": 0.07,
+    "city_train/x64": 0.11,
+    "city_heldout/x64": 0.07,
+    "job_train/x64": 0.04,
+    "job_heldout/x64": 0.07,
+    "two_hop/x64": 0.02,
+    "country_train/x64": 0.09
+   },
+   "eval_s": 8.9
+  }
+ ],
+ "final": {
+  "bpb": 1.3749,
+  "nats": {
+   "fineweb_edu": 3.4896,
+   "dclm_baseline": 3.7118,
+   "python_edu": 3.9323,
+   "finemath_4plus": 3.4429,
+   "tinystories": 3.1162,
+   "cosmopedia_v2": 3.5495
+  },
+  "world": {
+   "city_train/unseen": {
+    "n": 250,
+    "acc": 0.056,
+    "chance": 0.05,
+    "ci95": [
+     0.0336,
+     0.0918
+    ]
+   },
+   "city_heldout/unseen": {
+    "n": 250,
+    "acc": 0.04,
+    "chance": 0.05,
+    "ci95": [
+     0.0219,
+     0.0721
+    ]
+   },
+   "job_train/unseen": {
+    "n": 250,
+    "acc": 0.056,
+    "chance": 0.05,
+    "ci95": [
+     0.0336,
+     0.0918
+    ]
+   },
+   "job_heldout/unseen": {
+    "n": 250,
+    "acc": 0.08,
+    "chance": 0.05,
+    "ci95": [
+     0.0524,
+     0.1203
+    ]
+   },
+   "two_hop/unseen": {
+    "n": 250,
+    "acc": 0.06,
+    "chance": 0.05,
+    "ci95": [
+     0.0367,
+     0.0966
+    ]
+   },
+   "city_train/x1": {
+    "n": 250,
+    "acc": 0.036,
+    "chance": 0.05,
+    "ci95": [
+     0.0191,
+     0.067
+    ]
+   },
+   "city_heldout/x1": {
+    "n": 250,
+    "acc": 0.028,
+    "chance": 0.05,
+    "ci95": [
+     0.0136,
+     0.0567
+    ]
+   },
+   "job_train/x1": {
+    "n": 250,
+    "acc": 0.048,
+    "chance": 0.05,
+    "ci95": [
+     0.0277,
+     0.082
+    ]
+   },
+   "job_heldout/x1": {
+    "n": 250,
+    "acc": 0.036,
+    "chance": 0.05,
+    "ci95": [
+     0.0191,
+     0.067
+    ]
+   },
+   "two_hop/x1": {
+    "n": 250,
+    "acc": 0.076,
+    "chance": 0.05,
+    "ci95": [
+     0.0492,
+     0.1156
+    ]
+   },
+   "city_train/x4": {
+    "n": 250,
+    "acc": 0.06,
+    "chance": 0.05,
+    "ci95": [
+     0.0367,
+     0.0966
+    ]
+   },
+   "city_heldout/x4": {
+    "n": 250,
+    "acc": 0.044,
+    "chance": 0.05,
+    "ci95": [
+     0.0247,
+     0.0771
+    ]
+   },
+   "job_train/x4": {
+    "n": 250,
+    "acc": 0.052,
+    "chance": 0.05,
+    "ci95": [
+     0.0306,
+     0.0869
+    ]
+   },
+   "job_heldout/x4": {
+    "n": 250,
+    "acc": 0.068,
+    "chance": 0.05,
+    "ci95": [
+     0.0429,
+     0.1062
+    ]
+   },
+   "two_hop/x4": {
+    "n": 250,
+    "acc": 0.052,
+    "chance": 0.05,
+    "ci95": [
+     0.0306,
+     0.0869
+    ]
+   },
+   "city_train/x16": {
+    "n": 250,
+    "acc": 0.064,
+    "chance": 0.05,
+    "ci95": [
+     0.0398,
+     0.1014
+    ]
+   },
+   "city_heldout/x16": {
+    "n": 250,
+    "acc": 0.068,
+    "chance": 0.05,
+    "ci95": [
+     0.0429,
+     0.1062
+    ]
+   },
+   "job_train/x16": {
+    "n": 250,
+    "acc": 0.068,
+    "chance": 0.05,
+    "ci95": [
+     0.0429,
+     0.1062
+    ]
+   },
+   "job_heldout/x16": {
+    "n": 250,
+    "acc": 0.064,
+    "chance": 0.05,
+    "ci95": [
+     0.0398,
+     0.1014
+    ]
+   },
+   "two_hop/x16": {
+    "n": 250,
+    "acc": 0.04,
+    "chance": 0.05,
+    "ci95": [
+     0.0219,
+     0.0721
+    ]
+   },
+   "city_train/x64": {
+    "n": 250,
+    "acc": 0.088,
+    "chance": 0.05,
+    "ci95": [
+     0.0588,
+     0.1296
+    ]
+   },
+   "city_heldout/x64": {
+    "n": 250,
+    "acc": 0.068,
+    "chance": 0.05,
+    "ci95": [
+     0.0429,
+     0.1062
+    ]
+   },
+   "job_train/x64": {
+    "n": 250,
+    "acc": 0.036,
+    "chance": 0.05,
+    "ci95": [
+     0.0191,
+     0.067
+    ]
+   },
+   "job_heldout/x64": {
+    "n": 250,
+    "acc": 0.044,
+    "chance": 0.05,
+    "ci95": [
+     0.0247,
+     0.0771
+    ]
+   },
+   "two_hop/x64": {
+    "n": 250,
+    "acc": 0.04,
+    "chance": 0.05,
+    "ci95": [
+     0.0219,
+     0.0721
+    ]
+   },
+   "country_train/x64": {
+    "n": 200,
+    "acc": 0.055,
+    "chance": 0.05,
+    "ci95": [
+     0.031,
+     0.0958
+    ]
+   }
+  }
+ },
+ "interventions": {
+  "row_hits_share": {
+   "0": 0.0595,
+   "1-9": 0.7603,
+   "10-99": 0.1219,
+   "100+": 0.0583,
+   "counted_on": "dev sets of fineweb_edu,dclm_baseline,python_edu,finemath_4plus,tinystories,cosmopedia_v2"
+  },
+  "gate_mean": {
+   "1": 0.5602,
+   "4": 0.618
+  },
+  "engram_off": {
+   "nats": {
+    "fineweb_edu": 3.781,
+    "dclm_baseline": 4.0027,
+    "python_edu": 3.986,
+    "finemath_4plus": 3.6125,
+    "tinystories": 3.2923,
+    "cosmopedia_v2": 3.8862
+   },
+   "world": {
+    "city_train/unseen": {
+     "n": 250,
+     "acc": 0.08,
+     "chance": 0.05,
+     "ci95": [
+      0.0524,
+      0.1203
+     ]
+    },
+    "city_heldout/unseen": {
+     "n": 250,
+     "acc": 0.048,
+     "chance": 0.05,
+     "ci95": [
+      0.0277,
+      0.082
+     ]
+    },
+    "job_train/unseen": {
+     "n": 250,
+     "acc": 0.048,
+     "chance": 0.05,
+     "ci95": [
+      0.0277,
+      0.082
+     ]
+    },
+    "job_heldout/unseen": {
+     "n": 250,
+     "acc": 0.076,
+     "chance": 0.05,
+     "ci95": [
+      0.0492,
+      0.1156
+     ]
+    },
+    "two_hop/unseen": {
+     "n": 250,
+     "acc": 0.056,
+     "chance": 0.05,
+     "ci95": [
+      0.0336,
+      0.0918
+     ]
+    },
+    "city_train/x1": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "city_heldout/x1": {
+     "n": 250,
+     "acc": 0.032,
+     "chance": 0.05,
+     "ci95": [
+      0.0163,
+      0.0619
+     ]
+    },
+    "job_train/x1": {
+     "n": 250,
+     "acc": 0.064,
+     "chance": 0.05,
+     "ci95": [
+      0.0398,
+      0.1014
+     ]
+    },
+    "job_heldout/x1": {
+     "n": 250,
+     "acc": 0.08,
+     "chance": 0.05,
+     "ci95": [
+      0.0524,
+      0.1203
+     ]
+    },
+    "two_hop/x1": {
+     "n": 250,
+     "acc": 0.04,
+     "chance": 0.05,
+     "ci95": [
+      0.0219,
+      0.0721
+     ]
+    },
+    "city_train/x4": {
+     "n": 250,
+     "acc": 0.048,
+     "chance": 0.05,
+     "ci95": [
+      0.0277,
+      0.082
+     ]
+    },
+    "city_heldout/x4": {
+     "n": 250,
+     "acc": 0.04,
+     "chance": 0.05,
+     "ci95": [
+      0.0219,
+      0.0721
+     ]
+    },
+    "job_train/x4": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "job_heldout/x4": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "two_hop/x4": {
+     "n": 250,
+     "acc": 0.056,
+     "chance": 0.05,
+     "ci95": [
+      0.0336,
+      0.0918
+     ]
+    },
+    "city_train/x16": {
+     "n": 250,
+     "acc": 0.02,
+     "chance": 0.05,
+     "ci95": [
+      0.0086,
+      0.046
+     ]
+    },
+    "city_heldout/x16": {
+     "n": 250,
+     "acc": 0.024,
+     "chance": 0.05,
+     "ci95": [
+      0.011,
+      0.0514
+     ]
+    },
+    "job_train/x16": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "job_heldout/x16": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "two_hop/x16": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "city_train/x64": {
+     "n": 250,
+     "acc": 0.048,
+     "chance": 0.05,
+     "ci95": [
+      0.0277,
+      0.082
+     ]
+    },
+    "city_heldout/x64": {
+     "n": 250,
+     "acc": 0.04,
+     "chance": 0.05,
+     "ci95": [
+      0.0219,
+      0.0721
+     ]
+    },
+    "job_train/x64": {
+     "n": 250,
+     "acc": 0.032,
+     "chance": 0.05,
+     "ci95": [
+      0.0163,
+      0.0619
+     ]
+    },
+    "job_heldout/x64": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "two_hop/x64": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "country_train/x64": {
+     "n": 200,
+     "acc": 0.06,
+     "chance": 0.05,
+     "ci95": [
+      0.0347,
+      0.1019
+     ]
+    }
+   }
+  },
+  "engram_rows_shuffled": {
+   "nats": {
+    "fineweb_edu": 3.8291,
+    "dclm_baseline": 4.0457,
+    "python_edu": 4.0047,
+    "finemath_4plus": 3.6373,
+    "tinystories": 3.3207,
+    "cosmopedia_v2": 3.9376
+   },
+   "world": {
+    "city_train/unseen": {
+     "n": 250,
+     "acc": 0.056,
+     "chance": 0.05,
+     "ci95": [
+      0.0336,
+      0.0918
+     ]
+    },
+    "city_heldout/unseen": {
+     "n": 250,
+     "acc": 0.072,
+     "chance": 0.05,
+     "ci95": [
+      0.046,
+      0.1109
+     ]
+    },
+    "job_train/unseen": {
+     "n": 250,
+     "acc": 0.06,
+     "chance": 0.05,
+     "ci95": [
+      0.0367,
+      0.0966
+     ]
+    },
+    "job_heldout/unseen": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "two_hop/unseen": {
+     "n": 250,
+     "acc": 0.032,
+     "chance": 0.05,
+     "ci95": [
+      0.0163,
+      0.0619
+     ]
+    },
+    "city_train/x1": {
+     "n": 250,
+     "acc": 0.068,
+     "chance": 0.05,
+     "ci95": [
+      0.0429,
+      0.1062
+     ]
+    },
+    "city_heldout/x1": {
+     "n": 250,
+     "acc": 0.06,
+     "chance": 0.05,
+     "ci95": [
+      0.0367,
+      0.0966
+     ]
+    },
+    "job_train/x1": {
+     "n": 250,
+     "acc": 0.08,
+     "chance": 0.05,
+     "ci95": [
+      0.0524,
+      0.1203
+     ]
+    },
+    "job_heldout/x1": {
+     "n": 250,
+     "acc": 0.068,
+     "chance": 0.05,
+     "ci95": [
+      0.0429,
+      0.1062
+     ]
+    },
+    "two_hop/x1": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "city_train/x4": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "city_heldout/x4": {
+     "n": 250,
+     "acc": 0.032,
+     "chance": 0.05,
+     "ci95": [
+      0.0163,
+      0.0619
+     ]
+    },
+    "job_train/x4": {
+     "n": 250,
+     "acc": 0.06,
+     "chance": 0.05,
+     "ci95": [
+      0.0367,
+      0.0966
+     ]
+    },
+    "job_heldout/x4": {
+     "n": 250,
+     "acc": 0.048,
+     "chance": 0.05,
+     "ci95": [
+      0.0277,
+      0.082
+     ]
+    },
+    "two_hop/x4": {
+     "n": 250,
+     "acc": 0.032,
+     "chance": 0.05,
+     "ci95": [
+      0.0163,
+      0.0619
+     ]
+    },
+    "city_train/x16": {
+     "n": 250,
+     "acc": 0.02,
+     "chance": 0.05,
+     "ci95": [
+      0.0086,
+      0.046
+     ]
+    },
+    "city_heldout/x16": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "job_train/x16": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "job_heldout/x16": {
+     "n": 250,
+     "acc": 0.06,
+     "chance": 0.05,
+     "ci95": [
+      0.0367,
+      0.0966
+     ]
+    },
+    "two_hop/x16": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "city_train/x64": {
+     "n": 250,
+     "acc": 0.056,
+     "chance": 0.05,
+     "ci95": [
+      0.0336,
+      0.0918
+     ]
+    },
+    "city_heldout/x64": {
+     "n": 250,
+     "acc": 0.044,
+     "chance": 0.05,
+     "ci95": [
+      0.0247,
+      0.0771
+     ]
+    },
+    "job_train/x64": {
+     "n": 250,
+     "acc": 0.056,
+     "chance": 0.05,
+     "ci95": [
+      0.0336,
+      0.0918
+     ]
+    },
+    "job_heldout/x64": {
+     "n": 250,
+     "acc": 0.052,
+     "chance": 0.05,
+     "ci95": [
+      0.0306,
+      0.0869
+     ]
+    },
+    "two_hop/x64": {
+     "n": 250,
+     "acc": 0.056,
+     "chance": 0.05,
+     "ci95": [
+      0.0336,
+      0.0918
+     ]
+    },
+    "country_train/x64": {
+     "n": 200,
+     "acc": 0.055,
+     "chance": 0.05,
+     "ci95": [
+      0.031,
+      0.0958
+     ]
+    }
+   }
+  }
+ },
+ "gpu": "NVIDIA H200",
+ "finished_utc": "2027-01-02T10:21:08Z"
+}

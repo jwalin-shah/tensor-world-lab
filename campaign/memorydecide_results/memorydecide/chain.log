@@ -1,0 +1,80 @@
+2027-01-02T08:14:13Z waiting for q14b
+2027-01-02T09:48:13Z q14b done; scoring alerts in background
+5 jobs, 0 already done, concurrency 5
+09:48:13 start r4_dense_s0_t20m
+09:48:13 start r4_moe_s0_t20m
+09:48:13 start r4_engram_s0_t20m
+09:48:13 start r4_moe_engram_s0_t20m
+09:48:13 start r4_dense_large_s0_t20m
+09:50:03 done r4_dense_s0_t20m 1.8 min
+09:51:03 done r4_moe_s0_t20m 2.8 min
+09:51:03 done r4_engram_s0_t20m 2.8 min
+09:51:03 done r4_dense_large_s0_t20m 2.8 min
+09:51:23 done r4_moe_engram_s0_t20m 3.2 min
+2027-01-02T09:51:23Z smoke4 done
+21 jobs, 0 already done, concurrency 6
+09:51:23 start r1_dense_s0
+09:51:23 start r1_moe_s0
+09:51:23 start r1_engram_s0
+09:51:23 start r1_dense_s1
+09:51:23 start r1_moe_s1
+09:51:23 start r1_engram_s1
+09:52:33 done r1_dense_s0 1.2 min
+09:52:33 done r1_dense_s1 1.2 min
+09:52:33 start r1_dense_s2
+09:52:33 start r1_moe_s2
+09:53:03 done r1_engram_s0 1.7 min
+09:53:03 done r1_engram_s1 1.7 min
+09:53:03 start r1_engram_s2
+09:53:03 start r2_dense_s0
+09:53:13 done r1_moe_s0 1.8 min
+09:53:13 done r1_moe_s1 1.8 min
+09:53:13 start r2_moe_s0
+09:53:13 start r2_engram_s0
+09:53:23 done r1_dense_s2 0.8 min
+09:53:23 start r2_dense_s1
+09:54:03 done r1_moe_s2 1.5 min
+09:54:03 start r2_moe_s1
+09:54:33 done r1_engram_s2 1.5 min
+09:54:33 start r2_engram_s1
+09:57:13 done r2_dense_s0 4.2 min
+09:57:13 start r3_dense_s0
+09:57:33 done r2_dense_s1 4.2 min
+09:57:33 start r3_moe_s0
+09:59:13 done r2_engram_s0 6.0 min
+09:59:13 start r3_engram_s0
+10:00:43 done r2_engram_s1 6.2 min
+10:00:43 start r3_dense_s1
+10:01:23 done r2_moe_s0 8.2 min
+10:01:23 start r3_moe_s1
+10:02:43 done r2_moe_s1 8.7 min
+10:02:43 start r3_engram_s1
+10:13:23 done r3_dense_s0 16.2 min
+10:17:43 done r3_dense_s1 17.0 min
+10:19:03 done r3_engram_s0 19.8 min
+10:21:13 done r3_engram_s1 18.5 min
+10:22:33 done r3_moe_s0 25.0 min
+10:23:23 done r3_moe_s1 22.0 min
+2027-01-02T10:23:23Z ladder done
+10 jobs, 0 already done, concurrency 4
+10:23:24 start r4_dense_s0
+10:23:24 start r4_moe_s0
+10:23:24 start r4_engram_s0
+10:23:24 start r4_moe_engram_s0
+10:59:24 done r4_dense_s0 36.0 min
+10:59:24 start r4_dense_large_s0
+11:04:34 done r4_engram_s0 41.2 min
+11:04:34 start r4_dense_s1
+11:28:34 done r4_moe_s0 65.2 min
+11:28:34 start r4_moe_s1
+11:41:24 done r4_moe_engram_s0 78.0 min
+11:41:24 start r4_engram_s1
+11:45:24 done r4_dense_s1 40.8 min
+11:45:24 start r4_moe_engram_s1
+12:00:04 done r4_dense_large_s0 60.7 min
+12:00:04 start r4_dense_large_s1
+12:28:24 done r4_engram_s1 47.0 min
+12:41:14 done r4_moe_s1 72.7 min
+12:51:24 done r4_dense_large_s1 51.3 min
+12:52:14 done r4_moe_engram_s1 66.8 min
+2027-01-02T12:52:14Z main done

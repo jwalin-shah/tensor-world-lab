@@ -1,0 +1,32 @@
+2027-01-02T10:02:51Z waiting for main
+5 jobs, 0 already done, concurrency 5
+12:52:51 start r4_dense_s2
+12:52:51 start r4_moe_s2
+12:52:51 start r4_engram_s2
+12:52:51 start r4_moe_engram_s2
+12:52:51 start r4_dense_large_s2
+13:44:21 done r4_dense_s2 51.5 min
+13:49:01 done r4_engram_s2 56.2 min
+14:01:11 done r4_dense_large_s2 68.3 min
+14:06:01 done r4_moe_s2 73.2 min
+14:08:01 done r4_moe_engram_s2 75.2 min
+2027-01-02T14:08:01Z main_s2 done
+4 jobs, 0 already done, concurrency 4
+14:08:02 start r3_engram_s0_tab0.25x
+14:08:02 start r3_engram_s0_tab0.5x
+14:08:02 start r3_engram_s0_tab2x
+14:08:02 start r3_engram_s0_tab4x
+14:24:42 done r3_engram_s0_tab0.25x 16.7 min
+14:25:02 done r3_engram_s0_tab0.5x 17.0 min
+14:25:02 done r3_engram_s0_tab2x 17.0 min
+14:25:02 done r3_engram_s0_tab4x 17.0 min
+2027-01-02T14:25:02Z table_sweep done
+3 jobs, 0 already done, concurrency 3
+14:25:02 start r5_dense_s0
+14:25:02 start r5_moe_s0
+14:25:02 start r5_engram_s0
+2 jobs, 0 already done, concurrency 2
+14:25:02 start r4_dense_s0_t2000m
+14:25:02 start r4_engram_s0_t2000m
+16:56:42 done r5_dense_s0 151.7 min
+17:11:12 done r4_dense_s0_t2000m 166.2 min
