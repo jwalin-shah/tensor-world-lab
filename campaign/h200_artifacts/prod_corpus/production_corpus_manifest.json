@@ -1,0 +1,241 @@
+{
+  "purpose": "production_training",
+  "mode": "live",
+  "elapsed_s": 3550.5,
+  "sources_separated": [
+    "dclm_baseline",
+    "dclm_qc7_fw3_exact",
+    "fineweb_edu",
+    "cosmopedia_v2",
+    "finemath_4plus",
+    "python_edu",
+    "tinystories"
+  ],
+  "tokenizers": {
+    "bpe_4096": {
+      "tokenizer_path": "/mnt/scratch/prod_corpus/tokenizers/bpe_4096.json",
+      "vocab_size": 4096,
+      "requested_vocab": 4096,
+      "sources": {
+        "dclm_baseline": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_dclm_baseline.bin",
+          "unique_tokens": 904687016,
+          "size_gb": 1.809
+        },
+        "dclm_qc7_fw3_exact": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_dclm_qc7_fw3_exact.bin",
+          "unique_tokens": 873678799,
+          "size_gb": 1.747
+        },
+        "fineweb_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_fineweb_edu.bin",
+          "unique_tokens": 2468491684,
+          "size_gb": 4.937
+        },
+        "cosmopedia_v2": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_cosmopedia_v2.bin",
+          "unique_tokens": 394086128,
+          "size_gb": 0.788
+        },
+        "finemath_4plus": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_finemath_4plus.bin",
+          "unique_tokens": 523729872,
+          "size_gb": 1.047
+        },
+        "python_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_python_edu.bin",
+          "unique_tokens": 574941182,
+          "size_gb": 1.15
+        },
+        "tinystories": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_4096_tinystories.bin",
+          "unique_tokens": 474094003,
+          "size_gb": 0.948
+        }
+      },
+      "dev_bin": "/mnt/scratch/prod_corpus/shards/dev_bpe_4096.bin",
+      "dev_tokens": 12739701,
+      "dev_raw_utf8_bytes": 40368784
+    },
+    "bpe_8192": {
+      "tokenizer_path": "/mnt/scratch/prod_corpus/tokenizers/bpe_8192.json",
+      "vocab_size": 8192,
+      "requested_vocab": 8192,
+      "sources": {
+        "dclm_baseline": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_dclm_baseline.bin",
+          "unique_tokens": 1335851494,
+          "size_gb": 2.672
+        },
+        "dclm_qc7_fw3_exact": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_dclm_qc7_fw3_exact.bin",
+          "unique_tokens": 3144711491,
+          "size_gb": 6.289
+        },
+        "fineweb_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_fineweb_edu.bin",
+          "unique_tokens": 2178629844,
+          "size_gb": 4.357
+        },
+        "cosmopedia_v2": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_cosmopedia_v2.bin",
+          "unique_tokens": 339467977,
+          "size_gb": 0.679
+        },
+        "finemath_4plus": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_finemath_4plus.bin",
+          "unique_tokens": 472818159,
+          "size_gb": 0.946
+        },
+        "python_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_python_edu.bin",
+          "unique_tokens": 523227370,
+          "size_gb": 1.046
+        },
+        "tinystories": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_8192_tinystories.bin",
+          "unique_tokens": 430831413,
+          "size_gb": 0.862
+        }
+      },
+      "dev_bin": "/mnt/scratch/prod_corpus/shards/dev_bpe_8192.bin",
+      "dev_tokens": 11347072,
+      "dev_raw_utf8_bytes": 40368784
+    },
+    "bpe_16384": {
+      "tokenizer_path": "/mnt/scratch/prod_corpus/tokenizers/bpe_16384.json",
+      "vocab_size": 16384,
+      "requested_vocab": 16384,
+      "sources": {
+        "dclm_baseline": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_dclm_baseline.bin",
+          "unique_tokens": 1224370792,
+          "size_gb": 2.449
+        },
+        "dclm_qc7_fw3_exact": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_dclm_qc7_fw3_exact.bin",
+          "unique_tokens": 2857532093,
+          "size_gb": 5.715
+        },
+        "fineweb_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_fineweb_edu.bin",
+          "unique_tokens": 1971463326,
+          "size_gb": 3.943
+        },
+        "cosmopedia_v2": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_cosmopedia_v2.bin",
+          "unique_tokens": 302817784,
+          "size_gb": 0.606
+        },
+        "finemath_4plus": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_finemath_4plus.bin",
+          "unique_tokens": 439742331,
+          "size_gb": 0.879
+        },
+        "python_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_python_edu.bin",
+          "unique_tokens": 481905553,
+          "size_gb": 0.964
+        },
+        "tinystories": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_16384_tinystories.bin",
+          "unique_tokens": 406768040,
+          "size_gb": 0.814
+        }
+      },
+      "dev_bin": "/mnt/scratch/prod_corpus/shards/dev_bpe_16384.bin",
+      "dev_tokens": 10371758,
+      "dev_raw_utf8_bytes": 40368784
+    },
+    "bpe_32768": {
+      "tokenizer_path": "/mnt/scratch/prod_corpus/tokenizers/bpe_32768.json",
+      "vocab_size": 32768,
+      "requested_vocab": 32768,
+      "sources": {
+        "dclm_baseline": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_dclm_baseline.bin",
+          "unique_tokens": 1148435344,
+          "size_gb": 2.297
+        },
+        "dclm_qc7_fw3_exact": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_dclm_qc7_fw3_exact.bin",
+          "unique_tokens": 2667054571,
+          "size_gb": 5.334
+        },
+        "fineweb_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_fineweb_edu.bin",
+          "unique_tokens": 1834443759,
+          "size_gb": 3.669
+        },
+        "cosmopedia_v2": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_cosmopedia_v2.bin",
+          "unique_tokens": 281637486,
+          "size_gb": 0.563
+        },
+        "finemath_4plus": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_finemath_4plus.bin",
+          "unique_tokens": 419020487,
+          "size_gb": 0.838
+        },
+        "python_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_python_edu.bin",
+          "unique_tokens": 452906334,
+          "size_gb": 0.906
+        },
+        "tinystories": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_bpe_32768_tinystories.bin",
+          "unique_tokens": 394748000,
+          "size_gb": 0.789
+        }
+      },
+      "dev_bin": "/mnt/scratch/prod_corpus/shards/dev_bpe_32768.bin",
+      "dev_tokens": 9739868,
+      "dev_raw_utf8_bytes": 40368784
+    },
+    "wordpiece_8192": {
+      "tokenizer_path": "/mnt/scratch/prod_corpus/tokenizers/wordpiece_8192.json",
+      "vocab_size": 8303,
+      "requested_vocab": 8192,
+      "sources": {
+        "dclm_baseline": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_dclm_baseline.bin",
+          "unique_tokens": 2395601849,
+          "size_gb": 4.791
+        },
+        "dclm_qc7_fw3_exact": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_dclm_qc7_fw3_exact.bin",
+          "unique_tokens": 2394714006,
+          "size_gb": 4.789
+        },
+        "fineweb_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_fineweb_edu.bin",
+          "unique_tokens": 6924904509,
+          "size_gb": 13.85
+        },
+        "cosmopedia_v2": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_cosmopedia_v2.bin",
+          "unique_tokens": 1217843970,
+          "size_gb": 2.436
+        },
+        "finemath_4plus": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_finemath_4plus.bin",
+          "unique_tokens": 1164209432,
+          "size_gb": 2.328
+        },
+        "python_edu": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_python_edu.bin",
+          "unique_tokens": 1033214648,
+          "size_gb": 2.066
+        },
+        "tinystories": {
+          "path": "/mnt/scratch/prod_corpus/shards/train_wordpiece_8192_tinystories.bin",
+          "unique_tokens": 1282506515,
+          "size_gb": 2.565
+        }
+      },
+      "dev_bin": "/mnt/scratch/prod_corpus/shards/dev_wordpiece_8192.bin",
+      "dev_tokens": 32988318,
+      "dev_raw_utf8_bytes": 40368784
+    }
+  }
+}

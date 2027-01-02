@@ -1,0 +1,16 @@
+{
+  "parent_checkpoint": "/mnt/scratch/wave_d_60m_out/d1/d1_qwen06b_stage2_contrast_lr5e6/checkpoint",
+  "objective": "grpo_rlvr",
+  "steps": 2,
+  "group_size": 4,
+  "prompts_per_step": 2,
+  "lr": 3e-06,
+  "kl_beta": 0.04,
+  "peak_vram_gb": 8.03,
+  "reward_start": 0.6406,
+  "reward_end": 0.6406,
+  "refuse_reward_start": null,
+  "refuse_reward_end": null,
+  "elapsed_s": 10.18,
+  "checkpoint_dir": null
+}

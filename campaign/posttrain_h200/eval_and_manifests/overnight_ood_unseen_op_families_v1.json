@@ -1,0 +1,960 @@
+{
+  "modular_arithmetic": [
+    {
+      "prompt": "Operation: rem(x) = (x + 17) mod 5. Compute rem(16).\nAnswer:",
+      "choices": [
+        " 3",
+        " 0",
+        " 4",
+        " 1"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 8) mod 11. Compute rem(50).\nAnswer:",
+      "choices": [
+        " 4",
+        " 6",
+        " 3",
+        " 5"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 5) mod 9. Compute rem(28).\nAnswer:",
+      "choices": [
+        " 8",
+        " 6",
+        " 7",
+        " 1"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 19) mod 7. Compute rem(37).\nAnswer:",
+      "choices": [
+        " 1",
+        " 2",
+        " 2",
+        " 0"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 15) mod 11. Compute rem(24).\nAnswer:",
+      "choices": [
+        " 2",
+        " 6",
+        " 7",
+        " 8"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 13) mod 5. Compute rem(57).\nAnswer:",
+      "choices": [
+        " 1",
+        " 0",
+        " 2",
+        " 2"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 19) mod 5. Compute rem(26).\nAnswer:",
+      "choices": [
+        " 2",
+        " 1",
+        " 1",
+        " 0"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 8) mod 9. Compute rem(58).\nAnswer:",
+      "choices": [
+        " 3",
+        " 4",
+        " 4",
+        " 5"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 10) mod 7. Compute rem(41).\nAnswer:",
+      "choices": [
+        " 2",
+        " 6",
+        " 3",
+        " 4"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 3) mod 5. Compute rem(44).\nAnswer:",
+      "choices": [
+        " 3",
+        " 4",
+        " 4",
+        " 2"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 3) mod 5. Compute rem(18).\nAnswer:",
+      "choices": [
+        " 3",
+        " 3",
+        " 2",
+        " 1"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 15) mod 11. Compute rem(42).\nAnswer:",
+      "choices": [
+        " 9",
+        " 2",
+        " 3",
+        " 4"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 18) mod 9. Compute rem(21).\nAnswer:",
+      "choices": [
+        " 4",
+        " 5",
+        " 3",
+        " 3"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 11) mod 7. Compute rem(54).\nAnswer:",
+      "choices": [
+        " 3",
+        " 5",
+        " 2",
+        " 4"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 5) mod 9. Compute rem(60).\nAnswer:",
+      "choices": [
+        " 6",
+        " 3",
+        " 2",
+        " 4"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 7) mod 9. Compute rem(38).\nAnswer:",
+      "choices": [
+        " 2",
+        " 1",
+        " 2",
+        " 0"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 19) mod 11. Compute rem(46).\nAnswer:",
+      "choices": [
+        " 10",
+        " 1",
+        " 2",
+        " 0"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 12) mod 7. Compute rem(18).\nAnswer:",
+      "choices": [
+        " 3",
+        " 4",
+        " 4",
+        " 2"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 14) mod 7. Compute rem(26).\nAnswer:",
+      "choices": [
+        " 5",
+        " 6",
+        " 0",
+        " 5"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 6) mod 5. Compute rem(22).\nAnswer:",
+      "choices": [
+        " 4",
+        " 2",
+        " 0",
+        " 3"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 17) mod 5. Compute rem(10).\nAnswer:",
+      "choices": [
+        " 3",
+        " 2",
+        " 0",
+        " 4"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 11) mod 11. Compute rem(29).\nAnswer:",
+      "choices": [
+        " 7",
+        " 9",
+        " 7",
+        " 8"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 5) mod 7. Compute rem(26).\nAnswer:",
+      "choices": [
+        " 5",
+        " 5",
+        " 4",
+        " 3"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 5) mod 7. Compute rem(19).\nAnswer:",
+      "choices": [
+        " 5",
+        " 4",
+        " 5",
+        " 3"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Operation: rem(x) = (x + 4) mod 7. Compute rem(54).\nAnswer:",
+      "choices": [
+        " 2",
+        " 4",
+        " 3",
+        " 5"
+      ],
+      "gold": 0
+    }
+  ],
+  "piecewise_conditional": [
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 10.\nAnswer:",
+      "choices": [
+        " 20",
+        " 11",
+        " 5",
+        " 8"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 18.\nAnswer:",
+      "choices": [
+        " 36",
+        " 12",
+        " 9",
+        " 19"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 14.\nAnswer:",
+      "choices": [
+        " 28",
+        " 7",
+        " 10",
+        " 15"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 22.\nAnswer:",
+      "choices": [
+        " 44",
+        " 14",
+        " 11",
+        " 23"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 6.\nAnswer:",
+      "choices": [
+        " 7",
+        " 3",
+        " 6",
+        " 12"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 8.\nAnswer:",
+      "choices": [
+        " 16",
+        " 9",
+        " 7",
+        " 4"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 24.\nAnswer:",
+      "choices": [
+        " 12",
+        " 25",
+        " 48",
+        " 15"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 11.\nAnswer:",
+      "choices": [
+        " 22",
+        " 37",
+        " 12",
+        " 34"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 9.\nAnswer:",
+      "choices": [
+        " 10",
+        " 31",
+        " 18",
+        " 28"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 28.\nAnswer:",
+      "choices": [
+        " 14",
+        " 17",
+        " 29",
+        " 56"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 24.\nAnswer:",
+      "choices": [
+        " 48",
+        " 15",
+        " 12",
+        " 25"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 6.\nAnswer:",
+      "choices": [
+        " 6",
+        " 3",
+        " 12",
+        " 7"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 23.\nAnswer:",
+      "choices": [
+        " 73",
+        " 46",
+        " 24",
+        " 70"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 13.\nAnswer:",
+      "choices": [
+        " 26",
+        " 40",
+        " 43",
+        " 14"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 5.\nAnswer:",
+      "choices": [
+        " 16",
+        " 6",
+        " 19",
+        " 10"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 12.\nAnswer:",
+      "choices": [
+        " 13",
+        " 6",
+        " 24",
+        " 9"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 26.\nAnswer:",
+      "choices": [
+        " 52",
+        " 27",
+        " 13",
+        " 16"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 28.\nAnswer:",
+      "choices": [
+        " 29",
+        " 56",
+        " 14",
+        " 17"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 15.\nAnswer:",
+      "choices": [
+        " 49",
+        " 30",
+        " 16",
+        " 46"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 5.\nAnswer:",
+      "choices": [
+        " 19",
+        " 6",
+        " 16",
+        " 10"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 28.\nAnswer:",
+      "choices": [
+        " 56",
+        " 17",
+        " 29",
+        " 14"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 15.\nAnswer:",
+      "choices": [
+        " 16",
+        " 30",
+        " 49",
+        " 46"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 14.\nAnswer:",
+      "choices": [
+        " 7",
+        " 10",
+        " 15",
+        " 28"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 6.\nAnswer:",
+      "choices": [
+        " 3",
+        " 12",
+        " 6",
+        " 7"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Rule: if x is even return x/2; if x is odd return 3*x+1. Input x = 25.\nAnswer:",
+      "choices": [
+        " 50",
+        " 26",
+        " 79",
+        " 76"
+      ],
+      "gold": 3
+    }
+  ],
+  "list_reversal_indexing": [
+    {
+      "prompt": "Reverse the list [pine, birch, yew, elm] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " pine",
+        " yew",
+        " birch",
+        " elm"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Reverse the list [pine, elm, birch, cedar] and return the element at 0-based index 3.\nAnswer:",
+      "choices": [
+        " elm",
+        " birch",
+        " pine",
+        " cedar"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Reverse the list [oak, pine, ash, elm] and return the element at 0-based index 0.\nAnswer:",
+      "choices": [
+        " pine",
+        " oak",
+        " elm",
+        " ash"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Reverse the list [elm, maple, oak, cedar] and return the element at 0-based index 0.\nAnswer:",
+      "choices": [
+        " oak",
+        " cedar",
+        " maple",
+        " elm"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Reverse the list [pine, ash, birch, oak] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " oak",
+        " birch",
+        " pine",
+        " ash"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [elm, maple, yew, ash] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " yew",
+        " elm",
+        " ash",
+        " maple"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [elm, birch, maple, ash] and return the element at 0-based index 0.\nAnswer:",
+      "choices": [
+        " ash",
+        " maple",
+        " birch",
+        " elm"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Reverse the list [maple, ash, yew, cedar] and return the element at 0-based index 3.\nAnswer:",
+      "choices": [
+        " ash",
+        " yew",
+        " cedar",
+        " maple"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [elm, pine, cedar, birch] and return the element at 0-based index 3.\nAnswer:",
+      "choices": [
+        " cedar",
+        " birch",
+        " pine",
+        " elm"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [yew, ash, cedar, maple] and return the element at 0-based index 3.\nAnswer:",
+      "choices": [
+        " maple",
+        " ash",
+        " yew",
+        " cedar"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Reverse the list [ash, birch, oak, maple] and return the element at 0-based index 0.\nAnswer:",
+      "choices": [
+        " ash",
+        " birch",
+        " maple",
+        " oak"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Reverse the list [birch, yew, pine, elm] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " yew",
+        " elm",
+        " birch",
+        " pine"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [birch, yew, oak, pine] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " oak",
+        " pine",
+        " birch",
+        " yew"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [oak, ash, maple, elm] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " oak",
+        " ash",
+        " maple",
+        " elm"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Reverse the list [maple, birch, pine, ash] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " maple",
+        " birch",
+        " pine",
+        " ash"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Reverse the list [yew, cedar, maple, ash] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " yew",
+        " cedar",
+        " ash",
+        " maple"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [birch, elm, pine, cedar] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " pine",
+        " elm",
+        " cedar",
+        " birch"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Reverse the list [ash, oak, maple, pine] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " oak",
+        " ash",
+        " pine",
+        " maple"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [yew, oak, maple, birch] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " yew",
+        " maple",
+        " oak",
+        " birch"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Reverse the list [cedar, birch, maple, yew] and return the element at 0-based index 2.\nAnswer:",
+      "choices": [
+        " cedar",
+        " maple",
+        " yew",
+        " birch"
+      ],
+      "gold": 3
+    },
+    {
+      "prompt": "Reverse the list [pine, elm, ash, cedar] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " pine",
+        " elm",
+        " ash",
+        " cedar"
+      ],
+      "gold": 2
+    },
+    {
+      "prompt": "Reverse the list [birch, maple, yew, ash] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " ash",
+        " yew",
+        " maple",
+        " birch"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Reverse the list [pine, ash, yew, birch] and return the element at 0-based index 3.\nAnswer:",
+      "choices": [
+        " pine",
+        " birch",
+        " ash",
+        " yew"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Reverse the list [oak, yew, maple, cedar] and return the element at 0-based index 1.\nAnswer:",
+      "choices": [
+        " maple",
+        " oak",
+        " cedar",
+        " yew"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Reverse the list [oak, ash, birch, elm] and return the element at 0-based index 0.\nAnswer:",
+      "choices": [
+        " birch",
+        " oak",
+        " elm",
+        " ash"
+      ],
+      "gold": 2
+    }
+  ],
+  "categorical_syllogism": [
+    {
+      "prompt": "Premises: Every tuv is a miv. Every miv is a vorn. Entity E-0 is a tuv.\nQuestion: Is E-0 a vorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every tuv is a dorn. No dorn is a krel. Entity E-1 is a tuv.\nQuestion: Is E-1 a krel?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every sorn is a vorn. Every vorn is a krel. Entity E-2 is a sorn.\nQuestion: Is E-2 a krel?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every zib is a tuv. No tuv is a krel. Entity E-3 is a zib.\nQuestion: Is E-3 a krel?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every vorn is a blix. Every blix is a krel. Entity E-4 is a vorn.\nQuestion: Is E-4 a krel?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every miv is a vorn. No vorn is a sorn. Entity E-5 is a miv.\nQuestion: Is E-5 a sorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every blix is a dorn. Every dorn is a tuv. Entity E-6 is a blix.\nQuestion: Is E-6 a tuv?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every miv is a tuv. No tuv is a zib. Entity E-7 is a miv.\nQuestion: Is E-7 a zib?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every tuv is a zib. Every zib is a dorn. Entity E-8 is a tuv.\nQuestion: Is E-8 a dorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every tuv is a dorn. No dorn is a vorn. Entity E-9 is a tuv.\nQuestion: Is E-9 a vorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every sorn is a tuv. Every tuv is a dorn. Entity E-10 is a sorn.\nQuestion: Is E-10 a dorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every zib is a blix. No blix is a dorn. Entity E-11 is a zib.\nQuestion: Is E-11 a dorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every dorn is a zib. Every zib is a miv. Entity E-12 is a dorn.\nQuestion: Is E-12 a miv?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every tuv is a sorn. No sorn is a zib. Entity E-13 is a tuv.\nQuestion: Is E-13 a zib?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every miv is a dorn. Every dorn is a blix. Entity E-14 is a miv.\nQuestion: Is E-14 a blix?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every sorn is a blix. No blix is a tuv. Entity E-15 is a sorn.\nQuestion: Is E-15 a tuv?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every zib is a miv. Every miv is a sorn. Entity E-16 is a zib.\nQuestion: Is E-16 a sorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every sorn is a tuv. No tuv is a zib. Entity E-17 is a sorn.\nQuestion: Is E-17 a zib?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every tuv is a zib. Every zib is a miv. Entity E-18 is a tuv.\nQuestion: Is E-18 a miv?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every zib is a sorn. No sorn is a vorn. Entity E-19 is a zib.\nQuestion: Is E-19 a vorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every sorn is a vorn. Every vorn is a miv. Entity E-20 is a sorn.\nQuestion: Is E-20 a miv?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every blix is a miv. No miv is a sorn. Entity E-21 is a blix.\nQuestion: Is E-21 a sorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every zib is a sorn. Every sorn is a dorn. Entity E-22 is a zib.\nQuestion: Is E-22 a dorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    },
+    {
+      "prompt": "Premises: Every sorn is a zib. No zib is a blix. Entity E-23 is a sorn.\nQuestion: Is E-23 a blix?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 1
+    },
+    {
+      "prompt": "Premises: Every dorn is a sorn. Every sorn is a vorn. Entity E-24 is a dorn.\nQuestion: Is E-24 a vorn?\nAnswer:",
+      "choices": [
+        " Yes",
+        " No"
+      ],
+      "gold": 0
+    }
+  ]
+}

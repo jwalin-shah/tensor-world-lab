@@ -1,0 +1,67 @@
+Installed 36 packages in 136ms
+=== BENCHMARK 1: LIFEOPS TOOL ROUTING (SEEN + 8 UNSEEN ZERO-SHOT + OOS) ===
+/root/.cache/uv/archive-v0/fnlOIO8OuNmX1bUH/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+  LogReg-TFIDF (N=100)         |  0.01M | train=  1.4s | lat=0.010ms | seen=0.693 | UNSEEN_0SHOT=0.3175 | OOS_AUC=0.8723 | ECE=0.432
+  MLP-300K (N=100)             |  0.27M | train=  0.1s | lat=0.002ms | seen=0.459 | UNSEEN_0SHOT=   N/A | OOS_AUC=0.7522 | ECE=0.151
+  CNN-1M (N=100)               |  1.15M | train=  0.1s | lat=0.018ms | seen=0.655 | UNSEEN_0SHOT=   N/A | OOS_AUC=0.8712 | ECE=0.123
+  BiGRU-1.2M (N=100)           |  1.20M | train=  0.5s | lat=0.054ms | seen=0.630 | UNSEEN_0SHOT=   N/A | OOS_AUC=0.8314 | ECE=0.116
+  TransformerEnc-1.5M (N=100)  |  1.39M | train=  0.6s | lat=0.053ms | seen=0.578 | UNSEEN_0SHOT=   N/A | OOS_AUC=0.7772 | ECE=0.142
+  DualEnc-CNN-1M (N=100)       |  1.15M | train=  0.2s | lat=0.011ms | seen=0.677 | UNSEEN_0SHOT=  0.21 | OOS_AUC=0.8482 | ECE=0.070
+  DualEnc-Trans-1.5M (N=100)   |  1.39M | train=  1.1s | lat=0.051ms | seen=0.604 | UNSEEN_0SHOT=0.2975 | OOS_AUC=0.6453 | ECE=0.145
+  DualEnc-Trans-5M (N=100)     |  4.75M | train=  2.9s | lat=0.322ms | seen=0.590 | UNSEEN_0SHOT=0.1125 | OOS_AUC=0.6947 | ECE=0.208
+/root/.cache/uv/archive-v0/fnlOIO8OuNmX1bUH/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+  LogReg-TFIDF (N=1000)        |  0.03M | train=  2.1s | lat=0.019ms | seen=1.000 | UNSEEN_0SHOT=0.3825 | OOS_AUC=   1.0 | ECE=0.180
+  MLP-300K (N=1000)            |  0.27M | train=  0.3s | lat=0.001ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.019
+  CNN-1M (N=1000)              |  1.15M | train=  0.7s | lat=0.006ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.004
+  BiGRU-1.2M (N=1000)          |  1.20M | train=  4.3s | lat=0.042ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.006
+  TransformerEnc-1.5M (N=1000) |  1.39M | train=  5.2s | lat=0.041ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=0.9993 | ECE=0.009
+  DualEnc-CNN-1M (N=1000)      |  1.15M | train=  1.4s | lat=0.007ms | seen=1.000 | UNSEEN_0SHOT=  0.21 | OOS_AUC=   1.0 | ECE=0.001
+  DualEnc-Trans-1.5M (N=1000)  |  1.39M | train=  9.3s | lat=0.048ms | seen=1.000 | UNSEEN_0SHOT=0.3875 | OOS_AUC= 0.957 | ECE=0.004
+  DualEnc-Trans-5M (N=1000)    |  4.75M | train= 26.1s | lat=0.332ms | seen=1.000 | UNSEEN_0SHOT=0.1125 | OOS_AUC=0.9995 | ECE=0.001
+/root/.cache/uv/archive-v0/fnlOIO8OuNmX1bUH/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py:111: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=n_layers)
+  LogReg-TFIDF (N=10000)       |  0.05M | train=  2.0s | lat=0.010ms | seen=1.000 | UNSEEN_0SHOT=0.3825 | OOS_AUC=   1.0 | ECE=0.025
+  MLP-300K (N=10000)           |  0.27M | train=  2.2s | lat=0.001ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.000
+  CNN-1M (N=10000)             |  1.15M | train=  7.0s | lat=0.006ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.000
+  BiGRU-1.2M (N=10000)         |  1.20M | train= 55.0s | lat=0.042ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.000
+  TransformerEnc-1.5M (N=10000) |  1.39M | train= 62.6s | lat=0.029ms | seen=1.000 | UNSEEN_0SHOT=   N/A | OOS_AUC=   1.0 | ECE=0.000
+  DualEnc-CNN-1M (N=10000)     |  1.15M | train= 17.4s | lat=0.007ms | seen=1.000 | UNSEEN_0SHOT= 0.275 | OOS_AUC=   1.0 | ECE=0.000
+  DualEnc-Trans-1.5M (N=10000) |  1.39M | train= 97.2s | lat=0.033ms | seen=1.000 | UNSEEN_0SHOT=  0.31 | OOS_AUC=0.9979 | ECE=0.000
+  DualEnc-Trans-5M (N=10000)   |  4.75M | train=294.9s | lat=0.272ms | seen=1.000 | UNSEEN_0SHOT=  0.24 | OOS_AUC=   1.0 | ECE=0.000
+
+=== BENCHMARK: CLINC150 ===
+/root/.cache/uv/archive-v0/fnlOIO8OuNmX1bUH/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+Traceback (most recent call last):
+  File "/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py", line 374, in <module>
+    main()
+  File "/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py", line 358, in main
+    bench_sklearn_tfidf(f"LogReg-TFIDF", tx, ty, vx, vy, oos),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py", line 177, in bench_sklearn_tfidf
+    ece, brier = compute_ece_brier(probs, np.array(va_y))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nvme/tensor-world-lab/campaign/decision_engine/run_decision_benchmark.py", line 159, in compute_ece_brier
+    onehot[np.arange(n), y_true] = 1.0
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 150 is out of bounds for axis 1 with size 150

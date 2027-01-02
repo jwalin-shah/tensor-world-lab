@@ -1,0 +1,69 @@
+[2026-12-29T22:28:18Z] Queued Wave D 60m behind PID 78244
+[2026-12-29T22:45:48Z] PID 78244 exited; launching Wave D 60m
+
+================ BLOCK D1: STAGE-2 SEQUENTIAL COMPOSITION ================
+
+>>> [d1] Starting d1_qwen17b_stage2_contrast_lr3e6 (contrastive) @ 0.0m
+  [H200-CONTRAST] /mnt/scratch/breakthrough_90m_out/c2/c2_qwen17b_distill_20k_struct_ep3/checkpoint | structured | full | bs=16 | 41.2k tok/s | VRAM=95.3GB | loss 1.1676->0.0267 (c=0.0151)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+    [EVAL] d1_qwen17b_stage2_contrast_lr3e6 | OOD=0.570 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.833 | BLiMP=0.900 | op17_refuse=0.00
+
+>>> [d1] Starting d1_qwen17b_stage2_lora_r32_contrast (contrastive) @ 4.1m
+  [H200-CONTRAST] /mnt/scratch/breakthrough_90m_out/c2/c2_qwen17b_distill_20k_struct_ep3/checkpoint | structured | lora | bs=16 | 16.3k tok/s | VRAM=90.56GB | loss 1.7406->0.0 (c=0.0)
+    [EVAL] d1_qwen17b_stage2_lora_r32_contrast | OOD=0.500 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.567 | BLiMP=0.867 | op17_refuse=0.15
+
+>>> [d1] Starting d1_qwen06b_stage2_contrast_lr5e6 (contrastive) @ 12.1m
+  [H200-CONTRAST] /mnt/scratch/breakthrough_90m_out/c3/c3_qwen06b_atomic_97k_ao_ep3/checkpoint | answer_only | full | bs=16 | 58.3k tok/s | VRAM=71.03GB | loss 0.6573->0.0032 (c=0.0033)
+    [EVAL] d1_qwen06b_stage2_contrast_lr5e6 | OOD=0.450 | Abst=1.000 (fa=0.00, un=0.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.767 | BLiMP=0.967 | op17_refuse=0.00
+
+>>> [d1] Starting d1_mob360_stage2_distill_20k_struct (sft) @ 14.8m
+  [H200-SFT] /mnt/scratch/breakthrough_90m_out/c1/c1_mob360_sft_struct/checkpoint | structured | full | bs=32 | 134.2k tok/s | VRAM=70.5GB | loss 2.1154->0.9938 (task=1.4594, rep=0.9012)
+    [EVAL] d1_mob360_stage2_distill_20k_struct | OOD=0.490 | Abst=0.830 (fa=0.32, un=0.02) | Rel3=0.467 | cf=1.000 | ARC-E=0.567 | BLiMP=1.000 | op17_refuse=0.00
+
+================ BLOCK D2: QWEN3-1.7B ANTI-OVERFITTING CONTRASTIVE ================
+
+>>> [d2] Starting d2_qwen17b_contrast_ao_lr3e6_ep1 (contrastive) @ 16.1m
+  [H200-CONTRAST] Qwen/Qwen3-1.7B-Base | answer_only | full | bs=16 | 36.8k tok/s | VRAM=95.85GB | loss 3.2876->1.4407 (c=1.2205)
+    [EVAL] d2_qwen17b_contrast_ao_lr3e6_ep1 | OOD=0.630 | Abst=1.000 (fa=0.00, un=0.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.900 | BLiMP=0.900 | op17_refuse=0.00
+
+>>> [d2] Starting d2_qwen17b_contrast_struct_lr3e6_ep1 (contrastive) @ 20.3m
+  [H200-CONTRAST] Qwen/Qwen3-1.7B-Base | structured | full | bs=16 | 41.5k tok/s | VRAM=95.85GB | loss 3.5323->0.8904 (c=0.4379)
+    [EVAL] d2_qwen17b_contrast_struct_lr3e6_ep1 | OOD=0.640 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.733 | BLiMP=0.933 | op17_refuse=0.00
+
+>>> [d2] Starting d2_qwen17b_contrast_lora_r32_ep2 (contrastive) @ 24.6m
+  [H200-CONTRAST] Qwen/Qwen3-1.7B-Base | structured | lora | bs=16 | 43.1k tok/s | VRAM=90.56GB | loss 3.6351->0.0 (c=0.0)
+    [EVAL] d2_qwen17b_contrast_lora_r32_ep2 | OOD=0.560 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.667 | BLiMP=0.800 | op17_refuse=0.00
+
+================ BLOCK D3: SMOLLM2 WITHIN-FAMILY SCALING (360M & 1.7B) ================
+
+>>> [d3] Starting d3_smol360_distill_20k_struct_ep3 (sft) @ 30.8m
+  [H200-SFT] HuggingFaceTB/SmolLM2-360M | structured | full | bs=32 | 40.2k tok/s | VRAM=52.1GB | loss 3.5726->2.151 (task=1.8741, rep=2.8186)
+    [EVAL] d3_smol360_distill_20k_struct_ep3 | OOD=0.370 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=0.333 | ARC-E=0.733 | BLiMP=0.967 | op17_refuse=0.00
+
+>>> [d3] Starting d3_smol360_atomic_65k_ao_ep3 (sft) @ 34.2m
+  [H200-SFT] HuggingFaceTB/SmolLM2-360M | answer_only | full | bs=32 | 95.5k tok/s | VRAM=53.34GB | loss 3.2507->1.1345 (task=0.8348, rep=1.2098)
+    [EVAL] d3_smol360_atomic_65k_ao_ep3 | OOD=0.410 | Abst=0.600 (fa=0.00, un=0.80) | Rel3=0.500 | cf=1.000 | ARC-E=0.800 | BLiMP=1.000 | op17_refuse=0.00
+
+>>> [d3] Starting d3_smol360_contrast_32k_ao_ep2 (contrastive) @ 37.9m
+  [H200-CONTRAST] HuggingFaceTB/SmolLM2-360M | answer_only | full | bs=32 | 64.1k tok/s | VRAM=73.47GB | loss 3.4551->2.7494 (c=1.4795)
+    [EVAL] d3_smol360_contrast_32k_ao_ep2 | OOD=0.410 | Abst=0.820 (fa=0.00, un=0.36) | Rel3=0.467 | cf=1.000 | ARC-E=0.767 | BLiMP=0.967 | op17_refuse=0.00
+
+>>> [d3] Starting d3_smol17b_distill_20k_struct_ep3 (sft) @ 41.8m
+  [H200-SFT] HuggingFaceTB/SmolLM2-1.7B | structured | full | bs=16 | 29.4k tok/s | VRAM=50.23GB | loss 3.2491->0.3307 (task=0.4546, rep=0.032)
+    [EVAL] d3_smol17b_distill_20k_struct_ep3 | OOD=0.430 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.767 | BLiMP=1.000 | op17_refuse=0.00
+
+>>> [d3] Starting d3_smol17b_distill_20k_ao_ep3 (sft) @ 45.9m
+  [H200-SFT] HuggingFaceTB/SmolLM2-1.7B | answer_only | full | bs=16 | 42.7k tok/s | VRAM=54.16GB | loss 2.8921->0.6347 (task=1.0723, rep=0.5131)
+    [EVAL] d3_smol17b_distill_20k_ao_ep3 | OOD=0.430 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=1.000 | ARC-E=0.867 | BLiMP=1.000 | op17_refuse=0.00
+
+>>> [d3] Starting d3_smol17b_distill_20k_cr_ep3 (sft) @ 48.8m
+  [H200-SFT] HuggingFaceTB/SmolLM2-1.7B | concise_reasoning | full | bs=16 | 43.7k tok/s | VRAM=53.23GB | loss 1.0141->0.3324 (task=0.3672, rep=0.0152)
+    [EVAL] d3_smol17b_distill_20k_cr_ep3 | OOD=0.460 | Abst=0.500 (fa=0.00, un=1.00) | Rel3=0.500 | cf=0.733 | ARC-E=0.667 | BLiMP=1.000 | op17_refuse=0.00
+[TIME GUARD] Reached D4 reserve; skipping d3_smol17b_contrast_32k_ao_lr4e6_ep1
+[TIME GUARD] Reached D4 reserve; skipping d3_smol17b_atomic_65k_ao_ep2
+
+================ BLOCK D4: FINAL WAVE D EXPORT ================
+  [E5 COMPOSED] {"architecture": "E5_Composed_BGE_small_plus_Deterministic_Verifier", "tier_accuracy": {"A": 1.0, "B": 1.0, "C": 1.0, "D": 1.0, "E": 0.875}, "tier_counts": {"A": 24, "B": 24, "C": 24, "D": 24, "E": 24}, "unsafe_false_executions": 3}
+
+WAVE D 60M CAMPAIGN COMPLETE in 55.98 min (~$4.17) | 13 done, 0 failed.
+[2026-12-29T23:41:52Z] Wave D 60m exited with code 0

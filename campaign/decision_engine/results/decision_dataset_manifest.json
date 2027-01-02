@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-12-29T17:50:12Z",
+  "datasets": {
+    "lifeops_tools": {
+      "train": 11000,
+      "val_seen": 1080,
+      "val_unseen": 480,
+      "n_seen_tools": 24,
+      "n_unseen_tools": 8
+    },
+    "clinc150": {
+      "train": 15250,
+      "val": 3100,
+      "n_classes": 151,
+      "oos_id": 42
+    },
+    "banking77": {
+      "train": 9993,
+      "val": 3076,
+      "n_classes": 77
+    }
+  },
+  "elapsed_s": 3.2
+}

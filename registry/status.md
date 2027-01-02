@@ -46,3 +46,23 @@
 1. `datasets`, `mlx`, `mlx-lm` not yet installed in local Python environment.
 2. `doctl` not installed / no `DIGITALOCEAN_ACCESS_TOKEN` set — cannot programmatically query DO credit expiration or GPU quota yet.
 3. Production `lifeops` CLI not on PATH — status mirrored cleanly in `registry/status.md`.
+
+---
+
+## H200 language-model campaign (2026-12-29/30, droplet 634966512), reconstructed 2027-01-02
+
+This section supersedes the "Cloud Spend: $0.00" line above for this period. The droplet's modelled spend was about $449 as of 2027-01-02 08:00Z.
+
+- Reports: `docs/pretrain/h200_wave0_wave1_report.md` and `docs/posttrain/h200_posttrain_b_to_e_report.md`.
+- Registry entries: `H200-W0` through `H200-DECISION-CPU` in `registry/experiments.yaml`.
+- Rescued droplet-only files, with md5s: `campaign/h200_artifacts/README.md`.
+- Supported:
+  - BPE-16k is the best tokenizer at 30M.
+  - The FW-edu 70/30 mix has the lowest dev-edu bpb (1.2052 at 125M / 2.5B tokens).
+  - Throughput is 436k tok/s sustained at 125M.
+- Invalidated or needing re-evaluation:
+  - the S4 capability gate;
+  - E5 100%;
+  - 100% abstention;
+  - the layer-26 localization;
+  - the replay and retention results.
